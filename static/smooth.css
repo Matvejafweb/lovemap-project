@@ -1,0 +1,391 @@
+/* === SMOOTH.CSS - Плавные анимации и скролл для всех страниц === */
+
+/* 1. Основной плавный скролл для всей страницы */
+html {
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: auto;
+}
+
+body {
+  overflow-y: scroll; /* Всегда показываем скроллбар для плавности */
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 2. Плавный скролл для всех контейнеров с контентом */
+.scroll-smooth,
+.sidebar-content,
+.modal-content,
+.love-popup-view,
+.love-popup,
+.gallery-thumbnails-view,
+.gallery-thumbnails,
+.markers-list,
+.photo-gallery,
+.photo-gallery-view {
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+
+/* 3. Плавные анимации для всех интерактивных элементов */
+.button,
+.btn-icon,
+.btn-view-toggle,
+.btn-small,
+.gallery-prev,
+.gallery-next,
+.gallery-prev-view,
+.gallery-next-view,
+.gallery-thumb,
+.gallery-thumb-view,
+.popup-btn,
+.marker-item,
+.map-item,
+.map-header,
+.sidebar,
+.modal {
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  transform-origin: center;
+}
+
+/* 4. Плавные hover-эффекты (только для устройств с мышью) */
+@media (hover: hover) and (pointer: fine) {
+  .button:hover:not(:disabled),
+  .btn-icon:hover:not(:disabled),
+  .btn-view-toggle:hover:not(:disabled),
+  .gallery-prev:hover,
+  .gallery-next:hover,
+  .gallery-prev-view:hover,
+  .gallery-next-view:hover,
+  .gallery-thumb:hover,
+  .gallery-thumb-view:hover,
+  .popup-btn:hover,
+  .marker-item:hover {
+    transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+}
+
+/* 5. Плавные active-эффекты (для тач-устройств) */
+.button:active:not(:disabled),
+.btn-icon:active:not(:disabled),
+.btn-view-toggle:active:not(:disabled),
+.gallery-prev:active,
+.gallery-next:active,
+.gallery-prev-view:active,
+.gallery-next-view:active,
+.gallery-thumb:active,
+.gallery-thumb-view:active,
+.popup-btn:active,
+.marker-item:active {
+  transition: all 0.15s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* 6. Плавное появление/исчезновение элементов */
+.fade-in {
+  animation: fadeIn 0.4s ease forwards;
+}
+
+.fade-out {
+  animation: fadeOut 0.4s ease forwards;
+}
+
+.slide-up {
+  animation: slideUp 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+.slide-down {
+  animation: slideDown 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    visibility: hidden;
+  }
+  to {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+    visibility: visible;
+  }
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 7. Плавные трансформации */
+.scale-up {
+  animation: scaleUp 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+.scale-down {
+  animation: scaleDown 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+@keyframes scaleUp {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes scaleDown {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+}
+
+/* 8. Плавный скролл для галерей (горизонтальный) */
+.gallery-thumbnails-view,
+.gallery-thumbnails,
+#photoPreviewWrapper > div {
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+}
+
+.gallery-thumb-view,
+.gallery-thumb,
+#photoPreviewWrapper > div > div {
+  scroll-snap-align: start;
+}
+
+/* 9. Плавный скролл для списков (вертикальный) */
+.sidebar-content,
+.markers-list,
+.modal-content {
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: y proximity;
+  overscroll-behavior-y: contain;
+}
+
+/* 10. Плавные переходы для модальных окон */
+.modal {
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.modal-content {
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+              opacity 0.3s ease;
+}
+
+/* 11. Плавные переходы для Leaflet элементов */
+.leaflet-popup {
+  transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.leaflet-popup-content-wrapper {
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+              box-shadow 0.3s ease;
+}
+
+.love-marker {
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* 12. Плавный скроллбар */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+  transition: all 0.3s ease;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 182, 193, 0.1);
+  border-radius: 10px;
+  transition: all 0.3s ease;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 92, 141, 0.5);
+  border-radius: 10px;
+  transition: background 0.3s ease, width 0.3s ease, height 0.3s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 92, 141, 0.8);
+}
+
+/* Для Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 92, 141, 0.5) rgba(255, 182, 193, 0.1);
+  transition: scrollbar-color 0.3s ease;
+}
+
+/* 13. Плавные изменения размера */
+.resize-smooth {
+  transition: width 0.3s ease, height 0.3s ease, max-height 0.3s ease;
+}
+
+/* 14. Плавные градиенты и цвета */
+.gradient-transition {
+  transition: background 0.3s ease, background-color 0.3s ease, 
+              border-color 0.3s ease, color 0.3s ease;
+}
+
+/* 15. Плавные тени */
+.shadow-transition {
+  transition: box-shadow 0.3s ease, filter 0.3s ease;
+}
+
+/* 16. Плавное переключение видимости */
+.visibility-transition {
+  transition: opacity 0.3s ease, visibility 0.3s ease, 
+              transform 0.3s ease, max-height 0.3s ease;
+}
+
+/* 17. Оптимизация для плавной анимации */
+.optimize-animation,
+.map-header,
+.sidebar-content,
+.modal-content,
+.love-popup-view,
+.gallery-thumbnails-view,
+.love-marker,
+.cluster-small,
+.cluster-medium,
+.cluster-large {
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform: translateZ(0);
+  -webkit-transform: translateZ(0);
+}
+
+/* 18. Плавные медиа-переходы (для адаптивности) */
+@media (prefers-reduced-motion: no-preference) {
+  .responsive-transition {
+    transition: all 0.3s ease;
+  }
+}
+
+/* 19. Плавные интерактивные состояния */
+.input-smooth:focus,
+.textarea-smooth:focus,
+.select-smooth:focus {
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* 20. Плавные загрузки и скелетоны */
+.skeleton {
+  animation: shimmer 2s infinite linear;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.1) 25%,
+    rgba(255, 255, 255, 0.2) 50%,
+    rgba(255, 255, 255, 0.1) 75%
+  );
+  background-size: 200% 100%;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+/* 21. Плавная инерция на iOS */
+@media (hover: none) and (pointer: coarse) {
+  .scroll-smooth-ios,
+  .sidebar-content,
+  .modal-content,
+  .love-popup-view,
+  .gallery-thumbnails-view {
+    -webkit-overflow-scrolling: touch;
+    scroll-behavior: smooth;
+    overscroll-behavior: contain;
+    -webkit-scroll-snap-type: y proximity;
+    scroll-snap-type: y proximity;
+  }
+}
+
+/* 22. Плавное масштабирование для карты */
+.leaflet-container {
+  transition: transform 0.3s ease;
+}
+
+.leaflet-tile {
+  transition: opacity 0.3s ease;
+}
+
+/* 23. Плавное обновление контента */
+.content-update {
+  animation: contentUpdate 0.5s ease forwards;
+}
+
+@keyframes contentUpdate {
+  0% {
+    opacity: 0.5;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 24. Плавный аккордеон/раскрытие */
+.accordion-content {
+  transition: max-height 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              opacity 0.3s ease,
+              padding 0.3s ease;
+  overflow: hidden;
+}
+
+/* 25. Отключаем анимации для пользователей, которые предпочитают их отсутствие */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

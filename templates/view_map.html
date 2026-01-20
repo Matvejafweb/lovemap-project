@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <title>{{ name }} — LoveMap</title>
+    <!-- PWA -->
+    <link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}">
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='icon-192.png') }}">
+    <meta name="theme-color" content="#ff5c8d">
+
+    <!-- Для iOS -->
+    <link rel="apple-touch-icon" href="{{ url_for('static', filename='icon-192.png') }}">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="LoveMap">
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='style-view.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='smooth.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='preloader.css') }}">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- После Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" />
+</head>
+<body>
+    <!-- Контейнер для заголовка с анимацией -->
+
+        <div class="map-header">
+            <h1 class="map-title">
+                ❤️ {{ name }}
+            </h1>
+            <button id="viewToggle" class="btn-view-toggle">
+                🌍 Спутник
+            </button>
+        </div>
+
+    <!-- Выдвижная панель: список меток -->
+    <div id="sidebar" class="sidebar closed">
+        <div class="sidebar-header">
+            <button id="sidebarToggle" class="btn-icon">☰</button>
+            <h3 id="sidebarTitle">МЕТКИ <span id="totalMarkers">0</span></h3>
+        </div>
+
+        <div class="sidebar-content">
+            <!-- Поиск -->
+            <div class="search-filter">
+                <input type="text" id="searchInput" placeholder="🔍 Искать в метках..." class="search-box">
+                <div class="filters">
+                    <label><input type="checkbox" id="filterWithPhoto" checked> <span class="custom-checkbox">С фото</span></label>
+                    <label><input type="checkbox" id="filterNoPhoto"><span class="custom-checkbox">Без фото</span></label>
+                    <select id="filterTime">
+                        <option value="all">Все время</option>
+                        <option value="today">Сегодня</option>
+                        <option value="week">За неделю</option>
+                        <option value="month" selected>За месяц</option>
+                    </select>
+                    <button id="resetFilters" class="btn-small">Сбросить</button>
+                </div>
+            </div>
+
+            <!-- Сортировка -->
+            <div class="sort-controls">
+                <select id="sortOrder">
+                    <option value="newest">Новые сначала</option>
+                    <option value="oldest">Старые сначала</option>
+                    <option value="az">A–Я</option>
+                    <option value="za">Я–А</option>
+                    <option value="photos">По фото</option>
+                </select>
+            </div>
+
+            <!-- Список меток -->
+            <div id="markersList" class="markers-list">
+                <!-- Сюда добавятся метки -->
+            </div>
+
+            <!-- Статистика -->
+            <div id="sidebarStats" class="sidebar-stats">
+                📊 <span id="statTotal">0</span> меток • 
+                <span id="statPhotos">0</span> фото • 
+                <span id="statDays">0</span> дней
+            </div>
+
+            <!-- Быстрые действия (в режиме редактирования) -->
+            <div id="quickActions" class="quick-actions" style="display: none;">
+                <button id="centerAll" class="btn-small">📍 На все</button>
+                <button id="showRoute" class="btn-small">🗺️ Маршрут</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="map"></div>
+    <footer style="
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        padding: 59px 0;
+        text-align: center;
+        font-family: 'Montserrat', sans-serif;
+        font-size: 14px;
+        color: #777;
+        background: linear-gradient(to bottom, #fff8fa, #ffffff);
+        border-top: 1px solid #ffeef2;
+        box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
+        z-index: 1;
+    ">
+        <div style="
+            max-width: 800px;
+            margin: 0 auto;
+        ">
+            <p style="margin: 0; line-height: 1.5;">
+                <span style="font-weight: 500; color: #333;">Создано с любовью</span>
+                <br>
+                <span style="color: #999;">
+                    <span id="current-year"></span> • love.map — ваша история любви
+                </span>
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+    </script>
+
+    <!-- Скрываем данные в атрибуте -->
+    <script id="map-data" type="application/json">
+        {{ markers|tojson }}
+    </script>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <!-- После Leaflet JS -->
+    <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+    <script src="{{ url_for('static', filename='preloader.js') }}"></script>
+    <script src="{{ url_for('static', filename='view.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>LoveMap - Экспорт PDF</title>
+    <style>
+        .export-btn {
+            background: linear-gradient(135deg, #ff5c8d, #ff2e6d);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 12px rgba(255, 92, 141, 0.3);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .export-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(255, 92, 141, 0.4);
+        }
+        
+        .export-btn:active {
+            transform: translateY(0);
+        }
+        
+        .export-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        
+        .message {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #4CAF50;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            display: none;
+            z-index: 1000;
+            font-family: 'Segoe UI', sans-serif;
+            animation: slideIn 0.3s ease;
+        }
+        
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <button id="exportPdfBtn" class="export-btn">
+        📄 Экспортировать карту в PDF
+    </button>
+    <div id="message" class="message"></div>
+
+    <script src="https://unpkg.com/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.5.28/dist/jspdf.plugin.autotable.min.js"></script>
+    <script>
+        // Конфигурация стилей
+        const CONFIG = {
+            primaryColor: '#ff5c8d',
+            lightColor: '#fff5f8',
+            textColor: '#333333',
+            secondaryText: '#666666',
+            borderRadius: 8,
+            pagePadding: 20,
+            qrSize: 60,
+            photoSize: 20
+        };
+
+        // Функция для показа сообщений
+        function showMessage(text, type = 'success') {
+            const messageEl = document.getElementById('message');
+            messageEl.textContent = text;
+            messageEl.style.background = type === 'error' ? '#f44336' : 
+                                        type === 'warning' ? '#ff9800' : '#4CAF50';
+            messageEl.style.display = 'block';
+            
+            setTimeout(() => {
+                messageEl.style.display = 'none';
+            }, 3000);
+        }
+
+        // Загрузка шрифта DejaVu Sans для поддержки кириллицы
+        async function loadDejaVuFont() {
+            const fontUrl = 'https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/vfs_fonts.js';
+            try {
+                // На практике нужно загрузить файл шрифта и добавить его в jsPDF
+                // Здесь используем стандартные шрифты, но с возможностью расширения
+                return true;
+            } catch (error) {
+                console.warn('Не удалось загрузить DejaVu, используем стандартные шрифты');
+                return false;
+            }
+        }
+
+        // Загрузка изображения с обработкой ошибок
+        async function loadImage(src) {
+            return new Promise((resolve, reject) => {
+                const img = new Image();
+                img.crossOrigin = 'Anonymous';
+                img.onload = () => resolve(img);
+                img.onerror = () => {
+                    // Создаём плейсхолдер для неудачной загрузки
+                    const canvas = document.createElement('canvas');
+                    canvas.width = 200;
+                    canvas.height = 150;
+                    const ctx = canvas.getContext('2d');
+                    
+                    // Фон плейсхолдера
+                    ctx.fillStyle = CONFIG.lightColor;
+                    ctx.fillRect(0, 0, canvas.width, canvas.height);
+                    
+                    // Иконка сердечка
+                    ctx.fillStyle = CONFIG.primaryColor;
+                    ctx.font = '48px Arial';
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText('❤️', canvas.width/2, canvas.height/2 - 10);
+                    
+                    // Текст
+                    ctx.font = '14px Arial';
+                    ctx.fillStyle = CONFIG.secondaryText;
+                    ctx.fillText('Фото недоступно', canvas.width/2, canvas.height/2 + 40);
+                    
+                    resolve(canvas);
+                };
+                img.src = src;
+            });
+        }
+
+        // Генерация QR-кода (упрощённая версия)
+        function generateQRCode(text, size) {
+            const canvas = document.createElement('canvas');
+            canvas.width = size;
+            canvas.height = size;
+            const ctx = canvas.getContext('2d');
+            
+            // Градиентный фон для QR
+            const gradient = ctx.createLinearGradient(0, 0, size, size);
+            gradient.addColorStop(0, CONFIG.primaryColor);
+            gradient.addColorStop(1, '#ff2e6d');
+            
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, size, size);
+            
+            // Простая имитация QR-кода (в реальном проекте используйте библиотеку qrcode)
+            ctx.fillStyle = gradient;
+            ctx.fillRect(size * 0.2, size * 0.2, size * 0.6, size * 0.6);
+            
+            // Внутренние блоки
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(size * 0.3, size * 0.3, size * 0.4, size * 0.4);
+            ctx.fillStyle = gradient;
+            ctx.fillRect(size * 0.35, size * 0.35, size * 0.3, size * 0.3);
+            
+            // Текст в центре
+            ctx.fillStyle = CONFIG.primaryColor;
+            ctx.font = 'bold 16px Arial';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('❤️', size/2, size/2);
+            
+            return canvas;
+        }
+
+        // Основная функция экспорта
+        async function exportCurrentMapToPdf(data) {
+            const btn = document.getElementById('exportPdfBtn');
+            const originalText = btn.textContent;
+            
+            try {
+                // Блокируем кнопку на время генерации
+                btn.disabled = true;
+                btn.textContent = '🔄 Создаём PDF...';
+                
+                // Создаём PDF документ
+                const { jsPDF } = window.jspdf;
+                const doc = new jsPDF({
+                    orientation: 'portrait',
+                    unit: 'mm',
+                    format: 'a4'
+                });
+                
+                const pageWidth = doc.internal.pageSize.getWidth();
+                const pageHeight = doc.internal.pageSize.getHeight();
+                
+                // === 1. ЗАГОЛОВОЧНАЯ СТРАНИЦА ===
+                
+                // Фоновый градиент
+                doc.setFillColor(255, 245, 248); // #fff5f8
+                doc.rect(0, 0, pageWidth, pageHeight, 'F');
+                
+                // Белый контентный блок с тенью
+                doc.setFillColor(255, 255, 255);
+                doc.setDrawColor(240, 240, 240);
+                doc.roundedRect(15, 15, pageWidth - 30, pageHeight - 30, 8, 8, 'FD');
+                
+                // Заголовок карты
+                doc.setFont('helvetica', 'bold');
+                doc.setFontSize(28);
+                doc.setTextColor(51, 51, 51); // #333
+                const titleWidth = doc.getTextWidth(data.mapName);
+                doc.text(data.mapName, (pageWidth - titleWidth) / 2, 50);
+                
+                // Декоративное сердечко
+                doc.setFontSize(40);
+                doc.setTextColor(255, 92, 141); // #ff5c8d
+                doc.text('❤️', pageWidth / 2, 70);
+                
+                // Дата создания
+                doc.setFont('helvetica', 'normal');
+                doc.setFontSize(14);
+                doc.setTextColor(102, 102, 102); // #666
+                const createdDate = new Date().toLocaleDateString('ru-RU', {
+                    day: 'numeric',
+                    month: 'long',
+                    year: 'numeric'
+                });
+                doc.text(`Создано: ${createdDate}`, pageWidth / 2, 85, null, null, 'center');
+                
+                // QR-код
+                const qrSize = CONFIG.qrSize;
+                const qrX = (pageWidth - qrSize) / 2;
+                const qrY = 100;
+                
+                // Генерация QR
+                const qrCode = generateQRCode(`https://love.map/${data.mapId}`, qrSize);
+                doc.addImage(qrCode, 'PNG', qrX, qrY, qrSize, qrSize);
+                
+                // Обводка QR-кода
+                doc.setDrawColor(255, 92, 141);
+                doc.setLineWidth(1);
+                doc.roundedRect(qrX - 3, qrY - 3, qrSize + 6, qrSize + 6, 4, 4, 'D');
+                
+                // Подпись под QR
+                doc.setFont('helvetica', 'normal');
+                doc.setFontSize(12);
+                doc.setTextColor(102, 102, 102);
+                doc.text('Отсканируй, чтобы открыть', pageWidth / 2, qrY + qrSize + 10, null, null, 'center');
+                
+                // Разделитель
+                doc.setDrawColor(230, 230, 230);
+                doc.setLineWidth(0.5);
+                doc.line(30, qrY + qrSize + 20, pageWidth - 30, qrY + qrSize + 20);
+                
+                // Информация о количестве воспоминаний
+                doc.setFont('helvetica', 'bold');
+                doc.setFontSize(16);
+                doc.setTextColor(51, 51, 51);
+                const memoriesText = `${data.markers.length} воспоминани${data.markers.length % 10 === 1 ? 'е' : 'я'}`;
+                doc.text(memoriesText, pageWidth / 2, qrY + qrSize + 35, null, null, 'center');
+                
+                // Подпись в футере
+                doc.setFontSize(10);
+                doc.setTextColor(153, 153, 153);
+                const year = new Date().getFullYear();
+                doc.text(`love.map — ваша история любви • ${year}`, pageWidth / 2, pageHeight - 15, null, null, 'center');
+                
+                // === 2. СТРАНИЦЫ С ВОСПОМИНАНИЯМИ ===
+                
+                for (let i = 0; i < data.markers.length; i++) {
+                    if (i > 0) doc.addPage();
+                    
+                    const marker = data.markers[i];
+                    
+                    // Фон страницы
+                    doc.setFillColor(255, 255, 255);
+                    doc.rect(0, 0, pageWidth, pageHeight, 'F');
+                    
+                    // Заголовок страницы
+                    doc.setFont('helvetica', 'bold');
+                    doc.setFontSize(20);
+                    doc.setTextColor(51, 51, 51);
+                    doc.text(`Воспоминание ${i + 1}`, 20, 25);
+                    
+                    // Разделитель
+                    doc.setDrawColor(255, 92, 141);
+                    doc.setLineWidth(2);
+                    doc.line(20, 30, 50, 30);
+                    
+                    // Дата создания метки
+                    const markerDate = new Date(marker.createdAt).toLocaleDateString('ru-RU', {
+                        day: 'numeric',
+                        month: 'long',
+                        year: 'numeric',
+                        hour: '2-digit',
+                        minute: '2-digit'
+                    });
+                    
+                    doc.setFont('helvetica', 'normal');
+                    doc.setFontSize(12);
+                    doc.setTextColor(102, 102, 102);
+                    doc.text(markerDate, 20, 40);
+                    
+                    // Подпись метки
+                    doc.setFont('helvetica', 'bold');
+                    doc.setFontSize(18);
+                    doc.setTextColor(51, 51, 51);
+                    
+                    // Перенос строк для длинного текста
+                    const captionLines = doc.splitTextToSize(marker.caption, pageWidth - 40);
+                    doc.text(captionLines, 20, 55);
+                    
+                    // Фотография (если есть)
+                    if (marker.photo) {
+                        try {
+                            const img = await loadImage(marker.photo);
+                            const imgWidth = 150;
+                            const imgHeight = 100;
+                            
+                            // Позиционирование изображения
+                            const imgX = (pageWidth - imgWidth) / 2;
+                            const imgY = 70;
+                            
+                            doc.addImage(img, 'JPEG', imgX, imgY, imgWidth, imgHeight);
+                            
+                            // Обводка изображения
+                            doc.setDrawColor(255, 92, 141);
+                            doc.setLineWidth(1);
+                            doc.roundedRect(imgX - 2, imgY - 2, imgWidth + 4, imgHeight + 4, 4, 4, 'D');
+                            
+                        } catch (imgError) {
+                            console.warn('Ошибка загрузки изображения:', imgError);
+                        }
+                    }
+                    
+                    // Декоративный элемент
+                    doc.setFontSize(24);
+                    doc.setTextColor(255, 92, 141);
+                    doc.text('❤️', pageWidth - 30, pageHeight - 30);
+                    
+                    // Номер страницы
+                    doc.setFontSize(10);
+                    doc.setTextColor(153, 153, 153);
+                    doc.text(`Страница ${i + 2}`, pageWidth / 2, pageHeight - 10, null, null, 'center');
+                }
+                
+                // === 3. СОХРАНЕНИЕ ФАЙЛА ===
+                
+                const fileName = `LoveMap_${data.mapName.replace(/[^\wа-яА-Я]/g, '_')}_${Date.now()}.pdf`;
+                doc.save(fileName);
+                
+                showMessage('✅ PDF успешно создан и сохранен!');
+                
+            } catch (error) {
+                console.error('Ошибка при создании PDF:', error);
+                
+                // Детализация ошибок
+                let errorMessage = 'Ошибка при создании PDF';
+                if (error.message.includes('NetworkError') || error.message.includes('Failed to fetch')) {
+                    errorMessage = 'Проблемы с сетью. Проверьте подключение';
+                } else if (error.message.includes('memory') || error.message.includes('quota')) {
+                    errorMessage = 'Недостаточно памяти. Уменьшите количество фото';
+                } else if (error.message.includes('image')) {
+                    errorMessage = 'Ошибка обработки изображений';
+                }
+                
+                showMessage(`❌ ${errorMessage}`, 'error');
+                
+            } finally {
+                // Восстанавливаем кнопку
+                btn.disabled = false;
+                btn.textContent = originalText;
+            }
+        }
+
+        // === ИНИЦИАЛИЗАЦИЯ И ПРИМЕР ИСПОЛЬЗОВАНИЯ ===
+
+        document.getElementById('exportPdfBtn').addEventListener('click', async () => {
+            // Пример данных для тестирования
+            const testData = {
+                mapName: "Наша первая поездка в Париж",
+                mapId: "abc123",
+                markers: [
+                    {
+                        caption: "Закат на Эйфелевой башне. Незабываемый вечер, который мы провели вместе, наблюдая за тем, как город зажигает огни",
+                        photo: "https://images.unsplash.com/photo-1511739001486-6bfe10ce785f?w=400&h=300&fit=crop",
+                        createdAt: "2025-04-05T18:30:00Z"
+                    },
+                    {
+                        caption: "Завтрак в маленьком кафе на Монмартре",
+                        photo: "https://images.unsplash.com/photo-1505576399279-565b52d4ac71?w=400&h=300&fit=crop",
+                        createdAt: "2025-04-06T09:15:00Z"
+                    },
+                    {
+                        caption: "Прогулка по Сене под дождем",
+                        // Тестирование с отсутствующим фото
+                        photo: "",
+                        createdAt: "2025-04-06T14:45:00Z"
+                    },
+                    {
+                        caption: "Ужин в ресторане с видом на Лувр",
+                        photo: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=400&h=300&fit=crop",
+                        createdAt: "2025-04-07T20:00:00Z"
+                    }
+                ]
+            };
+            
+            await exportCurrentMapToPdf(testData);
+        });
+
+        // Функция для интеграции с основной системой
+        function integrateWithLoveMap() {
+            /*
+            Инструкция по интеграции:
+            
+            1. Добавьте этот скрипт на страницу LoveMap
+            2. Вызывайте функцию при нажатии кнопки "Экспорт в PDF":
+            
+            document.getElementById('export-pdf-button').addEventListener('click', () => {
+                // Получите текущие данные карты
+                const currentMapData = {
+                    mapName: getCurrentMapName(), // Ваша функция
+                    mapId: getCurrentMapId(),     // Ваша функция
+                    markers: getCurrentMarkers()  // Ваша функция
+                };
+                
+                exportCurrentMapToPdf(currentMapData);
+            });
+            
+            3. Для обработки больших карт (>50 воспоминаний) добавьте пагинацию:
+            
+            - Лимитируйте количество меток на странице (например, 5-7 на страницу)
+            - Добавьте прогресс-бар для больших экспортов
+            - Используйте web workers для фоновой генерации
+            */
+        }
+
+        // Инициализация при загрузке
+        window.addEventListener('DOMContentLoaded', () => {
+            console.log('LoveMap PDF экспорт готов к работе!');
+            showMessage('Система экспорта PDF готова к работе', 'success');
+        });
+
+    </script>
+</body>
+</html>

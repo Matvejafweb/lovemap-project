@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Вход</title>
+
+    <link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}">
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='icon-192.png') }}">
+    <meta name="theme-color" content="#ff5c8d">
+
+    <!-- Для iOS -->
+    <link rel="apple-touch-icon" href="{{ url_for('static', filename='icon-192.png') }}">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="LoveMap">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style-index.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='smooth.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='preloader.css') }}">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="controls">
+        <h1>🔐 Вход в аккаунт</h1>
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <p style="color: #e74c3c;">{{ messages[0] }}</p>
+            {% endif %}
+        {% endwith %}
+        <form method="post">
+            <input type="text" name="username" placeholder="Имя пользователя" required><br>
+            <input type="password" name="password" placeholder="Пароль" required><br>
+            <button type="submit" class="button primary">Войти</button>
+        </form>
+        <p>Нет аккаунта? <a style="text-decoration: none; color: #ff5c8d;" href="/register">Зарегистрироваться</a></p>
+    </div>
+
+    <footer style="
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        padding: 24px 0;
+        text-align: center;
+        font-family: 'Montserrat', sans-serif;
+        font-size: 14px;
+        color: #777;
+        background: linear-gradient(to bottom, #fff8fa, #ffffff);
+        border-top: 1px solid #ffeef2;
+        box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
+        z-index: 1;
+    ">
+        <div style="
+            max-width: 800px;
+            margin: 0 auto;
+        ">
+            <p style="margin: 0; line-height: 1.5;">
+                <span style="font-weight: 500; color: #333;">Создано с любовью</span>
+                <br>
+                <span style="color: #999;">
+                    <span id="current-year"></span> • love.map — ваша история любви
+                </span>
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+    </script>
+    <script src="{{ url_for('static', filename='preloader.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <title>{% if edit_mode %}Редактирование карты{% else %}LoveMap — создай свою карту любви{% endif %}</title>
+    <!-- PWA -->
+    <link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}">
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='icon-192.png') }}">
+    <meta name="theme-color" content="#ff5c8d">
+
+    <!-- Для iOS -->
+    <link rel="apple-touch-icon" href="{{ url_for('static', filename='icon-192.png') }}">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="LoveMap">
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style-index.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='smooth.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='preloader.css') }}">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <!-- Google Fonts: Montserrat -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" />
+
+    <style>
+        /* Анимация загрузки */
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        
+        .shimmer {
+            animation: shimmer 1.5s infinite;
+        }
+        
+        /* Улучшенные попапы */
+        .love-popup-editor .leaflet-popup-content-wrapper {
+            border-radius: 15px;
+            border: 2px solid rgba(255, 182, 193, 0.3);
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <!-- Выдвижная панель: список меток -->
+        <div id="sidebar" class="sidebar closed">
+            <div class="sidebar-header">
+                <button id="sidebarToggle" class="btn-icon">☰</button>
+                <h3 id="sidebarTitle">МЕТКИ <span id="totalMarkers">0</span></h3>
+            </div>
+
+            <div class="sidebar-content">
+                <!-- Поиск -->
+                <div class="search-filter">
+                    <input type="text" id="searchInput" placeholder="🔍 Искать в метках..." class="search-box">
+                    <div class="filters">
+                        <label><input type="checkbox" id="filterWithPhoto" checked> С фото</label>
+                        <label><input type="checkbox" id="filterNoPhoto"> Без фото</label>
+                        <select id="filterTime">
+                            <option value="all">Все время</option>
+                            <option value="today">Сегодня</option>
+                            <option value="week">За неделю</option>
+                            <option value="month" selected>За месяц</option>
+                        </select>
+                        <button id="resetFilters" class="btn-small">Сбросить</button>
+                    </div>
+                </div>
+
+                <!-- Сортировка -->
+                <div class="sort-controls">
+                    <select id="sortOrder">
+                        <option value="newest">Новые сначала</option>
+                        <option value="oldest">Старые сначала</option>
+                        <option value="az">A–Я</option>
+                        <option value="za">Я–А</option>
+                        <option value="photos">По фото</option>
+                    </select>
+                </div>
+
+                <!-- Список меток -->
+                <div id="markersList" class="markers-list">
+                    <!-- Сюда добавятся метки -->
+                </div>
+
+                <!-- Статистика -->
+                <div id="sidebarStats" class="sidebar-stats">
+                    📊 <span id="statTotal">0</span> меток • 
+                    <span id="statPhotos">0</span> фото • 
+                    <span id="statDays">0</span> дней
+                </div>
+
+                <!-- Быстрые действия (в режиме редактирования) -->
+                <div id="quickActions" class="quick-actions" style="display: none;">
+                    <button id="centerAll" class="btn-small">📍 На все</button>
+                    <button id="showRoute" class="btn-small">🗺️ Маршрут</button>
+                </div>
+            </div>
+        </div>
+    </header>
+    <div class="controls">
+        <h1>❤️ {% if edit_mode %}Редактирование карты{% else %}Создай карту вашей любви{% endif %}</h1>
+        <p>Кликни на карте, чтобы добавить сердечко с фото и воспоминанием</p>
+        <input type="text" id="mapName" placeholder="Название карты" 
+               value="{{ map_name if map_name else 'Наша первая поездка' }}">
+        
+        {% if edit_mode %}
+            <button class="button primary" onclick="saveMapChanges()">💾 Сохранить изменения</button>
+            <a href="/map/{{ map_id }}"><button class="button primary" style="background:#4CAF50;">👁 Посмотреть</button></a>
+        {% else %}
+            <button onclick="saveMap()" class="button primary">
+                ✅ Создать и поделиться
+            </button>
+        {% endif %}
+        {% if logged_in %}
+            <a href="/profile" class="button primary">
+                📂 Мои карты
+            </a>
+        {% endif %}
+        <button id="clearAllBtn" class="button danger">🗑 Сбросить всё</button>
+        <div id="view-toggle-container">
+            <button class="button primary" id="viewToggle">Тема</button>
+        </div>
+    </div>
+    <div class="search-container" style="margin: 15px 0; text-align: center; position: relative;">
+        <input type="text" id="locationSearch" 
+            placeholder="🔍 Найти город " 
+            style="width: 80%; max-width: 400px; padding: 12px; 
+                    border: 2px solid #ffb6c1; border-radius: 12px; 
+                    font-size: 16px; text-align: center; outline: none; z-index: 1000;">
+
+        <button onclick="triggerAddMarker()" class="button primary">
+            ➕ Добавить воспоминание
+        </button>
+
+        <!-- Подсказки -->
+        <ul id="suggestions" 
+            style="display: none; position: absolute; top: 50px; left: 50%; 
+                transform: translateX(-50%); width: 80%; max-width: 400px; 
+                background: white; border: 1px solid #ddd; border-radius: 10px; 
+                list-style: none; margin: 0; padding: 0; max-height: 200px; 
+                overflow-y: auto; z-index: 1001; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
+        </ul>
+    </div>
+
+        <!-- Кнопка открытия сайдбара -->
+    <button id="globalSidebarToggle" class="btn-icon" style="
+        position: absolute;
+        top: 20px;
+        left: 20px;
+        z-index: 1100;
+        background: var(--primary);
+        color: white;
+        border-radius: 50%;
+        width: 48px;
+        height: 48px;
+        box-shadow: 0 4px 15px rgba(233, 30, 99, 0.3);
+        font-weight: bold;
+    ">
+        ☰
+    </button>
+    <div id="map"></div>
+
+
+    <!-- Модальное окно: подтверждение -->
+    <div id="confirmModal" class="modal" style="z-index: 10000;">
+        <div class="modal-content">
+            <h3 id="confirmModalTitle">Подтвердите действие</h3>
+            <div class="modal-buttons">
+                <button onclick="confirmAction(false)" class="button">Отмена</button>
+                <button id="confirmModalConfirmBtn" class="button primary">Да</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно: редактирование метки -->
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <h3>✏️ Редактировать метку</h3>
+
+            <!-- Красивая кнопка вместо input -->
+            <div style="margin:15px 0;">
+                <input type="file" id="editPhotoInput" accept="image/*" style="display:none;">
+
+                <button type="button" onclick="document.getElementById('editPhotoInput').click()"
+                        class="button"
+                        style="background:#f8bbd0; color:#c2185b; width:100%; 
+                            border: 2px dashed #e91e63; transition:all 0.2s;">
+                    📷 <span id="fileNameText">Выбрать новое фото</span>
+                </button>
+            </div>
+
+            <!-- Поле ввода подписи -->
+            <input type="text" id="editCaptionInput" 
+                placeholder="Изменить подпись" 
+                style="width:100%; padding:12px; margin:10px 0; 
+                        border:1px solid #ffb6c1; border-radius:8px; font-size:15px;">
+
+            <!-- Кнопки действий -->
+            <div class="modal-buttons">
+                <button onclick="closeEditModal()" class="button">Отмена</button>
+                <button onclick="saveEditModal()" class="button primary">Сохранить</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно: результат -->
+    <div id="messageModal" class="modal">
+        <div class="modal-content">
+            <h3>Готово!</h3>
+            <p id="messageText">Изменения сохранены.</p>
+            <button onclick="closeMessageModal()" class="button primary">ОК</button>
+        </div>
+    </div>
+    <!-- Модальное окно: ввод подписи (с превью фото) -->
+    <div id="captionModal" class="modal">
+        <div class="modal-content">
+            <h3>❤️ Что особенного в этом месте?</h3>
+            
+            <!-- Контейнер для превью галереи -->
+            <div id="photoPreviewContainer" style="display: none; margin: 15px 0; text-align: center;">
+                <div id="photoPreviewWrapper" style="
+                    display: inline-block;
+                    max-width: 100%;
+                    position: relative;
+                ">
+                    <!-- Галерея будет добавлена через JavaScript -->
+                </div>
+                <p style="margin-top: 8px; color: #666; font-size: 14px;"><span id="photoInfo">Фото выбрано</span></p>
+            </div>
+            
+            <textarea id="captionInput" placeholder="Напиши воспоминание..." style="width:100%; padding:12px; border:1px solid #ffb6c1; border-radius:8px; font-size:15px; resize:none; height:80px;"></textarea>
+            
+            <div class="modal-buttons" style="margin-top:15px;">
+                <button onclick="closeCaptionModal()" class="button">Отмена</button>
+                <button onclick="saveCaption()" class="button primary">Добавить</button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Передаём данные из Flask в безопасном JSON-виде -->
+    <script id="map-edit-data" type="application/json">
+        {
+            "editMode": {{ edit_mode | tojson }},
+            "mapId": {{ map_id | tojson }},
+            "mapData": {{ map_data | tojson }}
+        }
+    </script>
+
+    <!-- Подключаем Leaflet -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <!-- После Leaflet JS -->
+    <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" />
+    <!-- Основной скрипт -->
+    <script src="{{ url_for('static', filename='preloader.js') }}"></script>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

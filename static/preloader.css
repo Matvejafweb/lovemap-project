@@ -1,0 +1,204 @@
+/* === LOADER.CSS - Минималистичный прелоадер с крутящимся кругом === */
+
+/* 1. Основной контейнер с размытием фона */
+#page-loader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.4s ease, visibility 0.4s ease;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    background: rgba(255, 255, 255, 0.85);
+}
+
+
+#page-loader.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+/* 2. Крутящийся круг */
+.loader-circle {
+    width: 60px;
+    height: 60px;
+    position: relative;
+    animation: rotate 1.2s linear infinite;
+}
+
+.loader-circle::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: 3px solid transparent;
+    border-top-color: #ff5c8d;
+    border-right-color: #ff5c8d;
+    border-radius: 50%;
+    box-sizing: border-box;
+    animation: spin 1.2s ease-in-out infinite;
+}
+
+/* Дополнительное внутреннее кольцо */
+.loader-circle::after {
+    content: '';
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+    border: 2px solid transparent;
+    border-top-color: rgba(255, 92, 141, 0.5);
+    border-radius: 50%;
+    box-sizing: border-box;
+    animation: spinReverse 1.5s linear infinite;
+}
+
+/* 3. Анимации вращения */
+@keyframes rotate {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+        border-width: 3px;
+    }
+    50% {
+        transform: rotate(180deg);
+        border-width: 4px;
+        border-top-color: #e91e63;
+        border-right-color: #e91e63;
+    }
+    100% {
+        transform: rotate(360deg);
+        border-width: 3px;
+    }
+}
+
+@keyframes spinReverse {
+    0% {
+        transform: rotate(0deg);
+        border-width: 2px;
+    }
+    100% {
+        transform: rotate(-720deg);
+        border-width: 2px;
+    }
+}
+
+/* 4. Точка в центре (опционально) */
+.loader-dot {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 8px;
+    height: 8px;
+    background: #ff5c8d;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    animation: pulse 1.2s ease-in-out infinite;
+    box-shadow: 0 0 10px rgba(255, 92, 141, 0.5);
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: translate(-50%, -50%) scale(1.3);
+        opacity: 0.8;
+    }
+}
+
+/* 5. Адаптация для разных экранов */
+@media (max-width: 480px) {
+    .loader-circle {
+        width: 50px;
+        height: 50px;
+    }
+    
+    .loader-circle::before {
+        border-width: 2.5px;
+    }
+    
+    .loader-circle::after {
+        top: 6px;
+        left: 6px;
+        right: 6px;
+        bottom: 6px;
+        border-width: 1.5px;
+    }
+    
+    .loader-dot {
+        width: 6px;
+        height: 6px;
+    }
+}
+
+@media (min-width: 768px) {
+    .loader-circle {
+        width: 70px;
+        height: 70px;
+    }
+}
+
+/* 6. Анимация исчезновения */
+.loader-fade-out {
+    animation: loaderFadeOut 0.5s ease forwards;
+}
+
+@keyframes loaderFadeOut {
+    0% {
+        opacity: 1;
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+    }
+    100% {
+        opacity: 0;
+        backdrop-filter: blur(0px);
+        -webkit-backdrop-filter: blur(0px);
+    }
+}
+
+/* 7. Для устройств с ограниченной анимацией */
+@media (prefers-reduced-motion: reduce) {
+    .loader-circle,
+    .loader-circle::before,
+    .loader-circle::after,
+    .loader-dot {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+    
+    .loader-circle {
+        animation: none;
+    }
+    
+    #page-loader {
+        transition: none;
+    }
+}
+
+/* 8. Оптимизация */
+.loader-circle,
+.loader-circle::before,
+.loader-circle::after {
+    will-change: transform;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
