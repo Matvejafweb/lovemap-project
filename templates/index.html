@@ -101,68 +101,87 @@
             </div>
         </div>
     </header>
-    <div class="controls">
+
+    <!-- Информационная плашка -->
+    <div class="map-info-bar">
         <h1>❤️ {% if edit_mode %}Редактирование карты{% else %}Создай карту вашей любви{% endif %}</h1>
         <p>Кликни на карте, чтобы добавить сердечко с фото и воспоминанием</p>
-        <input type="text" id="mapName" placeholder="Название карты" 
-               value="{{ map_name if map_name else 'Наша первая поездка' }}">
-        
-        {% if edit_mode %}
-            <button class="button primary" onclick="saveMapChanges()">💾 Сохранить изменения</button>
-            <a href="/map/{{ map_id }}"><button class="button primary" style="background:#4CAF50;">👁 Посмотреть</button></a>
-        {% else %}
-            <button onclick="saveMap()" class="button primary">
-                ✅ Создать и поделиться
-            </button>
-        {% endif %}
-        {% if logged_in %}
-            <a href="/profile" class="button primary">
-                📂 Мои карты
-            </a>
-        {% endif %}
-        <button id="clearAllBtn" class="button danger">🗑 Сбросить всё</button>
-        <div id="view-toggle-container">
-            <button class="button primary" id="viewToggle">Тема</button>
+
+        <!-- 🔍 ПОИСК — сразу под плашкой -->
+        <div class="search-container-below-bar">
+            <div class="search-wrapper">
+                <input type="text" id="locationSearch" placeholder="🔍 Найти город" />
+            </div>
+        <ul id="suggestions"></ul>
         </div>
     </div>
-    <div class="search-container" style="margin: 15px 0; text-align: center; position: relative;">
-        <input type="text" id="locationSearch" 
-            placeholder="🔍 Найти город " 
-            style="width: 80%; max-width: 400px; padding: 12px; 
-                    border: 2px solid #ffb6c1; border-radius: 12px; 
-                    font-size: 16px; text-align: center; outline: none; z-index: 1000;">
 
-        <button onclick="triggerAddMarker()" class="button primary">
-            ➕ Добавить воспоминание
+    
+
+
+    <!-- Плавающее меню действий -->
+    <div class="fab-container">
+        <!-- Главная кнопка FAB -->
+        <button class="fab-main" id="fabMain" aria-label="Меню действий">
+            <span class="fab-icon">⚙️</span>
+        </button>
+        
+        <!-- Всплывающие кнопки -->
+        <div class="fab-actions">
+        <!-- 1. Добавить воспоминание -->
+        <button class="fab-action" data-action="add-marker" title="Добавить воспоминание">
+            <span>➕</span>
+            <span class="fab-label">Добавить</span>
         </button>
 
-        <!-- Подсказки -->
-        <ul id="suggestions" 
-            style="display: none; position: absolute; top: 50px; left: 50%; 
-                transform: translateX(-50%); width: 80%; max-width: 400px; 
-                background: white; border: 1px solid #ddd; border-radius: 10px; 
-                list-style: none; margin: 0; padding: 0; max-height: 200px; 
-                overflow-y: auto; z-index: 1001; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
-        </ul>
+        <!-- 2. Сохранить -->
+        {% if edit_mode %}
+            <button class="fab-action" data-action="save-changes" title="Сохранить изменения">
+            <span>💾</span>
+            <span class="fab-label">Сохранить</span>
+            </button>
+        {% else %}
+            <button class="fab-action" data-action="save-changes" title="Создать карту">
+            <span>✅</span>
+            <span class="fab-label">Сохранить</span>
+            </button>
+        {% endif %}
+
+        <!-- 3. Мои карты -->
+        {% if logged_in %}
+            <a href="/profile" class="fab-action" title="Мои карты">
+            <span>📂</span>
+            <span class="fab-label">Мои карты</span>
+            </a>
+        {% endif %}
+
+        <!-- 4. Сбросить метки -->
+        <button class="fab-action" data-action="clear-all" title="Сбросить всё">
+            <span>🗑</span>
+            <span class="fab-label">Сбросить метки</span>
+        </button>
+
+        <!-- 5. Показать все метки -->
+        <button class="fab-action" data-action="toggle-sidebar" title="Показать все метки">
+            <span>📍</span>
+            <span class="fab-label">Все метки</span>
+        </button>
+
+        <!-- 6. Переключить вид карты -->
+        <button class="fab-action" data-action="toggle-view" title="Переключить спутник/карта">
+            <span>🌍</span>
+            <span class="fab-label">Спутник</span>
+        </button>
+
+        <button class="fab-action" data-action="export-image" title="Создать картинку-подарок">
+            <span>🖼</span>
+            <span class="fab-label">Распечатать</span>
+        </button>
+        </div>
     </div>
 
-        <!-- Кнопка открытия сайдбара -->
-    <button id="globalSidebarToggle" class="btn-icon" style="
-        position: absolute;
-        top: 20px;
-        left: 20px;
-        z-index: 1100;
-        background: var(--primary);
-        color: white;
-        border-radius: 50%;
-        width: 48px;
-        height: 48px;
-        box-shadow: 0 4px 15px rgba(233, 30, 99, 0.3);
-        font-weight: bold;
-    ">
-        ☰
-    </button>
     <div id="map"></div>
+
 
 
     <!-- Модальное окно: подтверждение -->
@@ -170,7 +189,7 @@
         <div class="modal-content">
             <h3 id="confirmModalTitle">Подтвердите действие</h3>
             <div class="modal-buttons">
-                <button onclick="confirmAction(false)" class="button">Отмена</button>
+                <button id="confirmModalCancelBtn" onclick="confirmAction(false)" class="button">Отмена</button>
                 <button id="confirmModalConfirmBtn" class="button primary">Да</button>
             </div>
         </div>
@@ -241,6 +260,21 @@
         </div>
     </div>
 
+    <!-- Модальное окно: ввод названия карты -->
+    <div id="nameModal" class="modal">
+        <div class="modal-content">
+            <h3>💬 Название вашей карты</h3>
+            <input type="text" id="mapNameInput" placeholder="Например: Наша первая поездка"
+                value=""
+                style="width:100%; padding:12px; margin:10px 0; border:1px solid #ffb6c1; border-radius:8px; font-size:15px;">
+            <p style="font-size:13px; color:#888;">Это имя будет отображаться при просмотре карты</p>
+            <div class="modal-buttons">
+                <button onclick="closeNameModal()" class="button">Отмена</button>
+                <button onclick="confirmSaveMap()" class="button primary">Продолжить</button>
+            </div>
+        </div>
+    </div>
+
 
     <!-- Передаём данные из Flask в безопасном JSON-виде -->
     <script id="map-edit-data" type="application/json">
@@ -250,6 +284,13 @@
             "mapData": {{ map_data | tojson }}
         }
     </script>
+    <script>
+        // ✅ Экспортируем в глобальные переменные
+        const mapData = JSON.parse(document.getElementById('map-edit-data').textContent);
+        window.editMode = mapData.editMode;
+        window.mapId = mapData.mapId;
+        window.mapData = mapData.mapData;
+    </script>
 
     <!-- Подключаем Leaflet -->
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -257,8 +298,58 @@
     <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
     <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
     <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet-image/0.0.3/leaflet-image.min.js"></script>
+    
+    <script>
+        if (typeof L !== 'undefined' && typeof L.leafletImage === 'function') {
+            window.leafletImage = L.leafletImage;
+        } else {
+            window.leafletImage = null;
+            console.warn("leaflet-image недоступен. Отключаем экспорт.");
+        }
+    </script>
+    
     <!-- Основной скрипт -->
     <script src="{{ url_for('static', filename='preloader.js') }}"></script>
     <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+    <script>
+        // === Глобальная переменная для хранения действия сохранения
+        let pendingSaveAction = null;
+
+        // === Показать модалку ввода названия
+        function showNameModal(action) {
+            const modal = document.getElementById('nameModal');
+            const input = document.getElementById('mapNameInput');
+
+            // Устанавливаем значение по умолчанию, если ещё не было
+            if (!input.value) {
+                input.value = 'Без названия'; // значение по умолчанию
+            }
+
+            modal.classList.add('active');
+            input.focus();
+
+            // Сохраняем действие (создать или обновить), которое выполнится после ввода
+            pendingSaveAction = action;
+        }
+
+        // === Закрыть модалку
+        function closeNameModal() {
+            document.getElementById('nameModal').classList.remove('active');
+            pendingSaveAction = null;
+        }
+
+        // === Подтвердить сохранение после ввода имени
+        function confirmSaveMap() {
+            const name = document.getElementById('mapNameInput').value.trim();
+            const finalName = name || 'Без названия'; // финальная проверка
+
+            if (pendingSaveAction) {
+                pendingSaveAction(finalName);
+            }
+            closeNameModal();
+        }
+    </script>
 </body>
 </html>

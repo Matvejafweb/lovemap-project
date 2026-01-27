@@ -1,0 +1,62 @@
+9. Инструкция по получению ключей для каждого провайдера:
+🔵 Google:
+Перейдите на Google Cloud Console
+
+Создайте новый проект
+
+Включите "Google+ API"
+
+В "OAuth consent screen" настройте информацию о приложении
+
+В "Credentials" создайте OAuth 2.0 Client ID
+
+Тип приложения: "Web application"
+
+Authorized redirect URIs: http://localhost:5000/auth/google/callback
+
+🔴 VK:
+Создайте приложение на VK Developers
+
+Тип приложения: "Standalone"
+
+Получите "Application ID" и "Secure key"
+для вк потом как появится хостинг https://id.vk.com/about/business/go/accounts/294506/create-app#/second-step
+
+В настройках укажите Redirect URI: http://localhost:5000/auth/vk/callback
+
+🟡 Yandex:
+Перейдите в Яндекс OAuth
+
+Зарегистрируйте новое приложение
+
+Получите "ID приложения" и "Пароль"
+
+Callback URI: http://localhost:5000/auth/yandex/callback
+
+⚫ GitHub:
+Зайдите в GitHub Developer settings
+
+New OAuth App
+
+Homepage URL: http://localhost:5000
+
+Authorization callback URL: http://localhost:5000/auth/github/callback
+
+
+
+
+
+
+✅ **БЕСПЛАТНО:**
+• 3 карты
+• 50 меток в месяц
+• 5 фото на метку
+• Базовая карта
+
+🎁 **ПРЕМИУМ:**
+• Неограниченные карты
+• 500+ меток в месяц
+• 20+ фото на метку
+• Спутниковые карты
+• Расширенная статистика
+• Кастомные иконки меток

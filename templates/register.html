@@ -14,26 +14,292 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="LoveMap">
 
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    
+    <!-- Иконки для VK и Яндекса -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
     <link rel="stylesheet" href="{{ url_for('static', filename='style-index.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='smooth.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='preloader.css') }}">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background: linear-gradient(135deg, #fff0f5 0%, #fff 100%);
+            margin: 0;
+            padding: 0;
+        }
+        
+        .auth-container {
+            max-width: 400px;
+            margin: 40px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.5s, transform 0.5s;
+            flex-grow: 1;
+            margin-bottom: 100px; /* Отступ для footer */
+        }
+        
+        .auth-container h1 {
+            color: #ff5c8d;
+            margin-bottom: 25px;
+            font-weight: 600;
+        }
+        
+        .auth-input {
+            width: 100%;
+            padding: 14px;
+            margin: 10px 0;
+            border: 2px solid #eee;
+            border-radius: 10px;
+            font-size: 16px;
+            font-family: 'Montserrat', sans-serif;
+            transition: border-color 0.3s;
+            box-sizing: border-box;
+        }
+        
+        .auth-input:focus {
+            outline: none;
+            border-color: #ff5c8d;
+        }
+        
+        .auth-button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 15px;
+            background: linear-gradient(135deg, #ff5c8d, #ff4081);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .auth-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 92, 141, 0.4);
+        }
+        
+        .auth-link {
+            color: #ff5c8d;
+            text-decoration: none;
+            font-weight: 600;
+            margin-left: 5px;
+        }
+        
+        .auth-link:hover {
+            text-decoration: underline;
+        }
+        
+        .flash-message {
+            padding: 12px 15px;
+            margin: 15px 0;
+            border-radius: 10px;
+            font-weight: 500;
+            font-size: 14px;
+        }
+        
+        .flash-success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .flash-danger {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .flash-warning {
+            background-color: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeaa7;
+        }
+        
+        .flash-info {
+            background-color: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+        
+        /* Стили для социальных кнопок */
+        .social-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            padding: 12px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 14px;
+            text-decoration: none;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+            margin-bottom: 10px;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .social-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .social-btn i {
+            font-size: 18px;
+            margin-right: 10px;
+        }
+        
+        .btn-google {
+            background: white;
+            color: #DB4437;
+            border-color: #ddd;
+        }
+        
+        .btn-vk {
+            background: #4C75A3;
+            color: white;
+            border-color: #4C75A3;
+        }
+        
+        .btn-yandex {
+            background: #FFCC00;
+            color: #000;
+            border-color: #FFCC00;
+        }
+        
+        .social-divider {
+            text-align: center;
+            margin: 20px 0;
+            position: relative;
+        }
+        
+        .social-divider::before {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: #eee;
+            z-index: 1;
+        }
+        
+        .social-divider span {
+            background: white;
+            padding: 0 15px;
+            color: #888;
+            font-size: 14px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        /* Иконки для VK и Яндекса */
+        .fab.fa-vk {
+            color: white;
+        }
+        
+        .fab.fa-yandex {
+            color: #000;
+        }
+        
+        /* Стиль для проверки паролей */
+        .password-match {
+            border-color: #2ecc71 !important;
+            box-shadow: 0 0 0 1px #2ecc71;
+        }
+        
+        .password-mismatch {
+            border-color: #e74c3c !important;
+            box-shadow: 0 0 0 1px #e74c3c;
+        }
+    </style>
 </head>
 <body>
-    <div class="controls">
-        <h1>🧩 Создай аккаунт</h1>
-        {% with messages = get_flashed_messages() %}
+    <div class="auth-container">
+        <h1><i class="bi bi-person-plus"></i> Создай аккаунт</h1>
+        
+        <!-- Отображение flash сообщений -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
             {% if messages %}
-                <p style="color: #e74c3c;">{{ messages[0] }}</p>
+                {% for category, message in messages %}
+                    <div class="flash-message flash-{{ category }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
             {% endif %}
         {% endwith %}
+        
+        <!-- Форма регистрации с CSRF токеном -->
         <form method="post">
-            <input type="text" name="username" placeholder="Имя пользователя" required style="margin:10px 0;"><br>
-            <input type="password" name="password" placeholder="Пароль" required style="margin:10px 0;"><br>
-            <button type="submit" class="button primary">Зарегистрироваться</button>
+            <!-- ВАЖНО: CSRF токен -->
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            
+            <input type="text" name="username" placeholder="Имя пользователя" required class="auth-input">
+            
+            <input type="password" name="password" placeholder="Пароль" required class="auth-input" id="password">
+            
+            <input type="password" name="confirm_password" placeholder="Подтвердите пароль" required class="auth-input" id="confirm_password">
+            
+            <button type="submit" class="auth-button">
+                <i class="bi bi-person-plus"></i> Зарегистрироваться
+            </button>
         </form>
-        <p>Уже есть аккаунт? <a style="text-decoration: none; color: #ff5c8d;" href="/login">Войти</a></p>
+        
+        <div class="social-divider">
+            <span>или используйте соцсети</span>
+        </div>
+        
+        <div class="social-login">
+            {% if config.GOOGLE_CLIENT_ID and config.GOOGLE_CLIENT_SECRET %}
+            <a href="{{ url_for('oauth_login', provider='google') }}" 
+               class="social-btn btn-google">
+                <i class="fab fa-google"></i> Google
+            </a>
+            {% endif %}
+            
+            {% if config.VK_CLIENT_ID and config.VK_CLIENT_SECRET %}
+            <a href="{{ url_for('oauth_login', provider='vk') }}" 
+               class="social-btn btn-vk">
+                <i class="fab fa-vk"></i> ВКонтакте
+            </a>
+            {% endif %}
+            
+            {% if config.YANDEX_CLIENT_ID and config.YANDEX_CLIENT_SECRET %}
+            <a href="{{ url_for('oauth_login', provider='yandex') }}" 
+               class="social-btn btn-yandex">
+                <i class="fab fa-yandex"></i> Яндекс
+            </a>
+            {% endif %}
+            
+            <!-- Если нет соцсетей, показываем сообщение -->
+            {% if not config.GOOGLE_CLIENT_ID and not config.VK_CLIENT_ID and not config.YANDEX_CLIENT_ID %}
+            <div class="alert alert-info mt-3" style="padding: 10px; border-radius: 10px; background: #f0f8ff; color: #0066cc;">
+                <i class="bi bi-info-circle"></i>
+                Вход через соцсети временно недоступен
+            </div>
+            {% endif %}
+        </div>
+
+        <p style="margin-top: 20px; font-size: 14px; color: #666;">
+            Уже есть аккаунт? 
+            <a href="{{ url_for('login') }}" class="auth-link">
+                <i class="bi bi-box-arrow-in-right"></i> Войти
+            </a>
+        </p>
     </div>
 
     <footer style="
@@ -41,7 +307,7 @@
         bottom: 0;
         left: 0;
         width: 100%;
-        padding: 24px 0;
+        padding: 20px 0;
         text-align: center;
         font-family: 'Montserrat', sans-serif;
         font-size: 14px;
@@ -49,14 +315,14 @@
         background: linear-gradient(to bottom, #fff8fa, #ffffff);
         border-top: 1px solid #ffeef2;
         box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
-        z-index: 1;
     ">
         <div style="
             max-width: 800px;
             margin: 0 auto;
+            padding: 0 20px;
         ">
             <p style="margin: 0; line-height: 1.5;">
-                <span style="font-weight: 500; color: #333;">Создано с любовью</span>
+                <span style="font-weight: 500; color: #333;">Создано с любовью <i class="bi bi-heart-fill" style="color: #ff5c8d;"></i></span>
                 <br>
                 <span style="color: #999;">
                     <span id="current-year"></span> • love.map — ваша история любви
@@ -67,6 +333,68 @@
 
     <script>
         document.getElementById('current-year').textContent = new Date().getFullYear();
+        
+        // Фокус на первом поле при загрузке
+        document.addEventListener('DOMContentLoaded', function() {
+            const firstInput = document.querySelector('input[name="username"]');
+            if (firstInput) {
+                firstInput.focus();
+            }
+            
+            // Проверка совпадения паролей
+            const password = document.getElementById('password');
+            const confirmPassword = document.getElementById('confirm_password');
+            
+            function checkPasswords() {
+                if (confirmPassword.value === '') {
+                    confirmPassword.classList.remove('password-match', 'password-mismatch');
+                    return;
+                }
+                
+                if (password.value === confirmPassword.value) {
+                    confirmPassword.classList.remove('password-mismatch');
+                    confirmPassword.classList.add('password-match');
+                } else {
+                    confirmPassword.classList.remove('password-match');
+                    confirmPassword.classList.add('password-mismatch');
+                }
+            }
+            
+            if (password && confirmPassword) {
+                password.addEventListener('input', checkPasswords);
+                confirmPassword.addEventListener('input', checkPasswords);
+            }
+            
+            // Плавная анимация загрузки
+            setTimeout(() => {
+                const container = document.querySelector('.auth-container');
+                container.style.opacity = '1';
+                container.style.transform = 'translateY(0)';
+            }, 100);
+            
+            // Проверка высоты контейнера
+            const container = document.querySelector('.auth-container');
+            const footer = document.querySelector('footer');
+            const windowHeight = window.innerHeight;
+            const containerHeight = container.offsetHeight;
+            
+            if (containerHeight + 150 > windowHeight) {
+                container.style.marginBottom = '120px';
+            }
+        });
+        
+        // Адаптация к изменению размера окна
+        window.addEventListener('resize', function() {
+            const container = document.querySelector('.auth-container');
+            const windowHeight = window.innerHeight;
+            const containerHeight = container.offsetHeight;
+            
+            if (containerHeight + 150 > windowHeight) {
+                container.style.marginBottom = '120px';
+            } else {
+                container.style.marginBottom = '100px';
+            }
+        });
     </script>
     <script src="{{ url_for('static', filename='preloader.js') }}"></script>
 </body>

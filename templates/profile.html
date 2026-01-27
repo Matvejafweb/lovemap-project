@@ -25,12 +25,33 @@
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
+    {% if session.get('oauth_provider') %}
+    <div class="alert alert-info mt-3">
+        <i class="bi bi-info-circle"></i>
+        Вы вошли через {{ session.oauth_provider|title }}
+    </div>
+    {% endif %}
     <div class="controls">
         <h1>❤️ Привет, {{ username }}!</h1>
         <p>Вот твои карты любви</p>
-        <a href="/create-new"><button class="button primary">➕ Создать новую</button></a>
-        <a href="/logout"><button class="button" style="background:#95a5a6;">Выход</button></a>
+        <!-- Кнопки: Создать и Удалить все -->
+        <div style="display: flex; flex-wrap: wrap; justify-content: center; margin: 15px 0;">
+            <a href="/create-new">
+                <button class="button primary">➕ Создать новую</button>
+            </a>
+
+            {% if maps %}
+            <button class="button danger" onclick="confirmDeleteAllMaps()">
+                🗑 Удалить все карты
+            </button>
+            {% endif %}
+
+            <a href="/logout">
+                <button class="button" style="background:#95a5a6;">Выход</button>
+            </a>
+        </div>
     </div>
+
 
     <div style="padding:20px; max-width:800px; margin:0 auto;">
         <!-- Вместо полного списка карт -->
@@ -120,7 +141,7 @@
                 {% endfor %}
                 
                 <!-- Пагинация -->
-                {% if total_pages > 1 %}
+                {% if false %}
                 <div style="text-align:center; margin:30px 0;">
                     {% if current_page > 1 %}
                     <a href="{{ url_for('profile', page=current_page-1) }}">
@@ -259,44 +280,63 @@
         document.getElementById('current-year').textContent = new Date().getFullYear();
     </script>
 
+
     <!-- Leaflet JS -->
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
         integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
         crossorigin="">
     </script>
-    <!-- jsPDF и AutoTable -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-    <script src="{{ url_for('static', filename='fonts/DejaVuSans.ttf') }}"></script>
+    <script>
+        function confirmDeleteAllMaps() {
+            showModal("Вы уверены, что хотите удалить ВСЕ свои карты? Это действие нельзя отменить.", function () {
+                console.log("✅ Подтверждено: удаление всех карт");
 
+                fetch("/delete-all", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    }
+                })
+                .then(response => {
+                    if (response.ok) {
+                        console.log("🎉 Все карты удалены. Перезагрузка...");
+                        showMessage("Все карты удалены", "info");
+                        setTimeout(() => {
+                            location.reload();
+                        }, 800);
+                    } else {
+                        response.text().then(text => {
+                            console.error("❌ Ошибка сервера:", text);
+                            showMessage("Ошибка: " + response.status, "error");
+                        });
+                    }
+                })
+                .catch(err => {
+                    console.error("🔥 Ошибка сети:", err);
+                    showMessage("Ошибка сети", "error");
+                });
+            });
+        }
+    </script>
     <script>
         function showModal(title, onConfirm) {
             const modal = document.getElementById('confirmModal');
             const titleEl = document.getElementById('confirmModalTitle');
             
-            // Сохраняем функцию
-            modal.onclickConfirm = onConfirm;
             titleEl.textContent = title;
-            modal.style.display = 'flex';
-
-            console.log("🟢 showModal: функция onConfirm сохранена");
+            modal.onclickConfirm = onConfirm;
+            modal.classList.add('active');  // ✅ Включаем модалку
         }
 
         function confirmAction(confirmed) {
             const modal = document.getElementById('confirmModal');
             
-            console.log("🔸 confirmAction вызван, confirmed =", confirmed);
-            console.log("🔸 modal.onclickConfirm существует?", typeof modal.onclickConfirm);
-
             if (confirmed && typeof modal.onclickConfirm === 'function') {
-                console.log("➡️ Выполняем переданную функцию...");
-                modal.onclickConfirm(); // ← вот тут должен быть вызов fetch
-            } else if (confirmed) {
-                console.warn("⚠️ Функция onConfirm не является функцией или не установлена");
+                modal.onclickConfirm();
             }
             
-            modal.style.display = 'none';
+            modal.classList.remove('active');  // ✅ Убираем
             modal.onclickConfirm = null;
-            delete modal.dataset.confirm;
         }
 
         function confirmDeleteMap(mapId, mapName) {
@@ -358,22 +398,7 @@
         function closeShareModal() {
             document.getElementById('shareModal').classList.remove('active');
         }
-        async function exportMapToPdf(button) {
-            const mapId = button.dataset.id;
-            
-            try {
-                const response = await fetch(`/api/map/${mapId}`);
-                const data = await response.json();
 
-                exportCurrentMapToPdf({
-                    mapName: data.name,
-                    mapId: data.id,
-                    markers: data.markers
-                });
-            } catch (err) {
-                showMessage("Не удалось загрузить данные", "error");
-            }
-        }
 
         // Закрытие по Escape
         document.addEventListener('keydown', (e) => {
@@ -389,19 +414,6 @@
         document.getElementById('current-year').textContent = new Date().getFullYear();
     </script>
     <script>
-        // === 🔥 ЭКСПОРТ В PDF (интеграция) ===
-
-        // Конфигурация
-        const PDF_CONFIG = {
-            primaryColor: '#ff5c8d',
-            lightColor: '#fff5f8',
-            textColor: '#333333',
-            secondaryText: '#666666',
-            borderRadius: 8,
-            pagePadding: 20,
-            qrSize: 60,
-            photoSize: 20
-        };
 
         // Функция для показа сообщений (уже есть, но перестрахуемся)
         function showMessage(text, type = "info") {
@@ -442,255 +454,6 @@
             }, 3000);
         }
 
-        // Загрузка фото с плейсхолдером
-        async function loadImage(src) {
-            return new Promise((resolve) => {
-                if (!src || src === '/static/placeholder.jpg') {
-                    // Создаём плейсхолдер
-                    const canvas = document.createElement('canvas');
-                    canvas.width = 300;
-                    canvas.height = 225;
-                    const ctx = canvas.getContext('2d');
-                    ctx.fillStyle = PDF_CONFIG.lightColor;
-                    ctx.fillRect(0, 0, canvas.width, canvas.height);
-                    ctx.fillStyle = PDF_CONFIG.primaryColor;
-                    ctx.font = '48px Arial';
-                    ctx.textAlign = 'center';
-                    ctx.textBaseline = 'middle';
-                    ctx.fillText('❤️', canvas.width/2, canvas.height/2 - 10);
-                    ctx.font = '14px Arial';
-                    ctx.fillStyle = PDF_CONFIG.secondaryText;
-                    ctx.fillText('Фото недоступно', canvas.width/2, canvas.height/2 + 40);
-                    resolve(canvas);
-                    return;
-                }
-
-                const img = new Image();
-                img.crossOrigin = 'Anonymous';
-                img.onload = () => resolve(img);
-                img.onerror = () => {
-                    // На случай ошибки — тоже плейсхолдер
-                    const canvas = document.createElement('canvas');
-                    canvas.width = 300;
-                    canvas.height = 225;
-                    const ctx = canvas.getContext('2d');
-                    ctx.fillStyle = '#f8f8f8';
-                    ctx.fillRect(0, 0, canvas.width, canvas.height);
-                    ctx.fillStyle = '#ccc';
-                    ctx.font = '24px Arial';
-                    ctx.textAlign = 'center';
-                    ctx.textBaseline = 'middle';
-                    ctx.fillText('📷', canvas.width/2, canvas.height/2);
-                    resolve(canvas);
-                };
-                img.src = src;
-            });
-        }
-
-        // Упрощённый QR (в реальности лучше использовать библиотеку)
-        function generateQRCode(text, size) {
-            const canvas = document.createElement('canvas');
-            canvas.width = size;
-            canvas.height = size;
-            const ctx = canvas.getContext('2d');
-            
-            // Белый фон
-            ctx.fillStyle = '#fff';
-            ctx.fillRect(0, 0, size, size);
-            
-            // QR-подобный блок
-            ctx.fillStyle = PDF_CONFIG.primaryColor;
-            ctx.fillRect(size * 0.15, size * 0.15, size * 0.7, size * 0.7);
-            
-            // Центр с сердечком
-            ctx.fillStyle = '#fff';
-            ctx.fillRect(size * 0.3, size * 0.3, size * 0.4, size * 0.4);
-            ctx.fillStyle = PDF_CONFIG.primaryColor;
-            ctx.font = 'bold 16px Arial';
-            ctx.textAlign = 'center';
-            ctx.textBaseline = 'middle';
-            ctx.fillText('❤️', size/2, size/2);
-            
-            return canvas;
-        }
-
-        async function exportCurrentMapToPdf(data) {
-            const btn = document.activeElement;
-
-            try {
-                if (btn) {
-                    btn.disabled = true;
-                    const originalText = btn.textContent;
-                    btn.textContent = '🔄 Создаём PDF...';
-                    setTimeout(() => { btn.textContent = originalText; }, 2000);
-                }
-
-                const { jsPDF } = window.jspdf;
-                const doc = new jsPDF('p', 'mm', 'a4');
-                const pageWidth = doc.internal.pageSize.getWidth();
-                const pageHeight = doc.internal.pageSize.getHeight();
-
-                // === ✅ УСТАНАВЛИВАЕМ ШРИФТ С КИРИЛЛИЦЕЙ ===
-                doc.setFont('DejaVuSans'); // ← он уже доступен благодаря vfs_fonts.js
-                doc.setFontSize(12); // базовый размер
-
-
-                // === ОСНОВНОЙ ЦВЕТ ===
-                const primaryColor = [255, 92, 141]; // #ff5c8d
-
-                // === 1. ТИТУЛЬНЫЙ ЛИСТ ===
-                doc.setFillColor(255, 245, 248); // #fff5f8
-                doc.rect(0, 0, pageWidth, pageHeight, 'F');
-
-                doc.setFillColor(255, 255, 255);
-                doc.setDrawColor(240, 240, 240);
-                doc.roundedRect(15, 15, pageWidth - 30, pageHeight - 30, 8, 8, 'FD');
-
-                // Заголовок
-                doc.setFont('DejaVuSans', 'normal');
-                doc.setFont(undefined, 'bold'); // жирный шрифт
-                doc.setFontSize(28);
-                doc.setTextColor(51, 51, 51);
-                const titleWidth = doc.getTextWidth(data.mapName);
-                doc.text(data.mapName, (pageWidth - titleWidth) / 2, 50);
-
-                // Сердечко
-                doc.setFontSize(40);
-                doc.setTextColor(...primaryColor);
-                doc.text('❤️', pageWidth / 2, 70, null, null, 'center');
-
-                // Дата
-                doc.setFont('DejaVuSans', 'normal');
-
-                doc.setFontSize(14);
-                doc.setTextColor(102, 102, 102);
-                const createdDate = new Date().toLocaleDateString('ru-RU', {
-                    day: 'numeric', month: 'long', year: 'numeric'
-                });
-                doc.text(`Создано: ${createdDate}`, pageWidth / 2, 85, null, null, 'center');
-
-                // QR-код
-                const qrSize = 60;
-                const qrX = (pageWidth - qrSize) / 2;
-                const qrY = 100;
-                const qrCode = generateQRCode(`https://love.map/map/${data.mapId}`, qrSize);
-                doc.addImage(qrCode, 'PNG', qrX, qrY, qrSize, qrSize);
-
-                doc.setDrawColor(...primaryColor);
-                doc.setLineWidth(1);
-                doc.roundedRect(qrX - 3, qrY - 3, qrSize + 6, qrSize + 6, 4, 4, 'D');
-
-                doc.setFontSize(12);
-                doc.setTextColor(102, 102, 102);
-                doc.text('Отсканируй, чтобы открыть', pageWidth / 2, qrY + qrSize + 10, null, null, 'center');
-
-                doc.setDrawColor(230, 230, 230);
-                doc.setLineWidth(0.5);
-                doc.line(30, qrY + qrSize + 20, pageWidth - 30, qrY + qrSize + 20);
-
-                doc.setFontSize(16);
-                doc.setTextColor(51, 51, 51);
-                const memoriesText = `${data.markers.length} воспоминани${data.markers.length % 10 === 1 ? 'е' : 'я'}`;
-                doc.text(memoriesText, pageWidth / 2, qrY + qrSize + 35, null, null, 'center');
-
-                doc.setFontSize(10);
-                doc.setTextColor(153, 153, 153);
-                const year = new Date().getFullYear();
-                doc.text(`love.map — ваша история любви • ${year}`, pageWidth / 2, pageHeight - 15, null, null, 'center');
-
-                // === 2. СТРАНИЦЫ С МЕТКАМИ ===
-                for (let i = 0; i < data.markers.length; i++) {
-                    if (i > 0) doc.addPage();
-
-                    const marker = data.markers[i];
-                    doc.setFillColor(255, 255, 255);
-                    doc.rect(0, 0, pageWidth, pageHeight, 'F');
-
-                    // Заголовок
-                    doc.setFont('DejaVuSans', 'normal');
-                    doc.setFont(undefined, 'bold'); // жирный шрифт
-                    doc.setFontSize(20);
-                    doc.setTextColor(51, 51, 51);
-                    doc.text(`Воспоминание ${i + 1}`, 20, 25);
-
-                    // Линия
-                    doc.setDrawColor(...primaryColor);
-                    doc.setLineWidth(2);
-                    doc.line(20, 30, 50, 30);
-
-                    // Дата
-                    const markerDate = new Date(marker.createdAt).toLocaleDateString('ru-RU', {
-                        day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit'
-                    });
-                    doc.setFont('DejaVuSans', 'normal');
-
-                    doc.setFontSize(12);
-                    doc.setTextColor(102, 102, 102);
-                    doc.text(markerDate, 20, 40);
-
-                    // Подпись
-                    doc.setFont('DejaVuSans', 'normal');
-                    doc.setFont(undefined, 'bold'); // жирный шрифт
-                    doc.setFontSize(18);
-                    doc.setTextColor(51, 51, 51);
-                    const captionLines = doc.splitTextToSize(marker.caption || 'Без названия', pageWidth - 40);
-                    doc.text(captionLines, 20, 55);
-
-                    // Фото (поддержка галереи)
-                    const photos = marker.photos && Array.isArray(marker.photos) ? marker.photos : (marker.photo ? [marker.photo] : []);
-                    if (photos.length > 0 && photos[0] !== '/static/placeholder.jpg') {
-                        // Показываем все фото из галереи
-                        let currentY = 70;
-                        for (let i = 0; i < photos.length; i++) {
-                            try {
-                                const img = await loadImage(photos[i]);
-                                // Сохраняем пропорции изображения
-                                const imgWidth = 150;
-                                const imgHeight = (img.height * imgWidth) / img.width; // Соотношение сторон
-
-                                // Позиционируем по центру
-                                const imgX = (pageWidth - imgWidth) / 2;
-                                
-                                // Если фото не помещается, добавляем новую страницу
-                                if (currentY + imgHeight > pageHeight - 30 && i > 0) {
-                                    doc.addPage();
-                                    currentY = 70;
-                                }
-
-                                doc.addImage(img, 'JPEG', imgX, currentY, imgWidth, imgHeight);
-                                doc.setDrawColor(...primaryColor);
-                                doc.setLineWidth(1);
-                                doc.roundedRect(imgX - 2, currentY - 2, imgWidth + 4, imgHeight + 4, 4, 4, 'D');
-                                
-                                // Смещаем следующее фото вниз
-                                currentY += imgHeight + 15;
-                            } catch (e) {
-                                console.warn('Не удалось загрузить фото', photos[i]);
-                            }
-                        }
-                    }
-
-                    // Декор
-                    doc.setFontSize(24);
-                    doc.setTextColor(...primaryColor);
-                    doc.text('❤️', pageWidth - 30, pageHeight - 30);
-                    doc.setFontSize(10);
-                    doc.setTextColor(153, 153, 153);
-                    doc.text(`Страница ${i + 2}`, pageWidth / 2, pageHeight - 10, null, null, 'center');
-                }
-
-                // Сохранение
-                const safeName = data.mapName.replace(/[<>:"/\\|?*]/g, '_').trim() || 'Карта_любви';
-                doc.save(`${safeName}.pdf`);
-                showMessage('✅ PDF успешно создан!');
-
-            } catch (error) {
-                console.error('Ошибка PDF:', error);
-                showMessage('❌ Ошибка создания PDF', 'error');
-            } finally {
-                if (btn) btn.disabled = false;
-            }
-        }
     </script>
     <script src="{{ url_for('static', filename='preloader.js') }}"></script>
 </body>

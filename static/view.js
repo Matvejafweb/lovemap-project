@@ -730,7 +730,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // Создаем слои
-    lightTiles = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    lightTiles = L.tileLayer('https://{s}.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png', {
         attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
     });
     
@@ -804,6 +804,87 @@ document.addEventListener('DOMContentLoaded', () => {
     setTimeout(() => {
         initViewSidebar();
     }, 500);
+
+    function toggleSidebar(open = !document.getElementById('sidebar').classList.contains('open')) {
+        const sidebar = document.getElementById('sidebar');
+        if (open) {
+            sidebar.classList.remove('closed');
+            sidebar.classList.add('open');
+        } else {
+            sidebar.classList.add('closed');
+            sidebar.classList.remove('open');
+        }
+    }
+
+    function initSwipeForSidebar() {
+        const sidebar = document.getElementById('sidebar');
+        if (!sidebar) {
+            console.warn('❌ #sidebar не найден при инициализации свайпа');
+            return;
+        }
+
+        let touchStartX = 0;
+        let touchStartY = 0;
+        let isSwiping = false;
+        const swipeThreshold = 20; // Минимальное смещение для распознавания свайпа
+
+        // Позиционирование
+        Object.assign(sidebar.style, {
+            position: 'fixed',
+            top: 0,
+            left: 0,
+            height: '100%',
+            zIndex: 1050,
+            overflow: 'hidden',
+            transition: 'transform 0.2s ease-out'
+        });
+
+        sidebar.addEventListener('touchstart', function(e) {
+            // Разрешаем свайп только если сайдбар открыт
+            if (!sidebar.classList.contains('open')) return;
+
+            const touch = e.touches[0];
+            touchStartX = touch.clientX;
+            touchStartY = touch.clientY;
+            isSwiping = true;
+        }, { passive: true });
+
+        sidebar.addEventListener('touchmove', function(e) {
+            if (!isSwiping) return;
+
+            const touch = e.touches[0];
+            const diffX = touch.clientX - touchStartX;
+            const diffY = Math.abs(touch.clientY - touchStartY);
+
+            // Разрешаем только горизонтальный свайп (вправо ←)
+            if (diffY < 50 && diffX < 0) {
+                e.preventDefault(); // 🔥 Только с passive: false
+                sidebar.style.transform = `translateX(${diffX}px)`; // двигаем влево
+            }
+        }, { passive: false }); // ← Критично: passive: false
+
+        sidebar.addEventListener('touchend', function() {
+            if (!isSwiping) return;
+            isSwiping = false;
+
+            const transform = window.getComputedStyle(sidebar).transform;
+            let currentX = 0;
+            if (transform !== 'none') {
+                currentX = parseFloat(transform.split(',')[4]);
+            }
+
+            // Сбрасываем transition и transform
+            sidebar.style.transition = 'transform 0.2s ease-out';
+            sidebar.style.transform = '';
+
+            // Если свайп был значительным влево — закрываем
+            if (currentX < -swipeThreshold) {
+                toggleSidebar(false);
+            }
+        }, { passive: true });
+    }
+    initSwipeForSidebar();
+
 });
 
 // Экспортируем функции для глобального доступа

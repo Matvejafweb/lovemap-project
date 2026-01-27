@@ -1,0 +1,1156 @@
+2026-01-27 20:43:36,051 - __main__ - INFO - Ѕаза данных инициализирована
+2026-01-27 20:43:37,322 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.1.71:5000
+2026-01-27 20:43:37,322 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2026-01-27 20:43:41,427 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 20:43:41] "GET /register HTTP/1.1" 200 -
+2026-01-27 20:43:41,598 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 20:43:41] "[36mGET /static/style-index.css HTTP/1.1[0m" 304 -
+2026-01-27 20:43:41,604 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 20:43:41] "[36mGET /static/smooth.css HTTP/1.1[0m" 304 -
+2026-01-27 20:43:41,610 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 20:43:41] "[36mGET /static/preloader.js HTTP/1.1[0m" 304 -
+2026-01-27 20:43:41,611 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 20:43:41] "GET /static/manifest.json HTTP/1.1" 200 -
+2026-01-27 20:43:41,612 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 20:43:41] "[36mGET /static/preloader.css HTTP/1.1[0m" 304 -
+2026-01-27 20:43:41,686 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 20:43:41] "[36mGET /static/icon-192.png HTTP/1.1[0m" 304 -
+2026-01-27 20:43:41,687 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 20:43:41] "[36mGET /static/manifest.json HTTP/1.1[0m" 304 -
+2026-01-27 20:43:41,691 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 20:43:41] "[36mGET /static/icon-192.png HTTP/1.1[0m" 304 -
+2026-01-27 20:43:46,235 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 20:43:46] "GET /login HTTP/1.1" 200 -
+2026-01-27 20:43:46,256 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 20:43:46] "[36mGET /static/style-index.css HTTP/1.1[0m" 304 -
+2026-01-27 20:43:46,257 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 20:43:46] "GET /static/manifest.json HTTP/1.1" 200 -
+2026-01-27 20:43:46,258 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 20:43:46] "[36mGET /static/smooth.css HTTP/1.1[0m" 304 -
+2026-01-27 20:43:46,260 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 20:43:46] "[36mGET /static/preloader.css HTTP/1.1[0m" 304 -
+2026-01-27 20:43:46,260 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 20:43:46] "[36mGET /static/preloader.js HTTP/1.1[0m" 304 -
+2026-01-27 20:43:46,307 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 20:43:46] "[36mGET /static/manifest.json HTTP/1.1[0m" 304 -
+2026-01-27 20:43:46,311 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 20:43:46] "[36mGET /static/icon-192.png HTTP/1.1[0m" 304 -
+2026-01-27 20:43:47,471 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 20:43:47] "GET /register HTTP/1.1" 200 -
+2026-01-27 20:43:47,491 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 20:43:47] "[36mGET /static/style-index.css HTTP/1.1[0m" 304 -
+2026-01-27 20:43:47,492 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 20:43:47] "GET /static/manifest.json HTTP/1.1" 200 -
+2026-01-27 20:43:47,493 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 20:43:47] "[36mGET /static/smooth.css HTTP/1.1[0m" 304 -
+2026-01-27 20:43:47,495 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 20:43:47] "[36mGET /static/preloader.css HTTP/1.1[0m" 304 -
+2026-01-27 20:43:47,496 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 20:43:47] "[36mGET /static/preloader.js HTTP/1.1[0m" 304 -
+2026-01-27 20:43:47,512 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 20:43:47] "[36mGET /static/manifest.json HTTP/1.1[0m" 304 -
+2026-01-27 20:43:47,517 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 20:43:47] "[36mGET /static/icon-192.png HTTP/1.1[0m" 304 -
+2026-01-27 20:43:53,213 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 20:43:53] "[36mGET /static/style-index.css HTTP/1.1[0m" 304 -
+2026-01-27 20:43:53,213 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 20:43:53] "[36mGET /static/preloader.css HTTP/1.1[0m" 304 -
+2026-01-27 20:43:53,213 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 20:43:53] "[36mGET /static/smooth.css HTTP/1.1[0m" 304 -
+2026-01-27 20:43:53,214 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 20:43:53] "[36mGET /static/manifest.json HTTP/1.1[0m" 304 -
+2026-01-27 20:43:53,226 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 20:43:53] "[33mGET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1[0m" 404 -
+2026-01-27 20:44:04,283 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 20:44:04] "[32mPOST /register HTTP/1.1[0m" 302 -
+2026-01-27 20:44:04,286 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 20:44:04] "GET /login HTTP/1.1" 200 -
+2026-01-27 20:44:04,308 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 20:44:04] "GET /static/manifest.json HTTP/1.1" 200 -
+2026-01-27 20:44:04,309 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 20:44:04] "[36mGET /static/style-index.css HTTP/1.1[0m" 304 -
+2026-01-27 20:44:04,310 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 20:44:04] "[36mGET /static/smooth.css HTTP/1.1[0m" 304 -
+2026-01-27 20:44:04,312 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 20:44:04] "[36mGET /static/preloader.css HTTP/1.1[0m" 304 -
+2026-01-27 20:44:04,313 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 20:44:04] "[36mGET /static/preloader.js HTTP/1.1[0m" 304 -
+2026-01-27 20:44:04,341 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 20:44:04] "[36mGET /static/manifest.json HTTP/1.1[0m" 304 -
+2026-01-27 20:44:04,345 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 20:44:04] "[36mGET /static/icon-192.png HTTP/1.1[0m" 304 -
+2026-01-27 20:44:07,226 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 20:44:07] "[32mPOST /login HTTP/1.1[0m" 302 -
+2026-01-27 20:44:07,242 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 20:44:07] "GET /profile HTTP/1.1" 200 -
+2026-01-27 20:44:07,260 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 20:44:07] "GET /static/manifest.json HTTP/1.1" 200 -
+2026-01-27 20:44:07,261 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 20:44:07] "[36mGET /static/style-index.css HTTP/1.1[0m" 304 -
+2026-01-27 20:44:07,263 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 20:44:07] "[36mGET /static/smooth.css HTTP/1.1[0m" 304 -
+2026-01-27 20:44:07,264 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 20:44:07] "[36mGET /static/preloader.css HTTP/1.1[0m" 304 -
+2026-01-27 20:44:07,265 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 20:44:07] "[36mGET /static/preloader.js HTTP/1.1[0m" 304 -
+2026-01-27 20:44:07,289 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 20:44:07] "[36mGET /static/manifest.json HTTP/1.1[0m" 304 -
+2026-01-27 20:44:07,296 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 20:44:07] "[36mGET /static/icon-192.png HTTP/1.1[0m" 304 -
+2026-01-27 20:46:51,780 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 20:46:51] "[32mPOST /login HTTP/1.1[0m" 302 -
+2026-01-27 20:46:51,785 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 20:46:51] "GET /profile HTTP/1.1" 200 -
+2026-01-27 20:46:51,808 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 20:46:51] "[36mGET /static/style-index.css HTTP/1.1[0m" 304 -
+2026-01-27 20:46:51,808 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 20:46:51] "GET /static/manifest.json HTTP/1.1" 200 -
+2026-01-27 20:46:51,809 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 20:46:51] "[36mGET /static/smooth.css HTTP/1.1[0m" 304 -
+2026-01-27 20:46:51,812 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 20:46:51] "[36mGET /static/preloader.css HTTP/1.1[0m" 304 -
+2026-01-27 20:46:51,813 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 20:46:51] "[36mGET /static/preloader.js HTTP/1.1[0m" 304 -
+2026-01-27 20:46:51,841 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 20:46:51] "[36mGET /static/manifest.json HTTP/1.1[0m" 304 -
+2026-01-27 20:46:51,845 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 20:46:51] "[36mGET /static/icon-192.png HTTP/1.1[0m" 304 -
+2026-01-27 20:46:55,123 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 20:46:55] "GET /create-new HTTP/1.1" 200 -
+2026-01-27 20:46:55,141 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 20:46:55] "GET /static/manifest.json HTTP/1.1" 200 -
+2026-01-27 20:46:55,141 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 20:46:55] "[36mGET /static/style-index.css HTTP/1.1[0m" 304 -
+2026-01-27 20:46:55,143 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 20:46:55] "[36mGET /static/smooth.css HTTP/1.1[0m" 304 -
+2026-01-27 20:46:55,144 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 20:46:55] "[36mGET /static/preloader.css HTTP/1.1[0m" 304 -
+2026-01-27 20:46:55,148 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 20:46:55] "[36mGET /static/preloader.js HTTP/1.1[0m" 304 -
+2026-01-27 20:46:55,148 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 20:46:55] "[36mGET /static/script.js HTTP/1.1[0m" 304 -
+2026-01-27 20:46:55,965 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 20:46:55] "[36mGET /static/manifest.json HTTP/1.1[0m" 304 -
+2026-01-27 20:46:55,969 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 20:46:55] "[36mGET /static/icon-192.png HTTP/1.1[0m" 304 -
+2026-01-27 20:47:48,898 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 20:47:48] "POST /upload-photo HTTP/1.1" 200 -
+2026-01-27 20:47:48,905 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 20:47:48] "POST /create HTTP/1.1" 200 -
+2026-01-27 20:47:52,793 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 20:47:52] "GET /export/c9b6855d HTTP/1.1" 200 -
+2026-01-27 20:47:52,823 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 20:47:52] "GET /static/qr/c9b6855d.png HTTP/1.1" 200 -
+2026-01-27 20:47:55,963 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 20:47:55] "[36mGET /static/qr/c9b6855d.png HTTP/1.1[0m" 304 -
+2026-01-27 20:47:56,060 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 20:47:56] "[36mGET /static/qr/c9b6855d.png HTTP/1.1[0m" 304 -
+2026-01-27 20:48:12,315 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 20:48:12] "GET /map/c9b6855d HTTP/1.1" 200 -
+2026-01-27 20:48:12,393 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 20:48:12] "GET /static/manifest.json HTTP/1.1" 200 -
+2026-01-27 20:48:12,394 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 20:48:12] "[36mGET /static/style-view.css HTTP/1.1[0m" 304 -
+2026-01-27 20:48:12,394 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 20:48:12] "[36mGET /static/smooth.css HTTP/1.1[0m" 304 -
+2026-01-27 20:48:12,395 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 20:48:12] "[36mGET /static/preloader.css HTTP/1.1[0m" 304 -
+2026-01-27 20:48:12,399 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 20:48:12] "[36mGET /static/preloader.js HTTP/1.1[0m" 304 -
+2026-01-27 20:48:12,399 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 20:48:12] "[36mGET /static/view.js HTTP/1.1[0m" 304 -
+2026-01-27 20:48:12,519 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 20:48:12] "[36mGET /static/manifest.json HTTP/1.1[0m" 304 -
+2026-01-27 20:48:12,524 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 20:48:12] "[36mGET /static/icon-192.png HTTP/1.1[0m" 304 -
+2026-01-27 20:48:17,666 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 20:48:17] "GET /static/uploads/photo-0bf413ad.jpg HTTP/1.1" 200 -
+2026-01-27 20:49:00,754 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 20:49:00] "GET /static/manifest.json HTTP/1.1" 200 -
+2026-01-27 20:49:00,792 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 20:49:00] "[36mGET /static/manifest.json HTTP/1.1[0m" 304 -
+2026-01-27 20:49:00,795 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 20:49:00] "[36mGET /static/icon-192.png HTTP/1.1[0m" 304 -
+2026-01-27 20:49:25,867 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 20:49:25] "GET /admin HTTP/1.1" 200 -
+2026-01-27 20:49:32,450 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 20:49:32] "GET /admin/users HTTP/1.1" 200 -
+2026-01-27 20:49:36,370 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 20:49:36] "GET /admin/maps HTTP/1.1" 200 -
+2026-01-27 20:49:44,249 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 20:49:44] "GET /admin/logs HTTP/1.1" 200 -
+2026-01-27 20:49:45,658 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 20:49:45] "GET /admin HTTP/1.1" 200 -
+2026-01-27 20:49:57,746 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 20:49:57] "[32mGET / HTTP/1.1[0m" 302 -
+2026-01-27 20:49:57,761 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 20:49:57] "GET /profile HTTP/1.1" 200 -
+2026-01-27 20:49:57,834 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 20:49:57] "[36mGET /static/smooth.css HTTP/1.1[0m" 304 -
+2026-01-27 20:49:57,834 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 20:49:57] "[36mGET /static/style-index.css HTTP/1.1[0m" 304 -
+2026-01-27 20:49:57,835 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 20:49:57] "[36mGET /static/preloader.css HTTP/1.1[0m" 304 -
+2026-01-27 20:49:57,838 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 20:49:57] "[36mGET /static/uploads/photo-0bf413ad.jpg HTTP/1.1[0m" 304 -
+2026-01-27 20:49:57,840 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 20:49:57] "[36mGET /static/preloader.js HTTP/1.1[0m" 304 -
+2026-01-27 20:49:59,305 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 20:49:59] "GET /register HTTP/1.1" 200 -
+2026-01-27 20:49:59,419 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 20:49:59] "[36mGET /static/style-index.css HTTP/1.1[0m" 304 -
+2026-01-27 20:49:59,430 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 20:49:59] "[36mGET /static/smooth.css HTTP/1.1[0m" 304 -
+2026-01-27 20:49:59,430 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 20:49:59] "[36mGET /static/preloader.css HTTP/1.1[0m" 304 -
+2026-01-27 20:49:59,432 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 20:49:59] "[36mGET /static/preloader.js HTTP/1.1[0m" 304 -
+2026-01-27 20:49:59,433 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 20:49:59] "GET /static/manifest.json HTTP/1.1" 200 -
+2026-01-27 20:49:59,535 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 20:49:59] "[36mGET /static/manifest.json HTTP/1.1[0m" 304 -
+2026-01-27 20:49:59,539 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 20:49:59] "[36mGET /static/icon-192.png HTTP/1.1[0m" 304 -
+2026-01-27 21:01:34,044 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:01:34] "GET /register HTTP/1.1" 200 -
+2026-01-27 21:01:34,057 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:01:34] "[36mGET /static/style-index.css HTTP/1.1[0m" 304 -
+2026-01-27 21:01:34,058 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:01:34] "GET /static/manifest.json HTTP/1.1" 200 -
+2026-01-27 21:01:34,058 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:01:34] "[36mGET /static/smooth.css HTTP/1.1[0m" 304 -
+2026-01-27 21:01:34,059 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:01:34] "[36mGET /static/preloader.css HTTP/1.1[0m" 304 -
+2026-01-27 21:01:34,060 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:01:34] "[36mGET /static/preloader.js HTTP/1.1[0m" 304 -
+2026-01-27 21:01:34,083 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:01:34] "[36mGET /static/icon-192.png HTTP/1.1[0m" 304 -
+2026-01-27 21:01:34,084 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:01:34] "[36mGET /static/manifest.json HTTP/1.1[0m" 304 -
+2026-01-27 21:01:34,089 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:01:34] "[36mGET /static/icon-192.png HTTP/1.1[0m" 304 -
+2026-01-27 21:02:34,584 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:02:34] "GET /register HTTP/1.1" 200 -
+2026-01-27 21:02:34,598 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:02:34] "[36mGET /static/style-index.css HTTP/1.1[0m" 304 -
+2026-01-27 21:02:34,599 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:02:34] "GET /static/manifest.json HTTP/1.1" 200 -
+2026-01-27 21:02:34,601 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:02:34] "[36mGET /static/smooth.css HTTP/1.1[0m" 304 -
+2026-01-27 21:02:34,602 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:02:34] "[36mGET /static/preloader.css HTTP/1.1[0m" 304 -
+2026-01-27 21:02:34,604 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:02:34] "[36mGET /static/preloader.js HTTP/1.1[0m" 304 -
+2026-01-27 21:02:34,618 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:02:34] "[36mGET /static/icon-192.png HTTP/1.1[0m" 304 -
+2026-01-27 21:02:34,618 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:02:34] "[36mGET /static/manifest.json HTTP/1.1[0m" 304 -
+2026-01-27 21:02:34,627 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:02:34] "[36mGET /static/icon-192.png HTTP/1.1[0m" 304 -
+2026-01-27 21:04:29,640 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:04:29] "GET /register HTTP/1.1" 200 -
+2026-01-27 21:04:29,655 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:04:29] "[36mGET /static/style-index.css HTTP/1.1[0m" 304 -
+2026-01-27 21:04:29,656 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:04:29] "GET /static/manifest.json HTTP/1.1" 200 -
+2026-01-27 21:04:29,657 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:04:29] "[36mGET /static/smooth.css HTTP/1.1[0m" 304 -
+2026-01-27 21:04:29,658 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:04:29] "[36mGET /static/preloader.css HTTP/1.1[0m" 304 -
+2026-01-27 21:04:29,659 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:04:29] "[36mGET /static/preloader.js HTTP/1.1[0m" 304 -
+2026-01-27 21:04:29,692 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:04:29] "[36mGET /static/icon-192.png HTTP/1.1[0m" 304 -
+2026-01-27 21:04:29,692 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:04:29] "[36mGET /static/manifest.json HTTP/1.1[0m" 304 -
+2026-01-27 21:04:29,697 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:04:29] "[36mGET /static/icon-192.png HTTP/1.1[0m" 304 -
+2026-01-27 21:05:43,023 - __main__ - INFO - Ѕаза данных инициализирована
+2026-01-27 21:05:44,298 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.1.71:5000
+2026-01-27 21:05:44,298 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2026-01-27 21:05:45,355 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:05:45] "GET /register HTTP/1.1" 200 -
+2026-01-27 21:05:45,472 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:05:45] "[36mGET /static/style-index.css HTTP/1.1[0m" 304 -
+2026-01-27 21:05:45,482 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:05:45] "GET /static/manifest.json HTTP/1.1" 200 -
+2026-01-27 21:05:45,485 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:05:45] "[36mGET /static/smooth.css HTTP/1.1[0m" 304 -
+2026-01-27 21:05:45,487 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:05:45] "[36mGET /static/preloader.css HTTP/1.1[0m" 304 -
+2026-01-27 21:05:45,488 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:05:45] "[36mGET /static/preloader.js HTTP/1.1[0m" 304 -
+2026-01-27 21:05:45,759 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:05:45] "[36mGET /static/icon-192.png HTTP/1.1[0m" 304 -
+2026-01-27 21:05:45,760 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:05:45] "[36mGET /static/manifest.json HTTP/1.1[0m" 304 -
+2026-01-27 21:05:45,764 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:05:45] "[36mGET /static/icon-192.png HTTP/1.1[0m" 304 -
+2026-01-27 21:08:17,438 - __main__ - INFO - Ѕаза данных инициализирована
+2026-01-27 21:08:18,710 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.1.71:5000
+2026-01-27 21:08:18,710 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2026-01-27 21:08:20,193 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:08:20] "GET /register HTTP/1.1" 200 -
+2026-01-27 21:08:20,308 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:08:20] "[36mGET /static/style-index.css HTTP/1.1[0m" 304 -
+2026-01-27 21:08:20,312 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:08:20] "GET /static/manifest.json HTTP/1.1" 200 -
+2026-01-27 21:08:20,315 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:08:20] "[36mGET /static/smooth.css HTTP/1.1[0m" 304 -
+2026-01-27 21:08:20,318 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:08:20] "[36mGET /static/preloader.js HTTP/1.1[0m" 304 -
+2026-01-27 21:08:20,320 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:08:20] "[36mGET /static/preloader.css HTTP/1.1[0m" 304 -
+2026-01-27 21:08:20,349 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:08:20] "[36mGET /static/icon-192.png HTTP/1.1[0m" 304 -
+2026-01-27 21:08:20,351 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:08:20] "[36mGET /static/manifest.json HTTP/1.1[0m" 304 -
+2026-01-27 21:08:20,355 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:08:20] "[36mGET /static/icon-192.png HTTP/1.1[0m" 304 -
+2026-01-27 21:11:58,035 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:11:58] "GET /register HTTP/1.1" 200 -
+2026-01-27 21:11:58,048 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:11:58] "[36mGET /static/style-index.css HTTP/1.1[0m" 304 -
+2026-01-27 21:11:58,048 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:11:58] "GET /static/manifest.json HTTP/1.1" 200 -
+2026-01-27 21:11:58,050 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:11:58] "[36mGET /static/smooth.css HTTP/1.1[0m" 304 -
+2026-01-27 21:11:58,051 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:11:58] "[36mGET /static/preloader.css HTTP/1.1[0m" 304 -
+2026-01-27 21:11:58,052 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:11:58] "[36mGET /static/preloader.js HTTP/1.1[0m" 304 -
+2026-01-27 21:11:58,081 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:11:58] "[36mGET /static/icon-192.png HTTP/1.1[0m" 304 -
+2026-01-27 21:11:58,082 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:11:58] "[36mGET /static/manifest.json HTTP/1.1[0m" 304 -
+2026-01-27 21:11:58,086 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:11:58] "[36mGET /static/icon-192.png HTTP/1.1[0m" 304 -
+2026-01-27 21:12:18,009 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:12:18] "GET /register HTTP/1.1" 200 -
+2026-01-27 21:12:18,025 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:12:18] "[36mGET /static/style-index.css HTTP/1.1[0m" 304 -
+2026-01-27 21:12:18,026 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:12:18] "GET /static/manifest.json HTTP/1.1" 200 -
+2026-01-27 21:12:18,027 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:12:18] "[36mGET /static/smooth.css HTTP/1.1[0m" 304 -
+2026-01-27 21:12:18,029 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:12:18] "[36mGET /static/preloader.css HTTP/1.1[0m" 304 -
+2026-01-27 21:12:18,029 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:12:18] "[36mGET /static/preloader.js HTTP/1.1[0m" 304 -
+2026-01-27 21:12:18,052 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:12:18] "[36mGET /static/icon-192.png HTTP/1.1[0m" 304 -
+2026-01-27 21:12:18,056 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:12:18] "[36mGET /static/manifest.json HTTP/1.1[0m" 304 -
+2026-01-27 21:12:18,062 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:12:18] "[36mGET /static/icon-192.png HTTP/1.1[0m" 304 -
+2026-01-27 21:13:43,431 - __main__ - INFO - Ѕаза данных инициализирована
+2026-01-27 21:13:44,695 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.1.71:5000
+2026-01-27 21:13:44,695 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2026-01-27 21:13:49,227 - app - ERROR - Exception on /register [GET]
+Traceback (most recent call last):
+  File "C:\Users\matve\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+  File "C:\Users\matve\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "C:\Users\matve\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\matve\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\matve\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask_limiter\_limits.py", line 326, in __inner
+    return cast(R, flask.current_app.ensure_sync(obj)(*a, **k))
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\matve\Desktop\лучша€ верси€ (22.01.2026 00 07) Ч копи€\app.py", line 323, in register
+    return render_template("register.html")
+  File "C:\Users\matve\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\templating.py", line 150, in render_template
+    return _render(app, template, context)
+  File "C:\Users\matve\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\templating.py", line 131, in _render
+    rv = template.render(context)
+  File "C:\Users\matve\AppData\Local\Programs\Python\Python313\Lib\site-packages\jinja2\environment.py", line 1295, in render
+    self.environment.handle_exception()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\matve\AppData\Local\Programs\Python\Python313\Lib\site-packages\jinja2\environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "C:\Users\matve\Desktop\лучша€ верси€ (22.01.2026 00 07) Ч копи€\templates\register.html", line 265, in top-level template code
+    {% if not config('GOOGLE_CLIENT_ID') and not config('VK_CLIENT_ID') and not config('YANDEX_CLIENT_ID')%}
+    ^^^^^^^^^^^^^
+TypeError: 'Config' object is not callable
+2026-01-27 21:13:49,231 - __main__ - ERROR - 500 error: 500 Internal Server Error: The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.
+Traceback (most recent call last):
+  File "C:\Users\matve\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+  File "C:\Users\matve\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "C:\Users\matve\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\matve\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\matve\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask_limiter\_limits.py", line 326, in __inner
+    return cast(R, flask.current_app.ensure_sync(obj)(*a, **k))
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\matve\Desktop\лучша€ верси€ (22.01.2026 00 07) Ч копи€\app.py", line 323, in register
+    return render_template("register.html")
+  File "C:\Users\matve\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\templating.py", line 150, in render_template
+    return _render(app, template, context)
+  File "C:\Users\matve\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\templating.py", line 131, in _render
+    rv = template.render(context)
+  File "C:\Users\matve\AppData\Local\Programs\Python\Python313\Lib\site-packages\jinja2\environment.py", line 1295, in render
+    self.environment.handle_exception()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\matve\AppData\Local\Programs\Python\Python313\Lib\site-packages\jinja2\environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "C:\Users\matve\Desktop\лучша€ верси€ (22.01.2026 00 07) Ч копи€\templates\register.html", line 265, in top-level template code
+    {% if not config('GOOGLE_CLIENT_ID') and not config('VK_CLIENT_ID') and not config('YANDEX_CLIENT_ID')%}
+    ^^^^^^^^^^^^^
+TypeError: 'Config' object is not callable
+2026-01-27 21:13:49,234 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:13:49] "[35m[1mGET /register HTTP/1.1[0m" 500 -
+2026-01-27 21:14:46,926 - __main__ - INFO - Ѕаза данных инициализирована
+2026-01-27 21:14:48,197 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.1.71:5000
+2026-01-27 21:14:48,197 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2026-01-27 21:14:50,409 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:14:50] "GET /register HTTP/1.1" 200 -
+2026-01-27 21:14:50,530 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:14:50] "[36mGET /static/style-index.css HTTP/1.1[0m" 304 -
+2026-01-27 21:14:50,531 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:14:50] "[36mGET /static/smooth.css HTTP/1.1[0m" 304 -
+2026-01-27 21:14:50,532 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:14:50] "GET /static/manifest.json HTTP/1.1" 200 -
+2026-01-27 21:14:50,533 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:14:50] "[36mGET /static/preloader.css HTTP/1.1[0m" 304 -
+2026-01-27 21:14:50,534 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:14:50] "[36mGET /static/preloader.js HTTP/1.1[0m" 304 -
+2026-01-27 21:14:50,561 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:14:50] "[36mGET /static/manifest.json HTTP/1.1[0m" 304 -
+2026-01-27 21:14:50,562 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:14:50] "[36mGET /static/icon-192.png HTTP/1.1[0m" 304 -
+2026-01-27 21:14:50,565 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:14:50] "[36mGET /static/icon-192.png HTTP/1.1[0m" 304 -
+2026-01-27 21:14:59,485 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:14:59] "[32mGET /auth/google/login HTTP/1.1[0m" 302 -
+2026-01-27 21:15:02,703 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:15:02] "[32mGET /auth/vk/login HTTP/1.1[0m" 302 -
+2026-01-27 21:15:04,607 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:15:04] "[32mGET /auth/yandex/login HTTP/1.1[0m" 302 -
+2026-01-27 21:15:10,833 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:15:10] "[32mGET /auth/google/login HTTP/1.1[0m" 302 -
+2026-01-27 21:15:14,948 - __main__ - ERROR - ќшибка OAuth callback дл€ google: OpenIDMixin.parse_id_token() missing 1 required positional argument: 'nonce'
+Traceback (most recent call last):
+  File "C:\Users\matve\Desktop\лучша€ верси€ (22.01.2026 00 07) Ч копи€\app.py", line 1939, in oauth_callback
+    userinfo = oauth.google.parse_id_token(token)
+TypeError: OpenIDMixin.parse_id_token() missing 1 required positional argument: 'nonce'
+2026-01-27 21:15:14,950 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:15:14] "[32mGET /auth/google/callback?state=T1rF1zmteiw8JbzPw0JS5w&code=4/0ASc3gC2cPxptl2g5fSld1tjUkkZjs-II71zk30aElSTomamXQTfYvYPNh19T9H3XFqZtXA&scope=email+profile+https://www.googleapis.com/auth/userinfo.profile+https://www.googleapis.com/auth/userinfo.email+openid&authuser=0&prompt=consent HTTP/1.1[0m" 302 -
+2026-01-27 21:15:14,962 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:15:14] "GET /login HTTP/1.1" 200 -
+2026-01-27 21:15:15,085 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:15:15] "GET /static/manifest.json HTTP/1.1" 200 -
+2026-01-27 21:15:15,088 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:15:15] "[36mGET /static/style-index.css HTTP/1.1[0m" 304 -
+2026-01-27 21:15:15,089 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:15:15] "[36mGET /static/smooth.css HTTP/1.1[0m" 304 -
+2026-01-27 21:15:15,090 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:15:15] "[36mGET /static/preloader.css HTTP/1.1[0m" 304 -
+2026-01-27 21:15:15,091 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:15:15] "[36mGET /static/preloader.js HTTP/1.1[0m" 304 -
+2026-01-27 21:15:15,168 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:15:15] "[36mGET /static/manifest.json HTTP/1.1[0m" 304 -
+2026-01-27 21:15:15,171 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:15:15] "[36mGET /static/icon-192.png HTTP/1.1[0m" 304 -
+2026-01-27 21:15:55,187 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:15:55] "GET /register HTTP/1.1" 200 -
+2026-01-27 21:15:55,254 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:15:55] "[36mGET /static/style-index.css HTTP/1.1[0m" 304 -
+2026-01-27 21:15:55,255 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:15:55] "[36mGET /static/smooth.css HTTP/1.1[0m" 304 -
+2026-01-27 21:15:55,256 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:15:55] "[36mGET /static/preloader.css HTTP/1.1[0m" 304 -
+2026-01-27 21:15:55,263 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:15:55] "[36mGET /static/preloader.js HTTP/1.1[0m" 304 -
+2026-01-27 21:15:56,358 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:15:56] "GET /static/manifest.json HTTP/1.1" 200 -
+2026-01-27 21:15:56,375 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:15:56] "[36mGET /static/manifest.json HTTP/1.1[0m" 304 -
+2026-01-27 21:15:56,380 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:15:56] "[36mGET /static/icon-192.png HTTP/1.1[0m" 304 -
+2026-01-27 21:15:58,967 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:15:58] "[32mGET /auth/google/login HTTP/1.1[0m" 302 -
+2026-01-27 21:16:01,204 - __main__ - ERROR - ќшибка OAuth callback дл€ google: OpenIDMixin.parse_id_token() missing 1 required positional argument: 'nonce'
+Traceback (most recent call last):
+  File "C:\Users\matve\Desktop\лучша€ верси€ (22.01.2026 00 07) Ч копи€\app.py", line 1939, in oauth_callback
+    userinfo = oauth.google.parse_id_token(token)
+TypeError: OpenIDMixin.parse_id_token() missing 1 required positional argument: 'nonce'
+2026-01-27 21:16:01,205 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:16:01] "[32mGET /auth/google/callback?state=i46pGcriOyMt2rf6vYco4Q&code=4/0ASc3gC28kS0MfoKq-W-9lFELJV09aNqgbz3woC1VI8YUJ6AxUPZGZZP6YIHnjTF3weTDAw&scope=email+profile+https://www.googleapis.com/auth/userinfo.email+https://www.googleapis.com/auth/userinfo.profile+openid&authuser=0&prompt=none HTTP/1.1[0m" 302 -
+2026-01-27 21:16:01,209 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:16:01] "GET /login HTTP/1.1" 200 -
+2026-01-27 21:16:01,325 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:16:01] "GET /static/manifest.json HTTP/1.1" 200 -
+2026-01-27 21:16:01,330 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:16:01] "[36mGET /static/style-index.css HTTP/1.1[0m" 304 -
+2026-01-27 21:16:01,330 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:16:01] "[36mGET /static/smooth.css HTTP/1.1[0m" 304 -
+2026-01-27 21:16:01,330 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:16:01] "[36mGET /static/preloader.css HTTP/1.1[0m" 304 -
+2026-01-27 21:16:01,331 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:16:01] "[36mGET /static/preloader.js HTTP/1.1[0m" 304 -
+2026-01-27 21:16:01,408 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:16:01] "[36mGET /static/manifest.json HTTP/1.1[0m" 304 -
+2026-01-27 21:16:01,411 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:16:01] "[36mGET /static/icon-192.png HTTP/1.1[0m" 304 -
+2026-01-27 21:16:16,861 - __main__ - INFO - Ѕаза данных инициализирована
+2026-01-27 21:16:18,124 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.1.71:5000
+2026-01-27 21:16:18,125 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2026-01-27 21:16:24,392 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:16:24] "GET /register HTTP/1.1" 200 -
+2026-01-27 21:16:24,501 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:16:24] "GET /static/manifest.json HTTP/1.1" 200 -
+2026-01-27 21:16:24,504 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:16:24] "[36mGET /static/style-index.css HTTP/1.1[0m" 304 -
+2026-01-27 21:16:24,512 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:16:24] "[36mGET /static/smooth.css HTTP/1.1[0m" 304 -
+2026-01-27 21:16:24,513 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:16:24] "[36mGET /static/preloader.js HTTP/1.1[0m" 304 -
+2026-01-27 21:16:24,514 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:16:24] "[36mGET /static/preloader.css HTTP/1.1[0m" 304 -
+2026-01-27 21:16:24,548 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:16:24] "[36mGET /static/icon-192.png HTTP/1.1[0m" 304 -
+2026-01-27 21:16:24,549 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:16:24] "[36mGET /static/manifest.json HTTP/1.1[0m" 304 -
+2026-01-27 21:16:24,555 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:16:24] "[36mGET /static/icon-192.png HTTP/1.1[0m" 304 -
+2026-01-27 21:16:26,818 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:16:26] "[32mGET /auth/google/login HTTP/1.1[0m" 302 -
+2026-01-27 21:16:29,448 - __main__ - ERROR - ќшибка OAuth callback дл€ google: OpenIDMixin.parse_id_token() missing 1 required positional argument: 'nonce'
+Traceback (most recent call last):
+  File "C:\Users\matve\Desktop\лучша€ верси€ (22.01.2026 00 07) Ч копи€\app.py", line 1939, in oauth_callback
+    userinfo = oauth.google.parse_id_token(token)
+TypeError: OpenIDMixin.parse_id_token() missing 1 required positional argument: 'nonce'
+2026-01-27 21:16:29,449 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:16:29] "[32mGET /auth/google/callback?state=F1wZ2ywaKiej3bqHw1qJCA&code=4/0ASc3gC1PCEwD0chw4ICeICQDM4K9FThXl56qb_tOs8zXzHnx4A5Qzy60JZJjaPdGeBVkJA&scope=email+profile+https://www.googleapis.com/auth/userinfo.email+openid+https://www.googleapis.com/auth/userinfo.profile&authuser=0&prompt=none HTTP/1.1[0m" 302 -
+2026-01-27 21:16:29,460 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:16:29] "GET /login HTTP/1.1" 200 -
+2026-01-27 21:16:29,588 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:16:29] "GET /static/manifest.json HTTP/1.1" 200 -
+2026-01-27 21:16:29,590 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:16:29] "[36mGET /static/style-index.css HTTP/1.1[0m" 304 -
+2026-01-27 21:16:29,590 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:16:29] "[36mGET /static/smooth.css HTTP/1.1[0m" 304 -
+2026-01-27 21:16:29,591 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:16:29] "[36mGET /static/preloader.css HTTP/1.1[0m" 304 -
+2026-01-27 21:16:29,595 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:16:29] "[36mGET /static/preloader.js HTTP/1.1[0m" 304 -
+2026-01-27 21:16:29,681 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:16:29] "[36mGET /static/manifest.json HTTP/1.1[0m" 304 -
+2026-01-27 21:16:29,689 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:16:29] "[36mGET /static/icon-192.png HTTP/1.1[0m" 304 -
+2026-01-27 21:17:31,552 - __main__ - INFO - Ѕаза данных инициализирована
+2026-01-27 21:17:32,820 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.1.71:5000
+2026-01-27 21:17:32,820 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2026-01-27 21:17:33,866 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:17:33] "GET /login HTTP/1.1" 200 -
+2026-01-27 21:17:34,011 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:17:34] "GET /static/manifest.json HTTP/1.1" 200 -
+2026-01-27 21:17:34,054 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:17:34] "[36mGET /static/manifest.json HTTP/1.1[0m" 304 -
+2026-01-27 21:17:34,057 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:17:34] "[36mGET /static/icon-192.png HTTP/1.1[0m" 304 -
+2026-01-27 21:17:35,284 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:17:35] "GET /register HTTP/1.1" 200 -
+2026-01-27 21:17:35,305 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:17:35] "[36mGET /static/style-index.css HTTP/1.1[0m" 304 -
+2026-01-27 21:17:35,307 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:17:35] "GET /static/manifest.json HTTP/1.1" 200 -
+2026-01-27 21:17:35,308 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:17:35] "[36mGET /static/smooth.css HTTP/1.1[0m" 304 -
+2026-01-27 21:17:35,309 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:17:35] "[36mGET /static/preloader.css HTTP/1.1[0m" 304 -
+2026-01-27 21:17:35,310 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:17:35] "[36mGET /static/preloader.js HTTP/1.1[0m" 304 -
+2026-01-27 21:17:35,329 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:17:35] "[36mGET /static/manifest.json HTTP/1.1[0m" 304 -
+2026-01-27 21:17:35,334 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:17:35] "[36mGET /static/icon-192.png HTTP/1.1[0m" 304 -
+2026-01-27 21:17:37,584 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:17:37] "[32mGET /auth/google/login HTTP/1.1[0m" 302 -
+2026-01-27 21:17:42,510 - __main__ - INFO - === OAuth Callback дл€ google ===
+2026-01-27 21:17:42,511 - __main__ - INFO - ѕараметры запроса: {'state': 'qD6C_1t_QDtgRHCzhRuzrg', 'code': '4/0ASc3gC1mO1ZYO6FydIHy4uQ1g3SJX4ZkLyQh8Zd-GorFA-Tak2_TJ3NlE4PGAZrl_zJxrQ', 'scope': 'email profile https://www.googleapis.com/auth/userinfo.email https://www.googleapis.com/auth/userinfo.profile openid', 'authuser': '0', 'prompt': 'none'}
+2026-01-27 21:17:42,511 - __main__ - INFO -  уки: ImmutableMultiDict([('_ym_uid', '1760466737864207425'), ('_ym_d', '1760466737'), ('session', '.eJztlFtvmzAYhv8LUnPThpPB4EjRlLWdqqWb2nRrpd0gx3aCFcd2wKQpVf_7DCRd19Fp2m4nQAZ_5_cBHp2sNNiwbKnUUrBscwZPs8Bk12dmObs4rfNZVRdLZ_ToUGxws0olCXNGjpbleY1v0c0qned6mu70eeWcOAWjvGDEZFXBrVdujB55XhAmrm-PYBT7vu_hyuReV9EjWIg5JisbWxViH1LaGEyIqqQp3c7RJWrtKU81saG3Ddsk7wpWaiVLlpkHzcZEUTYggjNpMk7HgY_iGKZBCFGChgIncai5lnyzrXC0glSXIaW5zzAi-Ya7WOtDsapkBVHS2ERN3cHLqcZNg0dgchR-sOfzZHanmc1uNY3Zpctkbw4TDkqibJP2kpweszXm4lgXasEFG7QQxv3qD1rJx72CP504bKedUZBAFIMkjRM3TkGaJNbwM9nttP4kPg45_zqrQ87RdPE5GV73kd3cX61AeIcv-Zeb6eWtuMsB-U_238j2q78n2yv4K7IQITdK4zDy4x9oH7CkbJd9Y_xqKdcTTWUA5FTA9xfUn7xE--fsupRvs2spuZ2XW1RtkCp4zX4PbJ4CDBcIkgAsovmcpTGiUYJgBGIEQAr_ikPXxa8chFpyab07EIcnLhdqT-MNwV5JnviRC32YAGgN7dyZhbrllBVWkO4lcA6WQ__W4u3RP9vaos2H1f9zffoObQvXCQ.aXjzMQ.3fMhF32vz1kmzzOQlCAYoovohvU')])
+2026-01-27 21:17:42,943 - __main__ - ERROR - ќшибка OAuth callback дл€ google: OpenIDMixin.parse_id_token() missing 1 required positional argument: 'nonce'
+Traceback (most recent call last):
+  File "C:\Users\matve\Desktop\лучша€ верси€ (22.01.2026 00 07) Ч копи€\app.py", line 1942, in oauth_callback
+    userinfo = oauth.google.parse_id_token(token)
+TypeError: OpenIDMixin.parse_id_token() missing 1 required positional argument: 'nonce'
+2026-01-27 21:17:42,945 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:17:42] "[32mGET /auth/google/callback?state=qD6C_1t_QDtgRHCzhRuzrg&code=4/0ASc3gC1mO1ZYO6FydIHy4uQ1g3SJX4ZkLyQh8Zd-GorFA-Tak2_TJ3NlE4PGAZrl_zJxrQ&scope=email+profile+https://www.googleapis.com/auth/userinfo.email+https://www.googleapis.com/auth/userinfo.profile+openid&authuser=0&prompt=none HTTP/1.1[0m" 302 -
+2026-01-27 21:17:42,949 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:17:42] "GET /login HTTP/1.1" 200 -
+2026-01-27 21:17:43,091 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:17:43] "[36mGET /static/style-index.css HTTP/1.1[0m" 304 -
+2026-01-27 21:17:43,092 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:17:43] "GET /static/manifest.json HTTP/1.1" 200 -
+2026-01-27 21:17:43,094 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:17:43] "[36mGET /static/smooth.css HTTP/1.1[0m" 304 -
+2026-01-27 21:17:43,095 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:17:43] "[36mGET /static/preloader.css HTTP/1.1[0m" 304 -
+2026-01-27 21:17:43,102 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:17:43] "[36mGET /static/preloader.js HTTP/1.1[0m" 304 -
+2026-01-27 21:17:43,179 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:17:43] "[36mGET /static/manifest.json HTTP/1.1[0m" 304 -
+2026-01-27 21:17:43,184 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:17:43] "[36mGET /static/icon-192.png HTTP/1.1[0m" 304 -
+2026-01-27 21:19:22,133 - __main__ - INFO - Ѕаза данных инициализирована
+2026-01-27 21:19:23,395 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.1.71:5000
+2026-01-27 21:19:23,395 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2026-01-27 21:19:25,177 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:19:25] "GET /register HTTP/1.1" 200 -
+2026-01-27 21:19:25,298 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:19:25] "GET /static/manifest.json HTTP/1.1" 200 -
+2026-01-27 21:19:25,304 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:19:25] "[36mGET /static/style-index.css HTTP/1.1[0m" 304 -
+2026-01-27 21:19:25,305 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:19:25] "[36mGET /static/smooth.css HTTP/1.1[0m" 304 -
+2026-01-27 21:19:25,306 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:19:25] "[36mGET /static/preloader.css HTTP/1.1[0m" 304 -
+2026-01-27 21:19:25,308 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:19:25] "[36mGET /static/preloader.js HTTP/1.1[0m" 304 -
+2026-01-27 21:19:25,327 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:19:25] "[36mGET /static/manifest.json HTTP/1.1[0m" 304 -
+2026-01-27 21:19:25,333 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:19:25] "[36mGET /static/icon-192.png HTTP/1.1[0m" 304 -
+2026-01-27 21:19:27,080 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:19:27] "[32mGET /auth/google/login HTTP/1.1[0m" 302 -
+2026-01-27 21:19:29,116 - __main__ - INFO - === OAuth Callback дл€ google ===
+2026-01-27 21:19:29,117 - __main__ - INFO - ѕараметры запроса: {'state': 'Qv9J1KjI1sSLpIz-phhv_Q', 'code': '4/0ASc3gC0O4fjbyXlqBTY8f2qdfBhI77npGdL7dYMasdPYwNRlM6z1rQ7T-brTBb1CW0oaXg', 'scope': 'email profile https://www.googleapis.com/auth/userinfo.email https://www.googleapis.com/auth/userinfo.profile openid', 'authuser': '0', 'prompt': 'none'}
+2026-01-27 21:19:29,117 - __main__ - INFO -  уки: ImmutableMultiDict([('_ym_uid', '1760466737864207425'), ('_ym_d', '1760466737'), ('session', '.eJztlFtv0zAYhv9LpPVma85x4koVKkLA1g02CkziJnJtpzF1bddxQtdp_x0naccYLUJwi3Jw4s_f6X2c3Dt5ZZCh-ULKBaf5TQMvgunX86CaXarz7VCVZZPfOKN7hyCD2lFIgakzcl6peKVnoHqzEZVZarNuivfOmaMpYZpik9ea2VWlMWrkeUGYur49glHi-76HalN6fUYPI87nCC-tb635zqWyPghjWQtTuf1CF8uVJz3Z-oZeE3ZBXmhaKSkqmps7RcdYEjrAnFFhckbGgQ-TBGRBCGAKhxylSaiYEmzd1CheAqKqkJDSpwjics1cpNQ-WV1RjaUwNlCbd_C0q3Fb4Ek0OQlf2_OxMzvT9man2sLs0EeyD_sOBxWWtkh7CUZO6Qoxfqq0LBingw7C-LD6g07y8UHBH84culHOKEgBTKIUAluNvWcpsJaf0TbT7RW_GDL26cM2ZAxOi3fp8CDa9bfrZRTeokv2cTa9_Mxvywj_R_tvaA-rv0N7UPBnaAGEbpwlYewnP9DeIUHoJv9C2fVCrCaKiCASUw5eviX-5CnaP2fXhzzOrqPk9qtcXXdOUrMt_T2weRYhUECAg6iI53OaJZDEdqfGUQKjKAN_xaGv4lcOXC6YsKt7EPs3Jgq5o3FEsGeSp37sAh-kUfsxdX3nFmrDCNVWkH4TOHvLvn5r8XboH21dUms48nd9-A6GrNcW.aXjznw.bTUSQFsnUovxqiSRqOBI6SPl3O8')])
+2026-01-27 21:19:29,512 - __main__ - INFO - Google token получен
+2026-01-27 21:19:29,749 - __main__ - INFO - Google userinfo получен: matvejnakonecnyj1@gmail.com
+2026-01-27 21:19:29,751 - __main__ - ERROR - ќшибка OAuth callback дл€ google: 'sqlite3.Connection' object has no attribute 'lastrowid'
+Traceback (most recent call last):
+  File "C:\Users\matve\Desktop\лучша€ верси€ (22.01.2026 00 07) Ч копи€\app.py", line 1982, in oauth_callback
+    user = find_or_create_user_from_oauth(
+        provider,
+        provider_user,
+        token.get('access_token')
+    )
+  File "C:\Users\matve\Desktop\лучша€ верси€ (22.01.2026 00 07) Ч копи€\app.py", line 1860, in find_or_create_user_from_oauth
+    user_id = conn.lastrowid
+              ^^^^^^^^^^^^^^
+AttributeError: 'sqlite3.Connection' object has no attribute 'lastrowid'
+2026-01-27 21:19:29,754 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:19:29] "[32mGET /auth/google/callback?state=Qv9J1KjI1sSLpIz-phhv_Q&code=4/0ASc3gC0O4fjbyXlqBTY8f2qdfBhI77npGdL7dYMasdPYwNRlM6z1rQ7T-brTBb1CW0oaXg&scope=email+profile+https://www.googleapis.com/auth/userinfo.email+https://www.googleapis.com/auth/userinfo.profile+openid&authuser=0&prompt=none HTTP/1.1[0m" 302 -
+2026-01-27 21:19:29,764 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:19:29] "GET /login HTTP/1.1" 200 -
+2026-01-27 21:19:29,889 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:19:29] "GET /static/manifest.json HTTP/1.1" 200 -
+2026-01-27 21:19:29,892 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:19:29] "[36mGET /static/style-index.css HTTP/1.1[0m" 304 -
+2026-01-27 21:19:29,892 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:19:29] "[36mGET /static/smooth.css HTTP/1.1[0m" 304 -
+2026-01-27 21:19:29,893 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:19:29] "[36mGET /static/preloader.css HTTP/1.1[0m" 304 -
+2026-01-27 21:19:29,894 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:19:29] "[36mGET /static/preloader.js HTTP/1.1[0m" 304 -
+2026-01-27 21:19:29,968 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:19:29] "[36mGET /static/manifest.json HTTP/1.1[0m" 304 -
+2026-01-27 21:19:29,971 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:19:29] "[36mGET /static/icon-192.png HTTP/1.1[0m" 304 -
+2026-01-27 21:20:11,940 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:20:11] "GET /register HTTP/1.1" 200 -
+2026-01-27 21:20:11,965 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:20:11] "GET /static/manifest.json HTTP/1.1" 200 -
+2026-01-27 21:20:11,966 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:20:11] "[36mGET /static/style-index.css HTTP/1.1[0m" 304 -
+2026-01-27 21:20:11,968 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:20:11] "[36mGET /static/smooth.css HTTP/1.1[0m" 304 -
+2026-01-27 21:20:11,969 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:20:11] "[36mGET /static/preloader.css HTTP/1.1[0m" 304 -
+2026-01-27 21:20:11,971 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:20:11] "[36mGET /static/preloader.js HTTP/1.1[0m" 304 -
+2026-01-27 21:20:12,008 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:20:12] "[36mGET /static/manifest.json HTTP/1.1[0m" 304 -
+2026-01-27 21:20:12,012 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:20:12] "[36mGET /static/icon-192.png HTTP/1.1[0m" 304 -
+2026-01-27 21:20:13,186 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:20:13] "[32mGET /auth/google/login HTTP/1.1[0m" 302 -
+2026-01-27 21:20:15,361 - __main__ - INFO - === OAuth Callback дл€ google ===
+2026-01-27 21:20:15,361 - __main__ - INFO - ѕараметры запроса: {'state': 'PLPQNczUTG2ZGAIolUAJxQ', 'code': '4/0ASc3gC0MZzk6Z-k-yf6Kf-_92mCnbI66OCXm5qoaw9fQEgOBSEXA5GuFSkuVGpYzOa3MXw', 'scope': 'email profile openid https://www.googleapis.com/auth/userinfo.email https://www.googleapis.com/auth/userinfo.profile', 'authuser': '0', 'prompt': 'none'}
+2026-01-27 21:20:15,362 - __main__ - INFO -  уки: ImmutableMultiDict([('_ym_uid', '1760466737864207425'), ('_ym_d', '1760466737'), ('session', '.eJztlFtv2jAYhv9LpHLTkjh24iRIaKKa1q3Qinawar2JjG2IhbHdHBil6n-fk0DXbjBN2-2UgxN_5_eJ8uSkRUlKni60Xkiejkfjm2u6nU4u4P3F4JOW08Hl5sbpPTmMlKRelVaUOz2HRe83i9nodvTVnEvAsmU1iZ0zJ-dM5JyWaZUL65WVpel5ng8jF9jD74UAAI9UZea1FT1KpJwRurSxVS53IYWNIZTqSpWF2zq6VK887ek6Fnpr2CR5l_PCaFXwtHw0vE814x0qBVdlKljfB0kY4tiHOImSriRRCI0wSjysKxIsMTMFZCwDnCQ0exAuMWZfrCp4TrUqbaK6buf1VP26wRM0OIEf7Pkymd2pZ7NbdWN2aTPZh_2EnYJq26S9lGCnfEWEPDW5ngvJOw2E_mH1O43k_YOCP585fGOcnh_hJEQx8JHrxyEG0Brekl0Pt1fysivE9HYLhUiG8-uoe5Dsw7fxEsE7MhKTz8PRF3mXIfqf7L-RPaz-juxBwd-StbfEDeIQBiD8gfaRKMY36T0X44VaDQxTPlJDic8_MjB4jfbP2bUpj7NrKLmtl5tXTZDOxZb_HtgsRgTPE0x9NA9mMx6HCQuiBAcoTBCK8V9xaLv4lYPUC6Gsdwti_ybUXO9oHBHsJ8kjELgY4Ahha2jmTi3UtWA8t4K0H4Gzt-z7txZvh_7F1hS1hiM_1-fvSXLULw.aXjzzQ.yLny19E__OBPOppa_rjqiRLRLKo')])
+2026-01-27 21:20:15,496 - __main__ - INFO - Google token получен
+2026-01-27 21:20:15,723 - __main__ - INFO - Google userinfo получен: matvejnakonecnyj1@gmail.com
+2026-01-27 21:20:15,725 - __main__ - ERROR - ќшибка OAuth callback дл€ google: 'sqlite3.Connection' object has no attribute 'lastrowid'
+Traceback (most recent call last):
+  File "C:\Users\matve\Desktop\лучша€ верси€ (22.01.2026 00 07) Ч копи€\app.py", line 1982, in oauth_callback
+    user = find_or_create_user_from_oauth(
+        provider,
+        provider_user,
+        token.get('access_token')
+    )
+  File "C:\Users\matve\Desktop\лучша€ верси€ (22.01.2026 00 07) Ч копи€\app.py", line 1860, in find_or_create_user_from_oauth
+    user_id = conn.lastrowid
+              ^^^^^^^^^^^^^^
+AttributeError: 'sqlite3.Connection' object has no attribute 'lastrowid'
+2026-01-27 21:20:15,727 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:20:15] "[32mGET /auth/google/callback?state=PLPQNczUTG2ZGAIolUAJxQ&code=4/0ASc3gC0MZzk6Z-k-yf6Kf-_92mCnbI66OCXm5qoaw9fQEgOBSEXA5GuFSkuVGpYzOa3MXw&scope=email+profile+openid+https://www.googleapis.com/auth/userinfo.email+https://www.googleapis.com/auth/userinfo.profile&authuser=0&prompt=none HTTP/1.1[0m" 302 -
+2026-01-27 21:20:15,732 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:20:15] "GET /login HTTP/1.1" 200 -
+2026-01-27 21:20:15,864 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:20:15] "GET /static/manifest.json HTTP/1.1" 200 -
+2026-01-27 21:20:15,865 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:20:15] "[36mGET /static/style-index.css HTTP/1.1[0m" 304 -
+2026-01-27 21:20:15,866 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:20:15] "[36mGET /static/smooth.css HTTP/1.1[0m" 304 -
+2026-01-27 21:20:15,867 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:20:15] "[36mGET /static/preloader.css HTTP/1.1[0m" 304 -
+2026-01-27 21:20:15,869 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:20:15] "[36mGET /static/preloader.js HTTP/1.1[0m" 304 -
+2026-01-27 21:20:15,944 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:20:15] "[36mGET /static/manifest.json HTTP/1.1[0m" 304 -
+2026-01-27 21:20:15,947 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:20:15] "[36mGET /static/icon-192.png HTTP/1.1[0m" 304 -
+2026-01-27 21:21:09,955 - __main__ - INFO - Ѕаза данных инициализирована
+2026-01-27 21:21:11,222 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.1.71:5000
+2026-01-27 21:21:11,222 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2026-01-27 21:21:11,407 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:21:11] "GET /register HTTP/1.1" 200 -
+2026-01-27 21:21:11,516 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:21:11] "GET /static/manifest.json HTTP/1.1" 200 -
+2026-01-27 21:21:11,520 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:21:11] "[36mGET /static/smooth.css HTTP/1.1[0m" 304 -
+2026-01-27 21:21:11,521 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:21:11] "[36mGET /static/preloader.css HTTP/1.1[0m" 304 -
+2026-01-27 21:21:11,521 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:21:11] "[36mGET /static/style-index.css HTTP/1.1[0m" 304 -
+2026-01-27 21:21:11,642 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:21:11] "[36mGET /static/preloader.js HTTP/1.1[0m" 304 -
+2026-01-27 21:21:11,654 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:21:11] "[36mGET /static/manifest.json HTTP/1.1[0m" 304 -
+2026-01-27 21:21:11,659 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:21:11] "[36mGET /static/icon-192.png HTTP/1.1[0m" 304 -
+2026-01-27 21:21:12,840 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:21:12] "[32mGET /auth/google/login HTTP/1.1[0m" 302 -
+2026-01-27 21:21:14,739 - __main__ - INFO - === OAuth Callback дл€ google ===
+2026-01-27 21:21:14,740 - __main__ - INFO - ѕараметры запроса: {'state': 'Xo8SoESTbiPwlOxyRQHgWQ', 'code': '4/0ASc3gC2Tky-qe5SdzaPp1qOgIw3lWdHgDRsO-tdxx4zVabUo29pIRVWLDWGMgYuWueYfRg', 'scope': 'email profile https://www.googleapis.com/auth/userinfo.email openid https://www.googleapis.com/auth/userinfo.profile', 'authuser': '0', 'prompt': 'none'}
+2026-01-27 21:21:14,740 - __main__ - INFO -  уки: ImmutableMultiDict([('_ym_uid', '1760466737864207425'), ('_ym_d', '1760466737'), ('session', '.eJztlFtvmzAYhv8LUnPTBgwGgyNFUzptq5Z2S5p2mXaDHNtJrDg2NZBT1f8-A0nXbsk0bbcTB4O_8_sgHp00L0jB05nWM8nTrzoZ6Xeju4kYrOXnzfZ2eDUbD53Oo8NIQapVaUW503Fu7jcRNgYN3671yL_cLFe9D86FYzgThtMiLY2wXvOiyDqe5wexC-zhdyIAgEfKYu41FT1KpJwQurCxpZH7kNzGEEp1qYrcbRxdqpee9nQVG3iroE7yxvA80yrnabHNeJdqxltUCq6KVLCuD3AUocQPEI5xW5I4CjKRKfGwKkm4QCzLA8bmgBNM5w_CJVl2KFbm3FCtCpuoqtt6OVW3avAM9s6C9_Z8nszuVLPZraoxuzSZ7MNhwlZOtW3SXkqwc74kQp5nRk-F5K0aQve4-q1a8u5RwZ8uHL7JnI4fIxzBBMSBm4TAj2NoLa_Rrvq7G_mxLcT97S4QAvenn-L2UbQP68ECBmNyLe5G_esvcjyH9D_af0N7XP092qOCv0Zrb9gNkygIQfQD7ZYoxjfpNy4GM7XsZUz5UPUlurxioPcS7Z-za1KeZldTchsv15R1kDZix38PbJJAgqYYUR9Ow8mEJxFmYYxRCCMMYYL-ikPTxa8cpJ4JZb0bEIc3oaZ6T-OEYD9JHoPQRQDFEFlDPXdqoa4E48YK0nwEzsFy6N9avD36Z1td1BpO_F2fvgPR2tYo.aXj0CA.pAbsH8snJFUecPTWYoaDTzzMgZw')])
+2026-01-27 21:21:15,114 - __main__ - INFO - Google token получен
+2026-01-27 21:21:15,336 - __main__ - INFO - Google userinfo получен: matvejnakonecnyj1@gmail.com
+2026-01-27 21:21:15,341 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:21:15] "[32mGET /auth/google/callback?state=Xo8SoESTbiPwlOxyRQHgWQ&code=4/0ASc3gC2Tky-qe5SdzaPp1qOgIw3lWdHgDRsO-tdxx4zVabUo29pIRVWLDWGMgYuWueYfRg&scope=email+profile+https://www.googleapis.com/auth/userinfo.email+openid+https://www.googleapis.com/auth/userinfo.profile&authuser=0&prompt=none HTTP/1.1[0m" 302 -
+2026-01-27 21:21:15,358 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:21:15] "GET /profile HTTP/1.1" 200 -
+2026-01-27 21:21:15,494 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:21:15] "[36mGET /static/style-index.css HTTP/1.1[0m" 304 -
+2026-01-27 21:21:15,494 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:21:15] "GET /static/manifest.json HTTP/1.1" 200 -
+2026-01-27 21:21:15,497 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:21:15] "[36mGET /static/smooth.css HTTP/1.1[0m" 304 -
+2026-01-27 21:21:15,498 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:21:15] "[36mGET /static/preloader.css HTTP/1.1[0m" 304 -
+2026-01-27 21:21:15,502 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:21:15] "[36mGET /static/preloader.js HTTP/1.1[0m" 304 -
+2026-01-27 21:21:15,570 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:21:15] "[36mGET /static/manifest.json HTTP/1.1[0m" 304 -
+2026-01-27 21:21:15,574 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:21:15] "[36mGET /static/icon-192.png HTTP/1.1[0m" 304 -
+2026-01-27 21:21:25,476 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:21:25] "[32mGET /logout HTTP/1.1[0m" 302 -
+2026-01-27 21:21:25,480 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:21:25] "[32mGET / HTTP/1.1[0m" 302 -
+2026-01-27 21:21:25,483 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:21:25] "GET /register HTTP/1.1" 200 -
+2026-01-27 21:21:25,503 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:21:25] "GET /static/manifest.json HTTP/1.1" 200 -
+2026-01-27 21:21:25,507 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:21:25] "[36mGET /static/style-index.css HTTP/1.1[0m" 304 -
+2026-01-27 21:21:25,507 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:21:25] "[36mGET /static/smooth.css HTTP/1.1[0m" 304 -
+2026-01-27 21:21:25,508 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:21:25] "[36mGET /static/preloader.css HTTP/1.1[0m" 304 -
+2026-01-27 21:21:25,508 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:21:25] "[36mGET /static/preloader.js HTTP/1.1[0m" 304 -
+2026-01-27 21:21:25,540 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:21:25] "[36mGET /static/manifest.json HTTP/1.1[0m" 304 -
+2026-01-27 21:21:25,545 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:21:25] "[36mGET /static/icon-192.png HTTP/1.1[0m" 304 -
+2026-01-27 21:21:33,449 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:21:33] "GET /register HTTP/1.1" 200 -
+2026-01-27 21:21:33,467 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:21:33] "[36mGET /static/style-index.css HTTP/1.1[0m" 304 -
+2026-01-27 21:21:33,468 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:21:33] "GET /static/manifest.json HTTP/1.1" 200 -
+2026-01-27 21:21:33,468 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:21:33] "[36mGET /static/smooth.css HTTP/1.1[0m" 304 -
+2026-01-27 21:21:33,469 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:21:33] "[36mGET /static/preloader.css HTTP/1.1[0m" 304 -
+2026-01-27 21:21:33,471 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:21:33] "[36mGET /static/preloader.js HTTP/1.1[0m" 304 -
+2026-01-27 21:21:33,482 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:21:33] "[36mGET /static/icon-192.png HTTP/1.1[0m" 304 -
+2026-01-27 21:21:33,484 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:21:33] "[36mGET /static/manifest.json HTTP/1.1[0m" 304 -
+2026-01-27 21:21:33,488 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:21:33] "[36mGET /static/icon-192.png HTTP/1.1[0m" 304 -
+2026-01-27 21:21:35,230 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:21:35] "GET /login HTTP/1.1" 200 -
+2026-01-27 21:21:35,246 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:21:35] "[36mGET /static/style-index.css HTTP/1.1[0m" 304 -
+2026-01-27 21:21:35,247 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:21:35] "GET /static/manifest.json HTTP/1.1" 200 -
+2026-01-27 21:21:35,249 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:21:35] "[36mGET /static/smooth.css HTTP/1.1[0m" 304 -
+2026-01-27 21:21:35,250 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:21:35] "[36mGET /static/preloader.css HTTP/1.1[0m" 304 -
+2026-01-27 21:21:35,251 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:21:35] "[36mGET /static/preloader.js HTTP/1.1[0m" 304 -
+2026-01-27 21:21:35,267 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:21:35] "[36mGET /static/manifest.json HTTP/1.1[0m" 304 -
+2026-01-27 21:21:35,272 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:21:35] "[36mGET /static/icon-192.png HTTP/1.1[0m" 304 -
+2026-01-27 21:21:37,902 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:21:37] "[32mGET /auth/google/login HTTP/1.1[0m" 302 -
+2026-01-27 21:21:39,632 - __main__ - INFO - === OAuth Callback дл€ google ===
+2026-01-27 21:21:39,632 - __main__ - INFO - ѕараметры запроса: {'state': 'vd-f0f8F_L-LPKHH6yPnLw', 'code': '4/0ASc3gC2VFyxivkLfZjObJaeYN4d8HtSe4ZZIiMZkEoEZc_4PMgUw9Vx-KKI2-XomnbhtvA', 'scope': 'email profile https://www.googleapis.com/auth/userinfo.email https://www.googleapis.com/auth/userinfo.profile openid', 'authuser': '0', 'prompt': 'none'}
+2026-01-27 21:21:39,633 - __main__ - INFO -  уки: ImmutableMultiDict([('_ym_uid', '1760466737864207425'), ('_ym_d', '1760466737'), ('session', '.eJztk1tvmzAYhv8LUnPTBgwGgyNFU3pRRQvb0m5Ztd0gxzaJF8emYNImVf_7DCRd1yXTtN1OHAz-zu8Dj05WGWJ4ttB6IXm2mezeybd9IWY3u0AIPMnfx_1rZ_DoMGJIsyqtKHcGzt39dAWDW5KKTx8n6Wd5u4TUuXBKzkTJqcnqUlivpTHFwPP8IHaBPfxBBADwSG2WXlfRo0TKOaErG1uXch9S2RhCqa6VqdzO0aV67WlPN7GBtwnaJG9KXhVaVTwz24IPqWa8R6XgymSCDX2AowglfoBwjPuSxFFQiEKJu01NwhViRRUwtgScYLq8Ey4pikOxuuIl1crYRE3d3suphk2DZ3B0FlzZ83kyu9PMZreaxuzSZbIPhwl7FdW2SXspwc75mgh5XpQ6F5L3WgjD4-r3WsmHRwV_unD4Q-EM_BjhCNobdsMkCkIQWcsrtKyfgzy5ytJ-Op2Mx2g7Ven9MbQfpmk-u_7ybTe7hDdswUy-m_9H-49oj6q_R3tU8J_RJgDHLgaB76MfZLdEMf6QfeViulDrUcGUD9VEossxA6OXZP8cXZfyNLoWktt5uWXdBulS7Pjvec0TSFCOEfVhHs7nPIkwC2OMQhhhCBP0Vxi6Ln7FIPVCKOvdcTi8CZXrPYwTgr36mWIQugigGDaKt3NnlulGMF5aQbpvwDlYDv1bi7cn_2xri1rDiT_w6Ttte9Ql.aXj0IQ.jEsn84vVt8k8hYteI0vOHPwdntQ')])
+2026-01-27 21:21:39,767 - __main__ - INFO - Google token получен
+2026-01-27 21:21:40,024 - __main__ - INFO - Google userinfo получен: matvejnakonecnyj1@gmail.com
+2026-01-27 21:21:40,029 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:21:40] "[32mGET /auth/google/callback?state=vd-f0f8F_L-LPKHH6yPnLw&code=4/0ASc3gC2VFyxivkLfZjObJaeYN4d8HtSe4ZZIiMZkEoEZc_4PMgUw9Vx-KKI2-XomnbhtvA&scope=email+profile+https://www.googleapis.com/auth/userinfo.email+https://www.googleapis.com/auth/userinfo.profile+openid&authuser=0&prompt=none HTTP/1.1[0m" 302 -
+2026-01-27 21:21:40,035 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:21:40] "GET /profile HTTP/1.1" 200 -
+2026-01-27 21:21:40,160 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:21:40] "[36mGET /static/style-index.css HTTP/1.1[0m" 304 -
+2026-01-27 21:21:40,161 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:21:40] "GET /static/manifest.json HTTP/1.1" 200 -
+2026-01-27 21:21:40,164 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:21:40] "[36mGET /static/smooth.css HTTP/1.1[0m" 304 -
+2026-01-27 21:21:40,165 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:21:40] "[36mGET /static/preloader.css HTTP/1.1[0m" 304 -
+2026-01-27 21:21:40,166 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:21:40] "[36mGET /static/preloader.js HTTP/1.1[0m" 304 -
+2026-01-27 21:21:40,242 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:21:40] "[36mGET /static/manifest.json HTTP/1.1[0m" 304 -
+2026-01-27 21:21:40,246 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:21:40] "[36mGET /static/icon-192.png HTTP/1.1[0m" 304 -
+2026-01-27 21:21:43,015 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:21:43] "[32mGET /logout HTTP/1.1[0m" 302 -
+2026-01-27 21:21:43,018 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:21:43] "[32mGET / HTTP/1.1[0m" 302 -
+2026-01-27 21:21:43,021 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:21:43] "GET /register HTTP/1.1" 200 -
+2026-01-27 21:21:43,041 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:21:43] "GET /static/manifest.json HTTP/1.1" 200 -
+2026-01-27 21:21:43,044 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:21:43] "[36mGET /static/smooth.css HTTP/1.1[0m" 304 -
+2026-01-27 21:21:43,045 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:21:43] "[36mGET /static/style-index.css HTTP/1.1[0m" 304 -
+2026-01-27 21:21:43,046 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:21:43] "[36mGET /static/preloader.css HTTP/1.1[0m" 304 -
+2026-01-27 21:21:43,047 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:21:43] "[36mGET /static/preloader.js HTTP/1.1[0m" 304 -
+2026-01-27 21:21:43,076 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:21:43] "[36mGET /static/manifest.json HTTP/1.1[0m" 304 -
+2026-01-27 21:21:43,080 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:21:43] "[36mGET /static/icon-192.png HTTP/1.1[0m" 304 -
+2026-01-27 21:21:45,543 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:21:45] "GET /login HTTP/1.1" 200 -
+2026-01-27 21:21:45,561 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:21:45] "[36mGET /static/style-index.css HTTP/1.1[0m" 304 -
+2026-01-27 21:21:45,562 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:21:45] "GET /static/manifest.json HTTP/1.1" 200 -
+2026-01-27 21:21:45,562 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:21:45] "[36mGET /static/smooth.css HTTP/1.1[0m" 304 -
+2026-01-27 21:21:45,565 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:21:45] "[36mGET /static/preloader.css HTTP/1.1[0m" 304 -
+2026-01-27 21:21:45,565 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:21:45] "[36mGET /static/preloader.js HTTP/1.1[0m" 304 -
+2026-01-27 21:21:45,578 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:21:45] "[36mGET /static/manifest.json HTTP/1.1[0m" 304 -
+2026-01-27 21:21:45,583 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:21:45] "[36mGET /static/icon-192.png HTTP/1.1[0m" 304 -
+2026-01-27 21:21:47,230 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:21:47] "GET /register HTTP/1.1" 200 -
+2026-01-27 21:21:47,250 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:21:47] "[36mGET /static/style-index.css HTTP/1.1[0m" 304 -
+2026-01-27 21:21:47,251 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:21:47] "GET /static/manifest.json HTTP/1.1" 200 -
+2026-01-27 21:21:47,254 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:21:47] "[36mGET /static/smooth.css HTTP/1.1[0m" 304 -
+2026-01-27 21:21:47,254 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:21:47] "[36mGET /static/preloader.css HTTP/1.1[0m" 304 -
+2026-01-27 21:21:47,254 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:21:47] "[36mGET /static/preloader.js HTTP/1.1[0m" 304 -
+2026-01-27 21:21:47,272 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:21:47] "[36mGET /static/manifest.json HTTP/1.1[0m" 304 -
+2026-01-27 21:21:47,276 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:21:47] "[36mGET /static/icon-192.png HTTP/1.1[0m" 304 -
+2026-01-27 21:21:51,756 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:21:51] "[32mGET /auth/google/login HTTP/1.1[0m" 302 -
+2026-01-27 21:21:53,656 - __main__ - INFO - === OAuth Callback дл€ google ===
+2026-01-27 21:21:53,656 - __main__ - INFO - ѕараметры запроса: {'state': 'dr7xzdDc1wEfCQlnUdiulQ', 'code': '4/0ASc3gC3uXm6C_KXiuP0r2bz-bqVRPKi8nyUEGyxEaoXkQngGIBVbLYOq3gpCgw1fO2zFNw', 'scope': 'email profile https://www.googleapis.com/auth/userinfo.profile https://www.googleapis.com/auth/userinfo.email openid', 'authuser': '0', 'prompt': 'none'}
+2026-01-27 21:21:53,656 - __main__ - INFO -  уки: ImmutableMultiDict([('_ym_uid', '1760466737864207425'), ('_ym_d', '1760466737'), ('session', '.eJztlFtvmzAYhv8LUnPTBrABA5GiKVs7TUs7NT1uu0GObYIXx3Y4pEmq_vcZSLp2I9O03U4cDP7O74N4tJKixCVLZkrNBEtoHq639JSAh7P03UTIW8orMbEGjxbFJa5XqSRh1sBKiXvzmYPTO3k1-Xb2ZbO-zpbWiZUzynNGyqTKufHKylIPHAfA0HbNAQaB67oOrsrMaSs6BAsxxWRuYqtc7EIKE4MJUZUsC7t1tIlaOMpRdSx0VrBJ8iZnhVayYEm50WxIFGU9IjiTZcLpELhxEKAIQBSHcV_gMICaa8mXqwr7c0R1ASnNXIZjki25jbXeF6sKlhMlS5Oortt7OdWwbvDIGx3B9-Z8nszs1LOZrboxs7SZzMN-wl5BlGnSXJLTY7bAXBzrXKVcsF4DYditfq-RfNgp-NOJxdbaGoAQxYEXAQDsMEAQgchYXqNdjbcX4mOf89urLeQ8Hqefwn4n2uXD5dyD9_ic31yPz-_EfeaR_2j_DW23-ju0nYK_Rmtuse1HAfTd4AfaDZaUrZOvjF_O5GKkqQSeHAv09gN1Ry_R_jm7NuVhdg0lu_Wy86oJUjnfst8Dm0YeRmmMCPBSfzplURBTP4yR7wWx50Xorzi0XfzKQagZl8a7BbF_4zJVOxoHBPtJ8tD1beSi0EPG0MydGKgrTlluBGk_Amtv2fdvLM4O_bOtKWoMB_6uT98BiZXXaQ.aXj0Lw.qN7qsQIQgc1DBGxfmkNEti_MdMk')])
+2026-01-27 21:21:53,790 - __main__ - INFO - Google token получен
+2026-01-27 21:21:54,011 - __main__ - INFO - Google userinfo получен: matvejnakonecnyj1@gmail.com
+2026-01-27 21:21:54,015 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:21:54] "[32mGET /auth/google/callback?state=dr7xzdDc1wEfCQlnUdiulQ&code=4/0ASc3gC3uXm6C_KXiuP0r2bz-bqVRPKi8nyUEGyxEaoXkQngGIBVbLYOq3gpCgw1fO2zFNw&scope=email+profile+https://www.googleapis.com/auth/userinfo.profile+https://www.googleapis.com/auth/userinfo.email+openid&authuser=0&prompt=none HTTP/1.1[0m" 302 -
+2026-01-27 21:21:54,021 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:21:54] "GET /profile HTTP/1.1" 200 -
+2026-01-27 21:21:54,155 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:21:54] "[36mGET /static/style-index.css HTTP/1.1[0m" 304 -
+2026-01-27 21:21:54,156 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:21:54] "GET /static/manifest.json HTTP/1.1" 200 -
+2026-01-27 21:21:54,159 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:21:54] "[36mGET /static/preloader.css HTTP/1.1[0m" 304 -
+2026-01-27 21:21:54,160 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:21:54] "[36mGET /static/smooth.css HTTP/1.1[0m" 304 -
+2026-01-27 21:21:54,165 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:21:54] "[36mGET /static/preloader.js HTTP/1.1[0m" 304 -
+2026-01-27 21:21:54,240 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:21:54] "[36mGET /static/manifest.json HTTP/1.1[0m" 304 -
+2026-01-27 21:21:54,244 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:21:54] "[36mGET /static/icon-192.png HTTP/1.1[0m" 304 -
+2026-01-27 21:22:00,726 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:22:00] "[32mGET /logout HTTP/1.1[0m" 302 -
+2026-01-27 21:22:00,729 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:22:00] "[32mGET / HTTP/1.1[0m" 302 -
+2026-01-27 21:22:00,733 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:22:00] "GET /register HTTP/1.1" 200 -
+2026-01-27 21:22:00,752 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:22:00] "GET /static/manifest.json HTTP/1.1" 200 -
+2026-01-27 21:22:00,756 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:22:00] "[36mGET /static/style-index.css HTTP/1.1[0m" 304 -
+2026-01-27 21:22:00,757 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:22:00] "[36mGET /static/smooth.css HTTP/1.1[0m" 304 -
+2026-01-27 21:22:00,757 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:22:00] "[36mGET /static/preloader.css HTTP/1.1[0m" 304 -
+2026-01-27 21:22:00,757 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:22:00] "[36mGET /static/preloader.js HTTP/1.1[0m" 304 -
+2026-01-27 21:22:00,782 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:22:00] "[36mGET /static/manifest.json HTTP/1.1[0m" 304 -
+2026-01-27 21:22:00,788 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:22:00] "[36mGET /static/icon-192.png HTTP/1.1[0m" 304 -
+2026-01-27 21:22:01,924 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:22:01] "[32mGET /auth/vk/login HTTP/1.1[0m" 302 -
+2026-01-27 21:22:47,506 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:22:47] "GET /register HTTP/1.1" 200 -
+2026-01-27 21:22:47,519 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:22:47] "GET /static/manifest.json HTTP/1.1" 200 -
+2026-01-27 21:22:47,521 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:22:47] "[36mGET /static/style-index.css HTTP/1.1[0m" 304 -
+2026-01-27 21:22:47,522 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:22:47] "[36mGET /static/smooth.css HTTP/1.1[0m" 304 -
+2026-01-27 21:22:47,524 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:22:47] "[36mGET /static/preloader.css HTTP/1.1[0m" 304 -
+2026-01-27 21:22:47,524 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:22:47] "[36mGET /static/preloader.js HTTP/1.1[0m" 304 -
+2026-01-27 21:22:47,558 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:22:47] "[36mGET /static/icon-192.png HTTP/1.1[0m" 304 -
+2026-01-27 21:22:47,559 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:22:47] "[36mGET /static/manifest.json HTTP/1.1[0m" 304 -
+2026-01-27 21:22:47,565 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:22:47] "[36mGET /static/icon-192.png HTTP/1.1[0m" 304 -
+2026-01-27 21:22:55,127 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:22:55] "GET /register HTTP/1.1" 200 -
+2026-01-27 21:22:55,142 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:22:55] "[36mGET /static/style-index.css HTTP/1.1[0m" 304 -
+2026-01-27 21:22:55,142 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:22:55] "GET /static/manifest.json HTTP/1.1" 200 -
+2026-01-27 21:22:55,145 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:22:55] "[36mGET /static/smooth.css HTTP/1.1[0m" 304 -
+2026-01-27 21:22:55,145 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:22:55] "[36mGET /static/preloader.css HTTP/1.1[0m" 304 -
+2026-01-27 21:22:55,147 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:22:55] "[36mGET /static/preloader.js HTTP/1.1[0m" 304 -
+2026-01-27 21:22:55,160 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:22:55] "[36mGET /static/icon-192.png HTTP/1.1[0m" 304 -
+2026-01-27 21:22:55,160 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:22:55] "[36mGET /static/manifest.json HTTP/1.1[0m" 304 -
+2026-01-27 21:22:55,166 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:22:55] "[36mGET /static/icon-192.png HTTP/1.1[0m" 304 -
+2026-01-27 21:22:57,673 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:22:57] "[32mGET /auth/google/login HTTP/1.1[0m" 302 -
+2026-01-27 21:22:59,396 - __main__ - INFO - === OAuth Callback дл€ google ===
+2026-01-27 21:22:59,396 - __main__ - INFO - ѕараметры запроса: {'state': '-MV1omUNghG6rwz1jxSEcQ', 'code': '4/0ASc3gC3chHHeap6fLMTBC9SMoW58T9ruKEp4lYrEdbA5JFfTjJQ9YYwl3bsDp_Y8VzSnKA', 'scope': 'email profile openid https://www.googleapis.com/auth/userinfo.email https://www.googleapis.com/auth/userinfo.profile', 'authuser': '0', 'prompt': 'none'}
+2026-01-27 21:22:59,396 - __main__ - INFO -  уки: ImmutableMultiDict([('_ym_uid', '1760466737864207425'), ('_ym_d', '1760466737'), ('session', '.eJztlFtv2jAYhv9LpHLTknOcBAlNTOo2DVq161qk3UTG_kg8jG2chFKq_vc5CVR0g2nabqccnPg7v0-UZysrK1xBlkuZc8j6Vw-eXN5f58VHpB-33vfN3SW5tQbPFsUVblYhBQFrYElUXk4ApuMcF0UxLRNYTqwLSwNlGkiV1ZoZr6Kq1MBxPD-2XXN4g8h1XQfXVeF0FR2COZ9hsjCxtea7kNLEYEJkLarS7hxtIpeOdGQT6ztrv03yTkOppCghq54UDImk0COcgagyRoeem0YRSjwfpXHa5ziOfMWUYKt1jcMFoqr0KS1cwCkpVszGSu2L1SVoIkVlEjV1e4dTDZsGz4LRmf_BnK-TmZ1mNrPVNGaWLpN52E_YK4k0TZpLMHoOS8z4udJyzjj0WgjD4-r3WsmHRwV_ubBgo6yBF6M0ChIvjm0U-whFxvCW7Hq8veKf-4zdf9n6jKXj-XXcP0p29XizCPwpnrCvd-PJA58WAflP9t_IHld_R_ao4G_Jmltqh0nkh-4B2icsKGyyb8BucrEcKSq8QIw5ev-JuqNDtH_Orkt5ml1Lye68bF23QVKzLfwe2CwJMJqniHjBPJzNIIlSGsYpCoMoDYIE_RWHrotfOXCZM2G8OxD7NybmckfjhGA_SR67oY1cFAfIGNq5MwN1zShoI0j3EVh7y75_Y3F26F9tbVFjOPFzffkBX-_V2w.aXj0cQ.FVcRSZ-ZO7Rh8jpHwJxFeO-xX8c')])
+2026-01-27 21:22:59,525 - __main__ - INFO - Google token получен
+2026-01-27 21:22:59,778 - __main__ - INFO - Google userinfo получен: matvejnakonecnyj1@gmail.com
+2026-01-27 21:22:59,782 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:22:59] "[32mGET /auth/google/callback?state=-MV1omUNghG6rwz1jxSEcQ&code=4/0ASc3gC3chHHeap6fLMTBC9SMoW58T9ruKEp4lYrEdbA5JFfTjJQ9YYwl3bsDp_Y8VzSnKA&scope=email+profile+openid+https://www.googleapis.com/auth/userinfo.email+https://www.googleapis.com/auth/userinfo.profile&authuser=0&prompt=none HTTP/1.1[0m" 302 -
+2026-01-27 21:22:59,788 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:22:59] "GET /profile HTTP/1.1" 200 -
+2026-01-27 21:22:59,918 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:22:59] "[36mGET /static/style-index.css HTTP/1.1[0m" 304 -
+2026-01-27 21:22:59,919 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:22:59] "GET /static/manifest.json HTTP/1.1" 200 -
+2026-01-27 21:22:59,922 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:22:59] "[36mGET /static/smooth.css HTTP/1.1[0m" 304 -
+2026-01-27 21:22:59,923 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:22:59] "[36mGET /static/preloader.css HTTP/1.1[0m" 304 -
+2026-01-27 21:22:59,924 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:22:59] "[36mGET /static/preloader.js HTTP/1.1[0m" 304 -
+2026-01-27 21:22:59,995 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:22:59] "[36mGET /static/manifest.json HTTP/1.1[0m" 304 -
+2026-01-27 21:22:59,999 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:22:59] "[36mGET /static/icon-192.png HTTP/1.1[0m" 304 -
+2026-01-27 21:23:01,007 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:23:01] "[32mGET /logout HTTP/1.1[0m" 302 -
+2026-01-27 21:23:01,010 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:23:01] "[32mGET / HTTP/1.1[0m" 302 -
+2026-01-27 21:23:01,014 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:23:01] "GET /register HTTP/1.1" 200 -
+2026-01-27 21:23:01,034 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:23:01] "GET /static/manifest.json HTTP/1.1" 200 -
+2026-01-27 21:23:01,037 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:23:01] "[36mGET /static/style-index.css HTTP/1.1[0m" 304 -
+2026-01-27 21:23:01,038 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:23:01] "[36mGET /static/smooth.css HTTP/1.1[0m" 304 -
+2026-01-27 21:23:01,038 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:23:01] "[36mGET /static/preloader.css HTTP/1.1[0m" 304 -
+2026-01-27 21:23:01,039 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:23:01] "[36mGET /static/preloader.js HTTP/1.1[0m" 304 -
+2026-01-27 21:23:01,068 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:23:01] "[36mGET /static/manifest.json HTTP/1.1[0m" 304 -
+2026-01-27 21:23:01,073 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:23:01] "[36mGET /static/icon-192.png HTTP/1.1[0m" 304 -
+2026-01-27 21:23:08,728 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:23:08] "[36mGET /static/style-index.css HTTP/1.1[0m" 304 -
+2026-01-27 21:23:08,729 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:23:08] "[36mGET /static/smooth.css HTTP/1.1[0m" 304 -
+2026-01-27 21:23:08,730 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:23:08] "[36mGET /static/preloader.css HTTP/1.1[0m" 304 -
+2026-01-27 21:23:08,731 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:23:08] "[36mGET /static/manifest.json HTTP/1.1[0m" 304 -
+2026-01-27 21:23:08,739 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:23:08] "[33mGET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1[0m" 404 -
+2026-01-27 21:25:58,076 - __main__ - INFO - Ѕаза данных инициализирована
+2026-01-27 21:25:59,352 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.1.71:5000
+2026-01-27 21:25:59,352 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2026-01-27 21:25:59,561 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:25:59] "GET /register HTTP/1.1" 200 -
+2026-01-27 21:25:59,682 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:25:59] "GET /static/manifest.json HTTP/1.1" 200 -
+2026-01-27 21:25:59,683 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:25:59] "[36mGET /static/smooth.css HTTP/1.1[0m" 304 -
+2026-01-27 21:25:59,685 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:25:59] "[36mGET /static/style-index.css HTTP/1.1[0m" 304 -
+2026-01-27 21:25:59,686 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:25:59] "[36mGET /static/preloader.css HTTP/1.1[0m" 304 -
+2026-01-27 21:25:59,689 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:25:59] "[36mGET /static/preloader.js HTTP/1.1[0m" 304 -
+2026-01-27 21:25:59,721 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:25:59] "[36mGET /static/icon-192.png HTTP/1.1[0m" 304 -
+2026-01-27 21:25:59,721 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:25:59] "[36mGET /static/manifest.json HTTP/1.1[0m" 304 -
+2026-01-27 21:25:59,726 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:25:59] "[36mGET /static/icon-192.png HTTP/1.1[0m" 304 -
+2026-01-27 21:26:01,546 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:26:01] "[32mGET /auth/vk/login HTTP/1.1[0m" 302 -
+2026-01-27 21:26:35,698 - __main__ - INFO - Ѕаза данных инициализирована
+2026-01-27 21:26:36,966 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.1.71:5000
+2026-01-27 21:26:36,966 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2026-01-27 21:26:40,980 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:26:40] "GET /register HTTP/1.1" 200 -
+2026-01-27 21:26:41,096 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:26:41] "[36mGET /static/style-index.css HTTP/1.1[0m" 304 -
+2026-01-27 21:26:41,099 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:26:41] "GET /static/manifest.json HTTP/1.1" 200 -
+2026-01-27 21:26:41,101 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:26:41] "[36mGET /static/smooth.css HTTP/1.1[0m" 304 -
+2026-01-27 21:26:41,103 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:26:41] "[36mGET /static/preloader.js HTTP/1.1[0m" 304 -
+2026-01-27 21:26:41,104 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:26:41] "[36mGET /static/preloader.css HTTP/1.1[0m" 304 -
+2026-01-27 21:26:41,134 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:26:41] "[36mGET /static/icon-192.png HTTP/1.1[0m" 304 -
+2026-01-27 21:26:41,134 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:26:41] "[36mGET /static/manifest.json HTTP/1.1[0m" 304 -
+2026-01-27 21:26:41,140 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:26:41] "[36mGET /static/icon-192.png HTTP/1.1[0m" 304 -
+2026-01-27 21:26:42,335 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:26:42] "[32mGET /auth/vk/login HTTP/1.1[0m" 302 -
+2026-01-27 21:28:49,737 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:28:49] "GET /register HTTP/1.1" 200 -
+2026-01-27 21:28:49,818 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:28:49] "GET /static/manifest.json HTTP/1.1" 200 -
+2026-01-27 21:28:49,905 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:28:49] "[36mGET /static/manifest.json HTTP/1.1[0m" 304 -
+2026-01-27 21:28:49,910 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:28:49] "[36mGET /static/icon-192.png HTTP/1.1[0m" 304 -
+2026-01-27 21:28:53,353 - __main__ - INFO - Ѕаза данных инициализирована
+2026-01-27 21:28:54,623 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.1.71:5000
+2026-01-27 21:28:54,623 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2026-01-27 21:28:55,363 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:28:55] "[32mGET /auth/vk/login HTTP/1.1[0m" 302 -
+2026-01-27 21:29:20,130 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:29:20] "GET /test/vk-setup HTTP/1.1" 200 -
+2026-01-27 21:29:26,976 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:29:26] "[32mGET /auth/vk/login HTTP/1.1[0m" 302 -
+2026-01-27 21:29:29,757 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:29:29] "[32mGET /auth/vk/test-email HTTP/1.1[0m" 302 -
+2026-01-27 21:29:31,647 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:29:31] "[32mGET /auth/vk/test-offline HTTP/1.1[0m" 302 -
+2026-01-27 21:30:21,623 - __main__ - INFO - Ѕаза данных инициализирована
+2026-01-27 21:30:22,894 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.1.71:5000
+2026-01-27 21:30:22,895 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2026-01-27 21:30:23,182 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:30:23] "GET /register HTTP/1.1" 200 -
+2026-01-27 21:30:23,298 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:30:23] "[36mGET /static/style-index.css HTTP/1.1[0m" 304 -
+2026-01-27 21:30:23,301 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:30:23] "GET /static/manifest.json HTTP/1.1" 200 -
+2026-01-27 21:30:23,301 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:30:23] "[36mGET /static/preloader.js HTTP/1.1[0m" 304 -
+2026-01-27 21:30:23,304 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:30:23] "[36mGET /static/smooth.css HTTP/1.1[0m" 304 -
+2026-01-27 21:30:23,305 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:30:23] "[36mGET /static/preloader.css HTTP/1.1[0m" 304 -
+2026-01-27 21:30:23,333 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:30:23] "[36mGET /static/icon-192.png HTTP/1.1[0m" 304 -
+2026-01-27 21:30:23,335 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:30:23] "[36mGET /static/manifest.json HTTP/1.1[0m" 304 -
+2026-01-27 21:30:23,339 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:30:23] "[36mGET /static/icon-192.png HTTP/1.1[0m" 304 -
+2026-01-27 21:30:24,477 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:30:24] "[32mGET /auth/vk/login HTTP/1.1[0m" 302 -
+2026-01-27 21:32:42,866 - __main__ - INFO - Ѕаза данных инициализирована
+2026-01-27 21:32:44,132 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.1.71:5000
+2026-01-27 21:32:44,132 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2026-01-27 21:32:45,746 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:32:45] "GET /register HTTP/1.1" 200 -
+2026-01-27 21:32:45,861 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:32:45] "[36mGET /static/style-index.css HTTP/1.1[0m" 304 -
+2026-01-27 21:32:45,864 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:32:45] "[36mGET /static/preloader.css HTTP/1.1[0m" 304 -
+2026-01-27 21:32:45,866 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:32:45] "GET /static/manifest.json HTTP/1.1" 200 -
+2026-01-27 21:32:45,866 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:32:45] "[36mGET /static/smooth.css HTTP/1.1[0m" 304 -
+2026-01-27 21:32:45,867 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:32:45] "[36mGET /static/preloader.js HTTP/1.1[0m" 304 -
+2026-01-27 21:32:45,892 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:32:45] "[36mGET /static/icon-192.png HTTP/1.1[0m" 304 -
+2026-01-27 21:32:45,893 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:32:45] "[36mGET /static/manifest.json HTTP/1.1[0m" 304 -
+2026-01-27 21:32:45,897 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:32:45] "[36mGET /static/icon-192.png HTTP/1.1[0m" 304 -
+2026-01-27 21:32:46,829 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:32:46] "[32mGET /auth/vk/login HTTP/1.1[0m" 302 -
+2026-01-27 21:33:33,421 - __main__ - INFO - Ѕаза данных инициализирована
+2026-01-27 21:33:34,695 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.1.71:5000
+2026-01-27 21:33:34,695 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2026-01-27 21:33:37,391 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:33:37] "GET /register HTTP/1.1" 200 -
+2026-01-27 21:33:37,511 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:33:37] "[36mGET /static/style-index.css HTTP/1.1[0m" 304 -
+2026-01-27 21:33:37,513 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:33:37] "[36mGET /static/preloader.css HTTP/1.1[0m" 304 -
+2026-01-27 21:33:37,514 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:33:37] "[36mGET /static/preloader.js HTTP/1.1[0m" 304 -
+2026-01-27 21:33:37,515 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:33:37] "GET /static/manifest.json HTTP/1.1" 200 -
+2026-01-27 21:33:37,517 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:33:37] "[36mGET /static/smooth.css HTTP/1.1[0m" 304 -
+2026-01-27 21:33:37,529 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:33:37] "[36mGET /static/icon-192.png HTTP/1.1[0m" 304 -
+2026-01-27 21:33:37,530 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:33:37] "[36mGET /static/manifest.json HTTP/1.1[0m" 304 -
+2026-01-27 21:33:37,535 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:33:37] "[36mGET /static/icon-192.png HTTP/1.1[0m" 304 -
+2026-01-27 21:33:39,108 - __main__ - INFO - VK Auth URL: https://oauth.vk.com/authorize?client_id=54431909&redirect_uri=http%3A%2F%2F127.0.0.1%3A5000%2Fauth%2Fvk%2Fcallback&response_type=code&scope=&state=wwKEKiNipQTPmBTQff2UQQ&display=page&v=5.199
+2026-01-27 21:33:39,109 - __main__ - INFO - VK Redirect URI: http://127.0.0.1:5000/auth/vk/callback
+2026-01-27 21:33:39,109 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:33:39] "[32mGET /auth/vk/login HTTP/1.1[0m" 302 -
+2026-01-27 21:33:47,104 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:33:47] "GET /debug/vk-redirect HTTP/1.1" 200 -
+2026-01-27 21:34:44,875 - __main__ - INFO - VK Auth URL: https://oauth.vk.com/authorize?client_id=54431909&redirect_uri=http%3A%2F%2F127.0.0.1%3A5000%2Fauth%2Fvk%2Fcallback&response_type=code&scope=&state=2lGtBlbSCGneuMyXZnB37g&display=page&v=5.199
+2026-01-27 21:34:44,875 - __main__ - INFO - VK Redirect URI: http://127.0.0.1:5000/auth/vk/callback
+2026-01-27 21:34:44,876 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:34:44] "[32mGET /auth/vk/login HTTP/1.1[0m" 302 -
+2026-01-27 21:35:26,554 - __main__ - INFO - VK Auth URL: https://oauth.vk.com/authorize?client_id=54431909&redirect_uri=http%3A%2F%2F127.0.0.1%3A5000%2Fauth%2Fvk%2Fcallback&response_type=code&scope=&state=T6muuOU8eiS7bs1FIXEpdw&display=page&v=5.199
+2026-01-27 21:35:26,554 - __main__ - INFO - VK Redirect URI: http://127.0.0.1:5000/auth/vk/callback
+2026-01-27 21:35:26,555 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:35:26] "[32mGET /auth/vk/login HTTP/1.1[0m" 302 -
+2026-01-27 21:48:35,889 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:48:35] "GET /register HTTP/1.1" 200 -
+2026-01-27 21:48:35,906 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:48:35] "GET /static/manifest.json HTTP/1.1" 200 -
+2026-01-27 21:48:35,967 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:48:35] "[36mGET /static/manifest.json HTTP/1.1[0m" 304 -
+2026-01-27 21:48:35,970 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:48:35] "[36mGET /static/icon-192.png HTTP/1.1[0m" 304 -
+2026-01-27 21:48:46,216 - __main__ - INFO - VK Auth URL: https://oauth.vk.com/authorize?client_id=54431909&redirect_uri=http%3A%2F%2F127.0.0.1%3A5000%2Fauth%2Fvk%2Fcallback&response_type=code&scope=&state=Zo863F_nJGnCaenkvymH-Q&display=page&v=5.199
+2026-01-27 21:48:46,216 - __main__ - INFO - VK Redirect URI: http://127.0.0.1:5000/auth/vk/callback
+2026-01-27 21:48:46,217 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:48:46] "[32mGET /auth/vk/login HTTP/1.1[0m" 302 -
+2026-01-27 21:49:15,163 - __main__ - INFO - === OAuth Callback дл€ vk ===
+2026-01-27 21:49:15,163 - __main__ - INFO - ѕараметры запроса: {}
+2026-01-27 21:49:15,164 - __main__ - INFO -  уки: ImmutableMultiDict([('_ym_uid', '1760466737864207425'), ('_ym_d', '1760466737'), ('session', '.eJydk2tr2zAUhv-LofnSxjfZsmUIIxt0pelGt3Yr9ItRJCURUSTFlt0mpf99x3ZSytaOMXw_9_M--Mkra0edKJfGLJUo29n-i7ocS_nj-z6WkswWX7PxN6948jh1tHtqo5nwCm_7cL1G8R29krc3s6uf6m6FmHfmVYLLSjBXNpWEqJVztgiCKM78EI6oSMMwDGjjVsHQMWBUqTlla8htKnVIqSGHMmYa7Wp_CPSZ2QQmMF1uHLRxX-RDJWprdC1Kt7NiwgwXI6ak0K6UfBKFJE1xHsWYZGSsaJbGVlott21DkzXmto45X4WCErbaSp9ae2zW1KJiRjso1PUdvd5q0g14gqYn8TmcL5uBpdsNTN1g8Bgqwctxw1HNDAwJl5b8VGyoVKe2MgupxKiHMHlb_VEv-eRNwZ_PPPFovSLKMEkR3Iif5GmchCl4Dmh3VHPxWN4Leb3Um6nlOkJ6pvDHCx5OX6P9d3ZDyffZ9ZT8Icqvmj7JVHIv_g5sniOKFwSzCC2S-VzkKeFJRnCCUoJQjv-LwzDFnxyUWUoN0QOI45fUC3Og8Y5gv0mehYmPQ5whDI5-7xKgtpKLCgRpO20G63F2sAYH7C--viE47k2O0XmpLz_rT1TodbvbXMDv9_wLAsY1SA.aXj6fg.p0Lsa_iYc4v3Gu5nIBDTpfF6AAQ')])
+2026-01-27 21:49:15,164 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:49:15] "[32mGET /auth/vk/callback HTTP/1.1[0m" 302 -
+2026-01-27 21:49:15,194 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:49:15] "GET /login HTTP/1.1" 200 -
+2026-01-27 21:49:15,221 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:49:15] "[36mGET /static/style-index.css HTTP/1.1[0m" 304 -
+2026-01-27 21:49:15,221 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:49:15] "GET /static/manifest.json HTTP/1.1" 200 -
+2026-01-27 21:49:15,223 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:49:15] "[36mGET /static/preloader.css HTTP/1.1[0m" 304 -
+2026-01-27 21:49:15,223 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:49:15] "[36mGET /static/smooth.css HTTP/1.1[0m" 304 -
+2026-01-27 21:49:15,225 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:49:15] "[36mGET /static/preloader.js HTTP/1.1[0m" 304 -
+2026-01-27 21:49:15,303 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:49:15] "[36mGET /static/manifest.json HTTP/1.1[0m" 304 -
+2026-01-27 21:49:15,309 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:49:15] "[36mGET /static/icon-192.png HTTP/1.1[0m" 304 -
+2026-01-27 21:50:12,517 - __main__ - INFO - VK Auth URL: https://oauth.vk.com/authorize?client_id=54431909&redirect_uri=http%3A%2F%2F127.0.0.1%3A5000%2Fauth%2Fvk%2Fcallback&response_type=code&scope=&state=P_Ct5QSIEHP6qF7AHrSAQw&display=page&v=5.199
+2026-01-27 21:50:12,518 - __main__ - INFO - VK Redirect URI: http://127.0.0.1:5000/auth/vk/callback
+2026-01-27 21:50:12,518 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:50:12] "[32mGET /auth/vk/login HTTP/1.1[0m" 302 -
+2026-01-27 21:50:17,602 - __main__ - INFO - VK Auth URL: https://oauth.vk.com/authorize?client_id=54431909&redirect_uri=http%3A%2F%2F127.0.0.1%3A5000%2Fauth%2Fvk%2Fcallback&response_type=code&scope=&state=1j6qIvutdQXgjMJMCw9Z6g&display=page&v=5.199
+2026-01-27 21:50:17,602 - __main__ - INFO - VK Redirect URI: http://127.0.0.1:5000/auth/vk/callback
+2026-01-27 21:50:17,602 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:50:17] "[32mGET /auth/vk/login HTTP/1.1[0m" 302 -
+2026-01-27 21:55:03,020 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on https://127.0.0.1:5000
+2026-01-27 21:55:03,020 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2026-01-27 21:55:08,446 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:55:08] "[32mGET / HTTP/1.1[0m" 302 -
+2026-01-27 21:55:08,461 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:55:08] "GET /register HTTP/1.1" 200 -
+2026-01-27 21:55:08,643 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:55:08] "GET /static/preloader.css HTTP/1.1" 200 -
+2026-01-27 21:55:08,649 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:55:08] "GET /static/smooth.css HTTP/1.1" 200 -
+2026-01-27 21:55:08,655 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:55:08] "GET /static/style-index.css HTTP/1.1" 200 -
+2026-01-27 21:55:08,657 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:55:08] "GET /static/preloader.js HTTP/1.1" 200 -
+2026-01-27 21:55:09,144 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:55:09] "GET /static/manifest.json HTTP/1.1" 200 -
+2026-01-27 21:55:09,145 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:55:09] "GET /static/icon-192.png HTTP/1.1" 200 -
+2026-01-27 21:55:09,150 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 21:55:09] "GET /static/icon-192.png HTTP/1.1" 200 -
+2026-01-27 22:01:15,317 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:01:15] "[32mGET /auth/google/login HTTP/1.1[0m" 302 -
+2026-01-27 22:02:08,716 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on https://127.0.0.1:5000
+2026-01-27 22:02:08,717 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2026-01-27 22:02:13,604 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:02:13] "[32mGET / HTTP/1.1[0m" 302 -
+2026-01-27 22:02:13,620 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:02:13] "GET /register HTTP/1.1" 200 -
+2026-01-27 22:02:13,785 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:02:13] "GET /static/preloader.css HTTP/1.1" 200 -
+2026-01-27 22:02:13,788 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:02:13] "GET /static/style-index.css HTTP/1.1" 200 -
+2026-01-27 22:02:13,791 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:02:13] "GET /static/smooth.css HTTP/1.1" 200 -
+2026-01-27 22:02:13,794 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:02:13] "GET /static/preloader.js HTTP/1.1" 200 -
+2026-01-27 22:02:13,871 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:02:13] "GET /static/icon-192.png HTTP/1.1" 200 -
+2026-01-27 22:02:13,873 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:02:13] "GET /static/manifest.json HTTP/1.1" 200 -
+2026-01-27 22:02:13,878 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:02:13] "GET /static/icon-192.png HTTP/1.1" 200 -
+2026-01-27 22:02:15,365 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:02:15] "[32mGET /auth/google/login HTTP/1.1[0m" 302 -
+2026-01-27 22:02:17,458 - app - INFO - === OAuth Callback дл€ google ===
+2026-01-27 22:02:17,458 - app - INFO - ѕараметры запроса: {'state': 'BqXPLyMF7SuXISNFDeTTJQ', 'code': '4/0ASc3gC2G_yQzK_GQdP4UNs6lEDKbFneEq3hUIsgPa0LKLCbvg9AaKXtF8T-xvI9dQaHSUg', 'scope': 'email profile https://www.googleapis.com/auth/userinfo.email https://www.googleapis.com/auth/userinfo.profile openid', 'authuser': '0', 'prompt': 'none'}
+2026-01-27 22:02:17,459 - app - INFO -  уки: ImmutableMultiDict([('_ym_uid', '1760466737864207425'), ('_ym_d', '1760466737'), ('session', '.eJztlVtP2zAYhv9LJHoD5OTEqStVUwExSguUtaOMm8i1ndY0tdPEKbSI_z43aVmBME2bdjNNOTjx5-_0Pjk8GWGmsGLhWMpxzMKj-W2vu7w4Dfr5bbt_eXrCBoPza6PxZFCs8HoUUhBmNAybj9uLm_b0lkW83_l8xR_Ojo0DI2WUp4yoME-5XjVRKskaluW4gWnrzWn4tm1bOFcTq0xpERzHI0ym2jlP4x0fTIjMhcrMcqFJ5MySllz7utbCLYJ8SlmWSJGxUC0T1iSSshqJORMq5LTp2Mj3Yd1xIQrQYYwD3014Ivh8kWNvCmmSuZRObIYRmcy5iZNkmyzPWEqkUDrQOm9tt61mUeAeaO25p3p_aU3PrJvTU-vK9FCG0hfbFmsZkbpKfQhO99kM83g_SWXEY1YrMDSr9a8VojcrJX8-MNhjYjScACLfs33gmwB6MACetryGm15i-w725Ox-OXtotcMrFH1LKuF2jlX_ZDyE7ftpVh8O5uetofoP90_hVuu_gVsp-Ru4XqDhOhABN3gHd9FZXcTnh5x__bJyOUed6DI4rIQ7f-hNgTvEXT7od7o38XACSDXcf5Ht30Fbrf4GbaXgr9ACfUKmV_dd_Qb_QLvEgrLH8I7x3ljMWgkVDhCdGB6dUbu1i_bX2ZUhP2ZXUDLLVWaaF04y5Sv2c2CjOsAwQpA4IPJGI1b3EfUCBD3gIwDq8Lc4lFW85xDLMRd6dQlie8dFJDc0PhDsjeSB7ZnQ1l9KqA1F36GGuuCUpVqQ8iEwtpZt_dpibdC_2Iqk2vDBz_P5O5apdMo.aXj9pw.3WeVkseUOLYWwWme-NVSm7A6FUk')])
+2026-01-27 22:02:17,838 - app - INFO - Google token получен
+2026-01-27 22:02:17,964 - app - INFO - Google userinfo получен: matvejnakonecnyj1@gmail.com
+2026-01-27 22:02:17,968 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:02:17] "[32mGET /auth/google/callback?state=BqXPLyMF7SuXISNFDeTTJQ&code=4/0ASc3gC2G_yQzK_GQdP4UNs6lEDKbFneEq3hUIsgPa0LKLCbvg9AaKXtF8T-xvI9dQaHSUg&scope=email+profile+https://www.googleapis.com/auth/userinfo.email+https://www.googleapis.com/auth/userinfo.profile+openid&authuser=0&prompt=none HTTP/1.1[0m" 302 -
+2026-01-27 22:02:17,988 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:02:17] "GET /profile HTTP/1.1" 200 -
+2026-01-27 22:02:18,126 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:02:18] "GET /static/style-index.css HTTP/1.1" 200 -
+2026-01-27 22:02:18,130 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:02:18] "GET /static/preloader.css HTTP/1.1" 200 -
+2026-01-27 22:02:18,132 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:02:18] "GET /static/smooth.css HTTP/1.1" 200 -
+2026-01-27 22:02:18,133 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:02:18] "GET /static/preloader.js HTTP/1.1" 200 -
+2026-01-27 22:02:18,426 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:02:18] "GET /static/manifest.json HTTP/1.1" 200 -
+2026-01-27 22:02:18,437 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:02:18] "GET /static/icon-192.png HTTP/1.1" 200 -
+2026-01-27 22:02:20,839 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:02:20] "[32mGET /logout HTTP/1.1[0m" 302 -
+2026-01-27 22:02:20,844 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:02:20] "[32mGET / HTTP/1.1[0m" 302 -
+2026-01-27 22:02:20,850 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:02:20] "GET /register HTTP/1.1" 200 -
+2026-01-27 22:02:20,876 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:02:20] "[36mGET /static/smooth.css HTTP/1.1[0m" 304 -
+2026-01-27 22:02:20,878 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:02:20] "[36mGET /static/preloader.css HTTP/1.1[0m" 304 -
+2026-01-27 22:02:20,879 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:02:20] "[36mGET /static/style-index.css HTTP/1.1[0m" 304 -
+2026-01-27 22:02:20,882 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:02:20] "[36mGET /static/preloader.js HTTP/1.1[0m" 304 -
+2026-01-27 22:02:20,913 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:02:20] "GET /static/manifest.json HTTP/1.1" 200 -
+2026-01-27 22:02:20,919 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:02:20] "GET /static/icon-192.png HTTP/1.1" 200 -
+2026-01-27 22:02:26,550 - app - INFO - VK Auth URL: https://oauth.vk.com/authorize?client_id=54431909&redirect_uri=https%3A%2F%2F127.0.0.1%3A5000%2Fauth%2Fvk%2Fcallback&response_type=code&scope=&state=S47H-MIjyzt39rAQToB39g&display=page&v=5.199
+2026-01-27 22:02:26,550 - app - INFO - VK Redirect URI: https://127.0.0.1:5000/auth/vk/callback
+2026-01-27 22:02:26,551 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:02:26] "[32mGET /auth/vk/login HTTP/1.1[0m" 302 -
+2026-01-27 22:02:34,513 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:02:34] "[32mGET /auth/yandex/login HTTP/1.1[0m" 302 -
+2026-01-27 22:04:24,947 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:04:24] "[32mGET /auth/yandex/login HTTP/1.1[0m" 302 -
+2026-01-27 22:04:27,148 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:04:27] "GET /register HTTP/1.1" 200 -
+2026-01-27 22:04:27,166 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:04:27] "GET /static/smooth.css HTTP/1.1" 200 -
+2026-01-27 22:04:27,168 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:04:27] "GET /static/preloader.css HTTP/1.1" 200 -
+2026-01-27 22:04:27,170 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:04:27] "GET /static/style-index.css HTTP/1.1" 200 -
+2026-01-27 22:04:27,172 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:04:27] "GET /static/preloader.js HTTP/1.1" 200 -
+2026-01-27 22:04:27,210 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:04:27] "GET /static/icon-192.png HTTP/1.1" 200 -
+2026-01-27 22:04:27,212 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:04:27] "GET /static/manifest.json HTTP/1.1" 200 -
+2026-01-27 22:04:27,218 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:04:27] "GET /static/icon-192.png HTTP/1.1" 200 -
+2026-01-27 22:04:29,317 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:04:29] "[32mGET /auth/yandex/login HTTP/1.1[0m" 302 -
+2026-01-27 22:04:33,891 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on https://127.0.0.1:5000
+2026-01-27 22:04:33,892 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2026-01-27 22:04:36,784 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:04:36] "GET /register HTTP/1.1" 200 -
+2026-01-27 22:04:36,975 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:04:36] "GET /static/smooth.css HTTP/1.1" 200 -
+2026-01-27 22:04:36,979 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:04:36] "GET /static/style-index.css HTTP/1.1" 200 -
+2026-01-27 22:04:36,980 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:04:36] "GET /static/preloader.css HTTP/1.1" 200 -
+2026-01-27 22:04:36,980 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:04:36] "GET /static/preloader.js HTTP/1.1" 200 -
+2026-01-27 22:04:37,064 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:04:37] "GET /static/icon-192.png HTTP/1.1" 200 -
+2026-01-27 22:04:37,067 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:04:37] "GET /static/manifest.json HTTP/1.1" 200 -
+2026-01-27 22:04:37,074 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:04:37] "GET /static/icon-192.png HTTP/1.1" 200 -
+2026-01-27 22:04:38,088 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:04:38] "[32mGET /auth/yandex/login HTTP/1.1[0m" 302 -
+2026-01-27 22:05:40,461 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on https://127.0.0.1:5000
+2026-01-27 22:05:40,461 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2026-01-27 22:05:57,156 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:05:57] "GET /register HTTP/1.1" 200 -
+2026-01-27 22:05:57,360 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:05:57] "GET /static/smooth.css HTTP/1.1" 200 -
+2026-01-27 22:05:57,364 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:05:57] "GET /static/preloader.css HTTP/1.1" 200 -
+2026-01-27 22:05:57,367 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:05:57] "GET /static/style-index.css HTTP/1.1" 200 -
+2026-01-27 22:05:57,369 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:05:57] "GET /static/preloader.js HTTP/1.1" 200 -
+2026-01-27 22:05:57,460 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:05:57] "GET /static/icon-192.png HTTP/1.1" 200 -
+2026-01-27 22:05:57,462 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:05:57] "GET /static/manifest.json HTTP/1.1" 200 -
+2026-01-27 22:05:57,470 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:05:57] "GET /static/icon-192.png HTTP/1.1" 200 -
+2026-01-27 22:05:58,852 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:05:58] "[32mGET /auth/yandex/login HTTP/1.1[0m" 302 -
+2026-01-27 22:06:02,405 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:06:02] "[32mGET /auth/yandex/login HTTP/1.1[0m" 302 -
+2026-01-27 22:06:54,799 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:06:54] "GET /register HTTP/1.1" 200 -
+2026-01-27 22:06:54,824 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:06:54] "GET /static/smooth.css HTTP/1.1" 200 -
+2026-01-27 22:06:54,826 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:06:54] "GET /static/preloader.css HTTP/1.1" 200 -
+2026-01-27 22:06:54,828 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:06:54] "GET /static/style-index.css HTTP/1.1" 200 -
+2026-01-27 22:06:54,830 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:06:54] "[36mGET /static/preloader.js HTTP/1.1[0m" 304 -
+2026-01-27 22:06:54,849 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:06:54] "GET /static/icon-192.png HTTP/1.1" 200 -
+2026-01-27 22:06:54,850 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:06:54] "GET /static/manifest.json HTTP/1.1" 200 -
+2026-01-27 22:06:54,858 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:06:54] "GET /static/icon-192.png HTTP/1.1" 200 -
+2026-01-27 22:10:05,741 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:10:05] "GET /login HTTP/1.1" 200 -
+2026-01-27 22:10:05,769 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:10:05] "GET /static/smooth.css HTTP/1.1" 200 -
+2026-01-27 22:10:05,772 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:10:05] "GET /static/preloader.css HTTP/1.1" 200 -
+2026-01-27 22:10:05,774 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:10:05] "GET /static/style-index.css HTTP/1.1" 200 -
+2026-01-27 22:10:05,776 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:10:05] "GET /static/preloader.js HTTP/1.1" 200 -
+2026-01-27 22:10:05,816 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:10:05] "GET /static/manifest.json HTTP/1.1" 200 -
+2026-01-27 22:10:05,822 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:10:05] "GET /static/icon-192.png HTTP/1.1" 200 -
+2026-01-27 22:10:07,054 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:10:07] "[32mGET /auth/google/login HTTP/1.1[0m" 302 -
+2026-01-27 22:10:09,431 - app - INFO - === OAuth Callback дл€ google ===
+2026-01-27 22:10:09,431 - app - INFO - ѕараметры запроса: {'state': 'XII4n3L-Sl2VE4VMRBvFhQ', 'code': '4/0ASc3gC3XM_V7r2KqdnOlDGkUW23I5beiR2N0CFF-BoI_MSjvc6kKX93M9iohURrz_imawg', 'scope': 'email profile https://www.googleapis.com/auth/userinfo.email https://www.googleapis.com/auth/userinfo.profile openid', 'authuser': '0', 'prompt': 'none'}
+2026-01-27 22:10:09,432 - app - INFO -  уки: ImmutableMultiDict([('_ym_uid', '1760466737864207425'), ('_ym_d', '1760466737'), ('session', '.eJztl39vokgYgL8LyfpPVxgYZmBMzIW219ZSXd22av2HjMMoUxEQ0FY3-9131NrdCnq5u2xyuRh_oLzz630eeDN8U7wspzn3xnE8DrnXbzTMCN5V70Oj-6fZbX49X1wFHaX2TfFpTtfHKI4YV2rK881KwGHQcfrLIXB1dn37hJTPSsp9kXKWe_NUyFZBnidZTdN0w1KBfOk1BADQ6DwPtO2UGqNhOKRsIjvP0_CXPpSxeB7lmbptqLJ4qsVavO5raAtjM8gfKc-SOMq4ly8TXmexzyssFDzKPeHXdUAQwrZuYGKRakgtZCQiicRsMafmBPtJZvh-ADglLJgJlSbJbrJ5xlMWR7kcaD1v5de06psFfoLOJ-NKvt9Tk2fWyclT65XJw3Yo-WOXYiVjsVyl_ETCP-NTKsKzJI1HIuSVjYZ6Of_KBnq9FPn3zwp_TZSabmGCTB0AuRoEsWESGfkoN21RMMDtePq8nL44De8LGT0lpXLdi_z-ctzDjedJZvceZrdOLz_J_bdyy_m_yS1F_lEuMC2kQh0TaFgFuQt31Qxvq0I8fl0ZQhB31LKqpXJnL-0JNHr0Tjzcu3fdsBdAVi73_-j296gtp_-mthT4B7VQfhHVtJFhAvRT7ZJGPn_12m0GrpscXLg4aRLXZRfDPbV_48bcjnlY3kaTum2lpvNNpzgVK37c2NCGFI8IZjocmcMhtxHxTYtgEyICoY3_2U22XUbRRBiPRSRbb1Xs_oloFL_5OIBs735CyFSRbiCim0XonfZ1e956gdUXtzcInVnktMYn6EehlyPbg25hQ5WlDBGkF6D3HrLzR-dmPDXJErVsq9mfEXSCfgz6AWR70DE2VWJiWU6tAvQBF-1xNHUSP9Jh5Ib4_MYHzl9A_68z_53IDwDbq-gWMFUMsAVxgXjQbRL81A_5ZDKC-aBz3hBJZ3y6zI8wP4Bs_zK3bBXYttwjFZgvOtcDW24mrr5ARiYJoYFz2TiVlmPMDyDbr-fIVm2kEwztAvQlu3QCcpFn6PFmlXSdZ-RZ_RP0Y9APICvUcyKfBCwd24aMbDL35I50IXyeSiTbHayyi-wykBHtbd_6HtvMKgMHnvy__wCDgET4.aXj_fw.-iH1BGsSMQrTfFhwxIz19jLFKMo')])
+2026-01-27 22:10:09,690 - app - INFO - Google token получен
+2026-01-27 22:10:09,838 - app - INFO - Google userinfo получен: matvejnakonecnyj1@gmail.com
+2026-01-27 22:10:09,843 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:10:09] "[32mGET /auth/google/callback?state=XII4n3L-Sl2VE4VMRBvFhQ&code=4/0ASc3gC3XM_V7r2KqdnOlDGkUW23I5beiR2N0CFF-BoI_MSjvc6kKX93M9iohURrz_imawg&scope=email+profile+https://www.googleapis.com/auth/userinfo.email+https://www.googleapis.com/auth/userinfo.profile+openid&authuser=0&prompt=none HTTP/1.1[0m" 302 -
+2026-01-27 22:10:09,873 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:10:09] "GET /profile HTTP/1.1" 200 -
+2026-01-27 22:10:10,022 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:10:10] "GET /static/smooth.css HTTP/1.1" 200 -
+2026-01-27 22:10:10,025 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:10:10] "GET /static/preloader.css HTTP/1.1" 200 -
+2026-01-27 22:10:10,027 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:10:10] "GET /static/style-index.css HTTP/1.1" 200 -
+2026-01-27 22:10:10,029 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:10:10] "GET /static/preloader.js HTTP/1.1" 200 -
+2026-01-27 22:10:10,119 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:10:10] "GET /static/manifest.json HTTP/1.1" 200 -
+2026-01-27 22:10:10,124 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:10:10] "GET /static/icon-192.png HTTP/1.1" 200 -
+2026-01-27 22:10:11,439 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:10:11] "GET /create-new HTTP/1.1" 200 -
+2026-01-27 22:10:11,468 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:10:11] "[36mGET /static/smooth.css HTTP/1.1[0m" 304 -
+2026-01-27 22:10:11,470 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:10:11] "[36mGET /static/preloader.css HTTP/1.1[0m" 304 -
+2026-01-27 22:10:11,472 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:10:11] "[36mGET /static/style-index.css HTTP/1.1[0m" 304 -
+2026-01-27 22:10:11,475 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:10:11] "GET /static/script.js HTTP/1.1" 200 -
+2026-01-27 22:10:11,477 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:10:11] "[36mGET /static/preloader.js HTTP/1.1[0m" 304 -
+2026-01-27 22:10:13,480 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:10:13] "GET /static/manifest.json HTTP/1.1" 200 -
+2026-01-27 22:10:13,490 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:10:13] "GET /static/icon-192.png HTTP/1.1" 200 -
+2026-01-27 22:13:40,113 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on https://127.0.0.1:5000
+2026-01-27 22:13:40,114 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2026-01-27 22:13:43,833 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:13:43] "[32mGET / HTTP/1.1[0m" 302 -
+2026-01-27 22:13:43,853 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:13:43] "GET /profile HTTP/1.1" 200 -
+2026-01-27 22:13:44,025 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:13:44] "GET /static/preloader.css HTTP/1.1" 200 -
+2026-01-27 22:13:44,029 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:13:44] "GET /static/smooth.css HTTP/1.1" 200 -
+2026-01-27 22:13:44,034 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:13:44] "GET /static/style-index.css HTTP/1.1" 200 -
+2026-01-27 22:13:44,036 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:13:44] "GET /static/preloader.js HTTP/1.1" 200 -
+2026-01-27 22:13:44,110 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:13:44] "GET /static/icon-192.png HTTP/1.1" 200 -
+2026-01-27 22:13:44,112 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:13:44] "GET /static/manifest.json HTTP/1.1" 200 -
+2026-01-27 22:13:44,116 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:13:44] "GET /static/icon-192.png HTTP/1.1" 200 -
+2026-01-27 22:13:45,440 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:13:45] "[32mGET /logout HTTP/1.1[0m" 302 -
+2026-01-27 22:13:45,445 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:13:45] "[32mGET / HTTP/1.1[0m" 302 -
+2026-01-27 22:13:45,459 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:13:45] "GET /register HTTP/1.1" 200 -
+2026-01-27 22:13:45,488 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:13:45] "[36mGET /static/smooth.css HTTP/1.1[0m" 304 -
+2026-01-27 22:13:45,490 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:13:45] "[36mGET /static/preloader.css HTTP/1.1[0m" 304 -
+2026-01-27 22:13:45,492 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:13:45] "[36mGET /static/style-index.css HTTP/1.1[0m" 304 -
+2026-01-27 22:13:45,494 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:13:45] "[36mGET /static/preloader.js HTTP/1.1[0m" 304 -
+2026-01-27 22:13:45,971 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:13:45] "GET /static/manifest.json HTTP/1.1" 200 -
+2026-01-27 22:13:45,978 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:13:45] "GET /static/icon-192.png HTTP/1.1" 200 -
+2026-01-27 22:13:56,559 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:13:56] "GET /login HTTP/1.1" 200 -
+2026-01-27 22:13:56,584 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:13:56] "[36mGET /static/smooth.css HTTP/1.1[0m" 304 -
+2026-01-27 22:13:56,587 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:13:56] "[36mGET /static/preloader.css HTTP/1.1[0m" 304 -
+2026-01-27 22:13:56,588 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:13:56] "[36mGET /static/style-index.css HTTP/1.1[0m" 304 -
+2026-01-27 22:13:56,590 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:13:56] "[36mGET /static/preloader.js HTTP/1.1[0m" 304 -
+2026-01-27 22:13:56,607 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:13:56] "GET /static/manifest.json HTTP/1.1" 200 -
+2026-01-27 22:13:56,611 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:13:56] "GET /static/icon-192.png HTTP/1.1" 200 -
+2026-01-27 22:14:20,466 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:14:20] "GET /register HTTP/1.1" 200 -
+2026-01-27 22:14:20,488 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:14:20] "[36mGET /static/smooth.css HTTP/1.1[0m" 304 -
+2026-01-27 22:14:20,490 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:14:20] "[36mGET /static/preloader.css HTTP/1.1[0m" 304 -
+2026-01-27 22:14:20,492 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:14:20] "[36mGET /static/style-index.css HTTP/1.1[0m" 304 -
+2026-01-27 22:14:20,494 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:14:20] "[36mGET /static/preloader.js HTTP/1.1[0m" 304 -
+2026-01-27 22:14:20,510 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:14:20] "GET /static/manifest.json HTTP/1.1" 200 -
+2026-01-27 22:14:20,516 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:14:20] "GET /static/icon-192.png HTTP/1.1" 200 -
+2026-01-27 22:31:18,162 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:31:18] "GET /static/style-index.css HTTP/1.1" 200 -
+2026-01-27 22:31:18,165 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:31:18] "GET /static/smooth.css HTTP/1.1" 200 -
+2026-01-27 22:31:18,167 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:31:18] "GET /static/preloader.css HTTP/1.1" 200 -
+2026-01-27 22:31:18,169 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:31:18] "GET /static/manifest.json HTTP/1.1" 200 -
+2026-01-27 22:31:18,176 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:31:18] "[33mGET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1[0m" 404 -
+2026-01-27 22:31:20,250 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:31:20] "GET /login HTTP/1.1" 200 -
+2026-01-27 22:31:20,284 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:31:20] "[33mGET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1[0m" 404 -
+2026-01-27 22:31:20,292 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:31:20] "GET /static/smooth.css HTTP/1.1" 200 -
+2026-01-27 22:31:20,295 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:31:20] "GET /static/preloader.css HTTP/1.1" 200 -
+2026-01-27 22:31:20,297 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:31:20] "GET /static/style-index.css HTTP/1.1" 200 -
+2026-01-27 22:31:20,299 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:31:20] "GET /static/preloader.js HTTP/1.1" 200 -
+2026-01-27 22:31:20,354 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:31:20] "GET /static/manifest.json HTTP/1.1" 200 -
+2026-01-27 22:31:20,360 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:31:20] "GET /static/icon-192.png HTTP/1.1" 200 -
+2026-01-27 22:53:48,516 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:53:48] "[32mGET /auth/google/login HTTP/1.1[0m" 302 -
+2026-01-27 22:53:50,507 - app - INFO - === OAuth Callback дл€ google ===
+2026-01-27 22:53:50,508 - app - INFO - ѕараметры запроса: {'state': 'Asb-t1lFC8Afjzum3ZGqZw', 'code': '4/0ASc3gC189Q75FhHSxVOCi6LiZHozDEAtTloRUVjzIEND9NFgtvw3A1CCxevbTZTcQWamtw', 'scope': 'email profile https://www.googleapis.com/auth/userinfo.profile https://www.googleapis.com/auth/userinfo.email openid', 'authuser': '0', 'prompt': 'none'}
+2026-01-27 22:53:50,508 - app - INFO -  уки: ImmutableMultiDict([('_ym_uid', '1760466737864207425'), ('_ym_d', '1760466737'), ('session', '.eJztl2lv2jAYgP9LpPFlI5djx0ZCU0pX2mUwWA86vkTBccAlFzmgMO2_z0DpVhKYtmnSNCGOQF5f7_Mkr5wvkpPlbs6ccRyPA-ZY2aiea8FFC1v-w6oIwbA9Gy6kxhfJc3N3fYziiDKpIYXLd_5FN1osbz-1H8PRMkvTofRGSpnHU0Zzp0i5aDXJ8yRrKIqmm7IqXloDqqqquEU-UbZTKtQNgpFLp6JzkQY_9HEpjYsoz-RtQ5nGoRIr8bqvrsz1zSBvU5YlcZQxJ18mrEljj9VowFmUO9xraiqBEGFNR8Qk9cA1oZ7wJOKzeeEaU-Qlme55E5W5hE5mXHaTZDdZkbGUxlEuBlrPW_sxreZmga-A9Uq_EO_n1MSZdXLi1Hpl4rAdSvzYpVjLaCxWKT4R916z0OXB6ySNfR6w2kZDs5p_bQO9WYn86xuJPSZSQzMRgQZAOpahBoGKiYi8lJt2XXWIenH4sAwX1pXzkfifk36VXLuVX5-PB-jqYZrhwc3svTXIT3L_VG41_ye5lchfylUNE8pAQwToZknu3F51gvd1zm8_rXTOie13zXql3NmiNwX6wP3Ab67tD3fBYAJotdz_0e3fUVtN_0ltJfAXaoH4IrKBoW6o8LvapRt57NHp9aja7jC1ZaOkQ2ybtkZ7an_hxtyOeVjeRpO8bSWnxaZTnPIVO25shIGLfIKoBnxjNGIYEs8wCTIAJABg9Hs32XYZZRNBPOaRaL1VsfvHIz9-8nEA2d79BKEhiqUOiWaUofd77V7RXYD6wh4MA2sWWd3xCfpR6NXI9qCbSJdFKYMEaiXog5vs7Na6HIcGWcIuNjv3MwJP0I9BP4BsDzpChkwMJMqpWYI-ZLw3jkIr8SINRHaAzi491foJ9H-d-d9EfgDYXkU3VUNGKjIBKhGf3HUI-nwfsOnUB_mwf3bFk_74dJkfYX4A2f5lbmJZxVjskUrM5_32EIvNxMVHQMk0Ie7EOr86lZZjzA8g26_nEMsYagQBXIK-pOfWhLTyDN5erpI76wE65v0J-jHoB5CV6jkRTwKmhrAuIpvMHbEjnXOPpQLJdgcr7SK7DEREedq3Psc2s4rAgSf_r98Aqr9Kmw.aXkJvA.GKFsER-B4f2YPFIR8mIduhu2n98')])
+2026-01-27 22:53:50,787 - app - INFO - Google token получен
+2026-01-27 22:53:50,914 - app - INFO - Google userinfo получен: matvejnakonecnyj1@gmail.com
+2026-01-27 22:53:50,919 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:53:50] "[32mGET /auth/google/callback?state=Asb-t1lFC8Afjzum3ZGqZw&code=4/0ASc3gC189Q75FhHSxVOCi6LiZHozDEAtTloRUVjzIEND9NFgtvw3A1CCxevbTZTcQWamtw&scope=email+profile+https://www.googleapis.com/auth/userinfo.profile+https://www.googleapis.com/auth/userinfo.email+openid&authuser=0&prompt=none HTTP/1.1[0m" 302 -
+2026-01-27 22:53:50,929 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:53:50] "GET /profile HTTP/1.1" 200 -
+2026-01-27 22:53:51,070 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:53:51] "GET /static/style-index.css HTTP/1.1" 200 -
+2026-01-27 22:53:51,072 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:53:51] "GET /static/smooth.css HTTP/1.1" 200 -
+2026-01-27 22:53:51,074 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:53:51] "GET /static/preloader.css HTTP/1.1" 200 -
+2026-01-27 22:53:51,075 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:53:51] "GET /static/preloader.js HTTP/1.1" 200 -
+2026-01-27 22:53:51,159 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:53:51] "GET /static/manifest.json HTTP/1.1" 200 -
+2026-01-27 22:53:51,166 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:53:51] "GET /static/icon-192.png HTTP/1.1" 200 -
+2026-01-27 22:53:52,790 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:53:52] "[32mGET /logout HTTP/1.1[0m" 302 -
+2026-01-27 22:53:52,795 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:53:52] "[32mGET / HTTP/1.1[0m" 302 -
+2026-01-27 22:53:52,802 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:53:52] "GET /register HTTP/1.1" 200 -
+2026-01-27 22:53:52,830 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:53:52] "[36mGET /static/smooth.css HTTP/1.1[0m" 304 -
+2026-01-27 22:53:52,832 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:53:52] "[36mGET /static/preloader.css HTTP/1.1[0m" 304 -
+2026-01-27 22:53:52,834 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:53:52] "[36mGET /static/style-index.css HTTP/1.1[0m" 304 -
+2026-01-27 22:53:52,836 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:53:52] "[36mGET /static/preloader.js HTTP/1.1[0m" 304 -
+2026-01-27 22:53:52,861 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:53:52] "GET /static/manifest.json HTTP/1.1" 200 -
+2026-01-27 22:53:52,866 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:53:52] "GET /static/icon-192.png HTTP/1.1" 200 -
+2026-01-27 22:53:54,900 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:53:54] "GET /register HTTP/1.1" 200 -
+2026-01-27 22:53:54,922 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:53:54] "[36mGET /static/smooth.css HTTP/1.1[0m" 304 -
+2026-01-27 22:53:54,924 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:53:54] "[36mGET /static/preloader.css HTTP/1.1[0m" 304 -
+2026-01-27 22:53:54,926 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:53:54] "[36mGET /static/style-index.css HTTP/1.1[0m" 304 -
+2026-01-27 22:53:54,928 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:53:54] "[36mGET /static/preloader.js HTTP/1.1[0m" 304 -
+2026-01-27 22:53:54,942 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:53:54] "GET /static/icon-192.png HTTP/1.1" 200 -
+2026-01-27 22:53:54,944 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:53:54] "GET /static/manifest.json HTTP/1.1" 200 -
+2026-01-27 22:53:54,948 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:53:54] "GET /static/icon-192.png HTTP/1.1" 200 -
+2026-01-27 22:54:00,393 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:54:00] "[32mGET /auth/google/login HTTP/1.1[0m" 302 -
+2026-01-27 22:54:03,065 - app - INFO - === OAuth Callback дл€ google ===
+2026-01-27 22:54:03,066 - app - INFO - ѕараметры запроса: {'state': 'ZQ1GGlbD1Rorblm5CAJLTA', 'code': '4/0ASc3gC2JLQ35hpmxXco8KVCBIN3-6GRZveVozYnrPSzh1aqVYB75wdf0cXnPmiPFPfZc_A', 'scope': 'email profile https://www.googleapis.com/auth/userinfo.profile openid https://www.googleapis.com/auth/userinfo.email', 'authuser': '0', 'prompt': 'none'}
+2026-01-27 22:54:03,066 - app - INFO -  уки: ImmutableMultiDict([('_ym_uid', '1760466737864207425'), ('_ym_d', '1760466737'), ('session', '.eJztl11vokAUhv8LSb1pCwzDDIyJ2VBNrbVa3W1r6w0ZhxGpwCCgrW3633eU2rR-bXY3m-yFATLAOfNxnndyOLwqbpbTnLu-EH7I3X4X1OvhoAa-i3QQRqjqXF7dOEr5VfFoThdtLGLGlbLCGHUinV9fzWtp23MyAKKGcqKk3AtSznJ3mgbSa5TnSVbWNGBYqi4PUEa6rmt0mo-0YkqN0TAcUDaWnadp-KkPZUxM4zxTC0eViUgTmlj0NbSZsRzkW8qzRMQZd_N5witMeLzEwoDHuRt4FaAThLANDEwschpSCxlJkMTBZDal5hh7SWZ43kjnlLDRJFBpkqwmm2Y8ZSLO5UCLeUufw6osF3gEnSPjXJ4fock3i-Dkq8XKZFMMJW9WIZYyJuQq5RUH3jGPaBAeJ6kYBiEvLWWobOdfWkKvbEX-dqLw50QpAwsTZEJs6iokhoUNS1q-ipu2qd7HHRE9zqMnp-Fek-FD0t0mbrOa_6j5Pdx4HGd272Zy6fTyg7h_K-52_u_ibkX-VVzdtJAKASbws7hzGnv82e10mF5vcb3axEmLNJusOrBOv4j7G-oVY-5Wb6mTWnip6XTZSaTBC98v2cCGFA8JZgAOzcGA24h4pkWwCRGB0MZ_pkSxjE0lQuEHsfQupFg9BfFQvOuxA9kadIRMFQEDEWBuQu926p1p-wmePjV7_dCZxE7bP0DfC307sjXoMn-pcr8jgsAG9N5NdnbrXPiRSeaobVut-wlBB-j7oO9AtgYdY1MlJpb5dDO99HnQ8ePISbwYwLgZ4rMLT3d-Af1_Z_4vke8A9gU5tCzdVLGOLYg3iI_uWgQ_3Id8PB7CvN89awRJ1z9s8z3MdyBb3-aWreq2LT-kG8xn3XrfltXE-TVkZJwQOnJqjUNq2cd8B7L1fI5s1UaAYGhvQJ-zmjMi1TxDtxcvyZ3ziFzr_gB9H_QdyDbyOZHlogWwbUjLMnJXVqSzwOOpRFJUsMrKsopAWrT3uvXDtpxVGnb8Hr79BFUMqJc.aXkJyA.QgSXjYIRfTpm_zEgz_AL2HUfM-M')])
+2026-01-27 22:54:03,230 - app - INFO - Google token получен
+2026-01-27 22:54:03,363 - app - INFO - Google userinfo получен: matvejnakonecnyj1@gmail.com
+2026-01-27 22:54:03,367 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:54:03] "[32mGET /auth/google/callback?state=ZQ1GGlbD1Rorblm5CAJLTA&code=4/0ASc3gC2JLQ35hpmxXco8KVCBIN3-6GRZveVozYnrPSzh1aqVYB75wdf0cXnPmiPFPfZc_A&scope=email+profile+https://www.googleapis.com/auth/userinfo.profile+openid+https://www.googleapis.com/auth/userinfo.email&authuser=0&prompt=none HTTP/1.1[0m" 302 -
+2026-01-27 22:54:03,376 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:54:03] "GET /profile HTTP/1.1" 200 -
+2026-01-27 22:54:03,523 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:54:03] "GET /static/style-index.css HTTP/1.1" 200 -
+2026-01-27 22:54:03,527 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:54:03] "GET /static/preloader.css HTTP/1.1" 200 -
+2026-01-27 22:54:03,529 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:54:03] "GET /static/smooth.css HTTP/1.1" 200 -
+2026-01-27 22:54:03,531 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:54:03] "GET /static/preloader.js HTTP/1.1" 200 -
+2026-01-27 22:54:03,606 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:54:03] "GET /static/manifest.json HTTP/1.1" 200 -
+2026-01-27 22:54:03,611 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 22:54:03] "GET /static/icon-192.png HTTP/1.1" 200 -
+2026-01-27 23:03:20,466 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:03:20] "GET /profile HTTP/1.1" 200 -
+2026-01-27 23:03:20,488 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:03:20] "GET /static/smooth.css HTTP/1.1" 200 -
+2026-01-27 23:03:20,490 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:03:20] "GET /static/preloader.css HTTP/1.1" 200 -
+2026-01-27 23:03:20,492 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:03:20] "GET /static/style-index.css HTTP/1.1" 200 -
+2026-01-27 23:03:20,494 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:03:20] "GET /static/preloader.js HTTP/1.1" 200 -
+2026-01-27 23:03:20,525 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:03:20] "GET /static/icon-192.png HTTP/1.1" 200 -
+2026-01-27 23:03:20,527 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:03:20] "GET /static/manifest.json HTTP/1.1" 200 -
+2026-01-27 23:03:20,533 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:03:20] "GET /static/icon-192.png HTTP/1.1" 200 -
+2026-01-27 23:03:35,075 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:03:35] "GET /profile HTTP/1.1" 200 -
+2026-01-27 23:03:35,095 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:03:35] "GET /static/smooth.css HTTP/1.1" 200 -
+2026-01-27 23:03:35,097 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:03:35] "GET /static/preloader.css HTTP/1.1" 200 -
+2026-01-27 23:03:35,098 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:03:35] "GET /static/style-index.css HTTP/1.1" 200 -
+2026-01-27 23:03:35,100 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:03:35] "GET /static/preloader.js HTTP/1.1" 200 -
+2026-01-27 23:03:35,127 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:03:35] "GET /static/icon-192.png HTTP/1.1" 200 -
+2026-01-27 23:03:35,128 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:03:35] "GET /static/manifest.json HTTP/1.1" 200 -
+2026-01-27 23:03:35,134 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:03:35] "GET /static/icon-192.png HTTP/1.1" 200 -
+2026-01-27 23:03:38,263 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:03:38] "GET /profile HTTP/1.1" 200 -
+2026-01-27 23:03:38,285 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:03:38] "[36mGET /static/smooth.css HTTP/1.1[0m" 304 -
+2026-01-27 23:03:38,287 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:03:38] "[36mGET /static/preloader.css HTTP/1.1[0m" 304 -
+2026-01-27 23:03:38,289 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:03:38] "GET /static/style-index.css HTTP/1.1" 200 -
+2026-01-27 23:03:38,291 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:03:38] "[36mGET /static/preloader.js HTTP/1.1[0m" 304 -
+2026-01-27 23:03:38,310 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:03:38] "GET /static/icon-192.png HTTP/1.1" 200 -
+2026-01-27 23:03:38,313 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:03:38] "GET /static/manifest.json HTTP/1.1" 200 -
+2026-01-27 23:03:38,319 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:03:38] "GET /static/icon-192.png HTTP/1.1" 200 -
+2026-01-27 23:03:41,375 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:03:41] "GET /profile HTTP/1.1" 200 -
+2026-01-27 23:03:41,397 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:03:41] "[36mGET /static/smooth.css HTTP/1.1[0m" 304 -
+2026-01-27 23:03:41,399 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:03:41] "[36mGET /static/preloader.css HTTP/1.1[0m" 304 -
+2026-01-27 23:03:41,401 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:03:41] "GET /static/style-index.css HTTP/1.1" 200 -
+2026-01-27 23:03:41,403 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:03:41] "[36mGET /static/preloader.js HTTP/1.1[0m" 304 -
+2026-01-27 23:03:41,416 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:03:41] "GET /static/icon-192.png HTTP/1.1" 200 -
+2026-01-27 23:03:41,417 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:03:41] "GET /static/manifest.json HTTP/1.1" 200 -
+2026-01-27 23:03:41,423 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:03:41] "GET /static/icon-192.png HTTP/1.1" 200 -
+2026-01-27 23:03:45,315 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:03:45] "GET /profile HTTP/1.1" 200 -
+2026-01-27 23:03:45,333 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:03:45] "[36mGET /static/smooth.css HTTP/1.1[0m" 304 -
+2026-01-27 23:03:45,335 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:03:45] "[36mGET /static/preloader.css HTTP/1.1[0m" 304 -
+2026-01-27 23:03:45,337 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:03:45] "GET /static/style-index.css HTTP/1.1" 200 -
+2026-01-27 23:03:45,339 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:03:45] "[36mGET /static/preloader.js HTTP/1.1[0m" 304 -
+2026-01-27 23:03:45,354 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:03:45] "GET /static/icon-192.png HTTP/1.1" 200 -
+2026-01-27 23:03:45,357 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:03:45] "GET /static/manifest.json HTTP/1.1" 200 -
+2026-01-27 23:03:45,362 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:03:45] "GET /static/icon-192.png HTTP/1.1" 200 -
+2026-01-27 23:03:50,944 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:03:50] "GET /profile HTTP/1.1" 200 -
+2026-01-27 23:03:50,963 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:03:50] "[36mGET /static/smooth.css HTTP/1.1[0m" 304 -
+2026-01-27 23:03:50,965 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:03:50] "[36mGET /static/preloader.css HTTP/1.1[0m" 304 -
+2026-01-27 23:03:50,967 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:03:50] "GET /static/style-index.css HTTP/1.1" 200 -
+2026-01-27 23:03:50,969 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:03:50] "[36mGET /static/preloader.js HTTP/1.1[0m" 304 -
+2026-01-27 23:03:50,981 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:03:50] "GET /static/icon-192.png HTTP/1.1" 200 -
+2026-01-27 23:03:50,982 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:03:50] "GET /static/manifest.json HTTP/1.1" 200 -
+2026-01-27 23:03:50,988 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:03:50] "GET /static/icon-192.png HTTP/1.1" 200 -
+2026-01-27 23:07:10,625 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:07:10] "GET /profile HTTP/1.1" 200 -
+2026-01-27 23:07:10,646 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:07:10] "[36mGET /static/smooth.css HTTP/1.1[0m" 304 -
+2026-01-27 23:07:10,649 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:07:10] "[36mGET /static/preloader.css HTTP/1.1[0m" 304 -
+2026-01-27 23:07:10,651 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:07:10] "GET /static/style-index.css HTTP/1.1" 200 -
+2026-01-27 23:07:10,653 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:07:10] "[36mGET /static/preloader.js HTTP/1.1[0m" 304 -
+2026-01-27 23:07:10,675 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:07:10] "GET /static/icon-192.png HTTP/1.1" 200 -
+2026-01-27 23:07:10,678 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:07:10] "GET /static/manifest.json HTTP/1.1" 200 -
+2026-01-27 23:07:10,684 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:07:10] "GET /static/icon-192.png HTTP/1.1" 200 -
+2026-01-27 23:07:18,837 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:07:18] "GET /create-new HTTP/1.1" 200 -
+2026-01-27 23:07:18,865 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:07:18] "GET /static/preloader.css HTTP/1.1" 200 -
+2026-01-27 23:07:18,867 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:07:18] "GET /static/style-index.css HTTP/1.1" 200 -
+2026-01-27 23:07:18,869 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:07:18] "GET /static/smooth.css HTTP/1.1" 200 -
+2026-01-27 23:07:18,872 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:07:18] "GET /static/preloader.js HTTP/1.1" 200 -
+2026-01-27 23:07:18,874 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:07:18] "GET /static/script.js HTTP/1.1" 200 -
+2026-01-27 23:07:18,997 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:07:18] "GET /static/manifest.json HTTP/1.1" 200 -
+2026-01-27 23:07:19,005 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:07:19] "GET /static/icon-192.png HTTP/1.1" 200 -
+2026-01-27 23:07:45,790 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:07:45] "GET /profile HTTP/1.1" 200 -
+2026-01-27 23:07:45,808 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:07:45] "GET /static/smooth.css HTTP/1.1" 200 -
+2026-01-27 23:07:45,810 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:07:45] "GET /static/preloader.css HTTP/1.1" 200 -
+2026-01-27 23:07:45,812 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:07:45] "GET /static/style-index.css HTTP/1.1" 200 -
+2026-01-27 23:07:45,814 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:07:45] "[36mGET /static/preloader.js HTTP/1.1[0m" 304 -
+2026-01-27 23:07:45,834 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:07:45] "GET /static/icon-192.png HTTP/1.1" 200 -
+2026-01-27 23:07:45,836 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:07:45] "GET /static/manifest.json HTTP/1.1" 200 -
+2026-01-27 23:07:45,842 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:07:45] "GET /static/icon-192.png HTTP/1.1" 200 -
+2026-01-27 23:07:49,012 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:07:49] "[36mGET /static/style-index.css HTTP/1.1[0m" 304 -
+2026-01-27 23:07:49,014 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:07:49] "[36mGET /static/smooth.css HTTP/1.1[0m" 304 -
+2026-01-27 23:07:49,016 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:07:49] "[36mGET /static/preloader.css HTTP/1.1[0m" 304 -
+2026-01-27 23:07:49,017 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:07:49] "GET /static/manifest.json HTTP/1.1" 200 -
+2026-01-27 23:07:49,019 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:07:49] "[33mGET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1[0m" 404 -
+2026-01-27 23:25:58,424 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:25:58] "GET /create-new HTTP/1.1" 200 -
+2026-01-27 23:25:58,455 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:25:58] "GET /static/style-index.css HTTP/1.1" 200 -
+2026-01-27 23:25:58,470 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:25:58] "GET /static/smooth.css HTTP/1.1" 200 -
+2026-01-27 23:25:58,471 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:25:58] "GET /static/preloader.css HTTP/1.1" 200 -
+2026-01-27 23:25:58,489 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:25:58] "GET /static/preloader.js HTTP/1.1" 200 -
+2026-01-27 23:25:58,502 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:25:58] "GET /static/script.js HTTP/1.1" 200 -
+2026-01-27 23:25:59,633 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:25:59] "GET /static/manifest.json HTTP/1.1" 200 -
+2026-01-27 23:25:59,643 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:25:59] "GET /static/icon-192.png HTTP/1.1" 200 -
+2026-01-27 23:26:36,863 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:26:36] "GET /create-new HTTP/1.1" 200 -
+2026-01-27 23:26:36,891 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:26:36] "GET /static/preloader.css HTTP/1.1" 200 -
+2026-01-27 23:26:36,893 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:26:36] "GET /static/style-index.css HTTP/1.1" 200 -
+2026-01-27 23:26:36,895 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:26:36] "GET /static/smooth.css HTTP/1.1" 200 -
+2026-01-27 23:26:36,897 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:26:36] "GET /static/preloader.js HTTP/1.1" 200 -
+2026-01-27 23:26:36,899 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:26:36] "GET /static/script.js HTTP/1.1" 200 -
+2026-01-27 23:26:37,456 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:26:37] "GET /static/icon-192.png HTTP/1.1" 200 -
+2026-01-27 23:26:37,458 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:26:37] "GET /static/manifest.json HTTP/1.1" 200 -
+2026-01-27 23:26:37,463 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:26:37] "GET /static/icon-192.png HTTP/1.1" 200 -
+2026-01-27 23:26:37,479 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:26:37] "GET /static/service-worker.js HTTP/1.1" 200 -
+2026-01-27 23:26:42,847 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:26:42] "POST /upload-photo HTTP/1.1" 200 -
+2026-01-27 23:26:42,856 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:26:42] "POST /create HTTP/1.1" 200 -
+2026-01-27 23:26:45,723 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:26:45] "GET /profile HTTP/1.1" 200 -
+2026-01-27 23:26:45,747 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:26:45] "GET /static/smooth.css HTTP/1.1" 200 -
+2026-01-27 23:26:45,750 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:26:45] "GET /static/style-index.css HTTP/1.1" 200 -
+2026-01-27 23:26:45,753 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:26:45] "GET /static/preloader.css HTTP/1.1" 200 -
+2026-01-27 23:26:45,756 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:26:45] "[36mGET /static/preloader.js HTTP/1.1[0m" 304 -
+2026-01-27 23:26:45,765 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:26:45] "GET /static/uploads/photo-a604556a.jpg HTTP/1.1" 200 -
+2026-01-27 23:26:45,798 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:26:45] "GET /static/manifest.json HTTP/1.1" 200 -
+2026-01-27 23:26:45,808 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:26:45] "GET /static/icon-192.png HTTP/1.1" 200 -
+2026-01-27 23:26:46,770 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:26:46] "GET /map/6a512a05 HTTP/1.1" 200 -
+2026-01-27 23:26:46,796 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:26:46] "[36mGET /static/preloader.css HTTP/1.1[0m" 304 -
+2026-01-27 23:26:46,798 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:26:46] "GET /static/style-view.css HTTP/1.1" 200 -
+2026-01-27 23:26:46,800 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:26:46] "[36mGET /static/smooth.css HTTP/1.1[0m" 304 -
+2026-01-27 23:26:46,802 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:26:46] "[36mGET /static/preloader.js HTTP/1.1[0m" 304 -
+2026-01-27 23:26:46,824 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:26:46] "GET /static/view.js HTTP/1.1" 200 -
+2026-01-27 23:26:48,414 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:26:48] "GET /static/manifest.json HTTP/1.1" 200 -
+2026-01-27 23:26:48,419 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:26:48] "GET /static/icon-192.png HTTP/1.1" 200 -
+2026-01-27 23:27:03,681 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:27:03] "GET /map/6a512a05 HTTP/1.1" 200 -
+2026-01-27 23:27:03,704 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:27:03] "[36mGET /static/preloader.css HTTP/1.1[0m" 304 -
+2026-01-27 23:27:03,706 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:27:03] "GET /static/style-view.css HTTP/1.1" 200 -
+2026-01-27 23:27:03,708 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:27:03] "[36mGET /static/smooth.css HTTP/1.1[0m" 304 -
+2026-01-27 23:27:03,709 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:27:03] "[36mGET /static/preloader.js HTTP/1.1[0m" 304 -
+2026-01-27 23:27:03,711 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:27:03] "[36mGET /static/view.js HTTP/1.1[0m" 304 -
+2026-01-27 23:27:03,738 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:27:03] "GET /static/icon-192.png HTTP/1.1" 200 -
+2026-01-27 23:27:03,741 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:27:03] "GET /static/manifest.json HTTP/1.1" 200 -
+2026-01-27 23:27:03,746 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:27:03] "GET /static/icon-192.png HTTP/1.1" 200 -
+2026-01-27 23:27:08,603 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:27:08] "GET /static/uploads/photo-a604556a.jpg HTTP/1.1" 200 -
+2026-01-27 23:27:15,082 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:27:15] "GET /map/6a512a05 HTTP/1.1" 200 -
+2026-01-27 23:27:15,103 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:27:15] "[36mGET /static/preloader.css HTTP/1.1[0m" 304 -
+2026-01-27 23:27:15,106 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:27:15] "GET /static/style-view.css HTTP/1.1" 200 -
+2026-01-27 23:27:15,107 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:27:15] "[36mGET /static/smooth.css HTTP/1.1[0m" 304 -
+2026-01-27 23:27:15,109 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:27:15] "[36mGET /static/preloader.js HTTP/1.1[0m" 304 -
+2026-01-27 23:27:15,111 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:27:15] "[36mGET /static/view.js HTTP/1.1[0m" 304 -
+2026-01-27 23:27:15,148 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:27:15] "GET /static/icon-192.png HTTP/1.1" 200 -
+2026-01-27 23:27:15,149 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:27:15] "GET /static/manifest.json HTTP/1.1" 200 -
+2026-01-27 23:27:15,156 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:27:15] "GET /static/icon-192.png HTTP/1.1" 200 -
+2026-01-27 23:38:21,288 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:38:21] "[32mGET / HTTP/1.1[0m" 302 -
+2026-01-27 23:38:21,296 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:38:21] "GET /profile HTTP/1.1" 200 -
+2026-01-27 23:38:21,329 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:38:21] "[36mGET /static/preloader.css HTTP/1.1[0m" 304 -
+2026-01-27 23:38:21,332 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:38:21] "GET /static/style-index.css HTTP/1.1" 200 -
+2026-01-27 23:38:21,334 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:38:21] "[36mGET /static/smooth.css HTTP/1.1[0m" 304 -
+2026-01-27 23:38:21,337 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:38:21] "GET /static/uploads/photo-a604556a.jpg HTTP/1.1" 200 -
+2026-01-27 23:38:21,339 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:38:21] "[36mGET /static/preloader.js HTTP/1.1[0m" 304 -
+2026-01-27 23:38:21,375 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:38:21] "GET /static/manifest.json HTTP/1.1" 200 -
+2026-01-27 23:38:21,381 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:38:21] "GET /static/icon-192.png HTTP/1.1" 200 -
+2026-01-27 23:38:26,899 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:38:26] "GET /edit/6a512a05 HTTP/1.1" 200 -
+2026-01-27 23:38:26,929 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:38:26] "GET /static/preloader.css HTTP/1.1" 200 -
+2026-01-27 23:38:26,932 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:38:26] "GET /static/style-index.css HTTP/1.1" 200 -
+2026-01-27 23:38:26,934 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:38:26] "GET /static/smooth.css HTTP/1.1" 200 -
+2026-01-27 23:38:26,936 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:38:26] "GET /static/preloader.js HTTP/1.1" 200 -
+2026-01-27 23:38:26,939 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:38:26] "GET /static/script.js HTTP/1.1" 200 -
+2026-01-27 23:38:27,333 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:38:27] "GET /static/manifest.json HTTP/1.1" 200 -
+2026-01-27 23:38:27,340 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:38:27] "GET /static/icon-192.png HTTP/1.1" 200 -
+2026-01-27 23:38:58,957 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:38:58] "GET /edit/6a512a05 HTTP/1.1" 200 -
+2026-01-27 23:38:58,983 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:38:58] "GET /static/smooth.css HTTP/1.1" 200 -
+2026-01-27 23:38:58,985 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:38:58] "GET /static/preloader.css HTTP/1.1" 200 -
+2026-01-27 23:38:58,987 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:38:58] "GET /static/style-index.css HTTP/1.1" 200 -
+2026-01-27 23:38:58,989 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:38:58] "[36mGET /static/script.js HTTP/1.1[0m" 304 -
+2026-01-27 23:38:58,992 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:38:58] "[36mGET /static/preloader.js HTTP/1.1[0m" 304 -
+2026-01-27 23:38:59,144 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:38:59] "GET /static/icon-192.png HTTP/1.1" 200 -
+2026-01-27 23:38:59,145 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:38:59] "GET /static/manifest.json HTTP/1.1" 200 -
+2026-01-27 23:38:59,155 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:38:59] "GET /static/icon-192.png HTTP/1.1" 200 -
+2026-01-27 23:41:28,451 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:41:28] "POST /upload-photo HTTP/1.1" 200 -
+2026-01-27 23:41:28,460 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:41:28] "POST /update/6a512a05 HTTP/1.1" 200 -
+2026-01-27 23:50:35,307 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:50:35] "GET /edit/6a512a05 HTTP/1.1" 200 -
+2026-01-27 23:50:35,335 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:50:35] "GET /static/preloader.css HTTP/1.1" 200 -
+2026-01-27 23:50:35,337 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:50:35] "GET /static/style-index.css HTTP/1.1" 200 -
+2026-01-27 23:50:35,339 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:50:35] "GET /static/smooth.css HTTP/1.1" 200 -
+2026-01-27 23:50:35,341 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:50:35] "GET /static/preloader.js HTTP/1.1" 200 -
+2026-01-27 23:50:35,344 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:50:35] "GET /static/script.js HTTP/1.1" 200 -
+2026-01-27 23:50:35,928 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:50:35] "GET /static/icon-192.png HTTP/1.1" 200 -
+2026-01-27 23:50:35,930 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:50:35] "GET /static/manifest.json HTTP/1.1" 200 -
+2026-01-27 23:50:35,932 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:50:35] "GET /static/service-worker.js HTTP/1.1" 200 -
+2026-01-27 23:50:35,935 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:50:35] "GET /static/icon-192.png HTTP/1.1" 200 -
+2026-01-27 23:50:41,557 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:50:41] "GET /static/uploads/photo-8b6ff96f.jpg HTTP/1.1" 200 -
+2026-01-27 23:50:44,547 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 23:50:44] "GET /static/uploads/photo-a604556a.jpg HTTP/1.1" 200 -
+2026-01-28 00:01:42,564 - werkzeug - INFO - 127.0.0.1 - - [28/Jan/2026 00:01:42] "GET /edit/6a512a05 HTTP/1.1" 200 -
+2026-01-28 00:01:42,591 - werkzeug - INFO - 127.0.0.1 - - [28/Jan/2026 00:01:42] "GET /static/preloader.css HTTP/1.1" 200 -
+2026-01-28 00:01:42,593 - werkzeug - INFO - 127.0.0.1 - - [28/Jan/2026 00:01:42] "GET /static/style-index.css HTTP/1.1" 200 -
+2026-01-28 00:01:42,595 - werkzeug - INFO - 127.0.0.1 - - [28/Jan/2026 00:01:42] "GET /static/smooth.css HTTP/1.1" 200 -
+2026-01-28 00:01:42,597 - werkzeug - INFO - 127.0.0.1 - - [28/Jan/2026 00:01:42] "GET /static/preloader.js HTTP/1.1" 200 -
+2026-01-28 00:01:42,599 - werkzeug - INFO - 127.0.0.1 - - [28/Jan/2026 00:01:42] "GET /static/script.js HTTP/1.1" 200 -
+2026-01-28 00:01:43,171 - werkzeug - INFO - 127.0.0.1 - - [28/Jan/2026 00:01:43] "GET /static/icon-192.png HTTP/1.1" 200 -
+2026-01-28 00:01:43,173 - werkzeug - INFO - 127.0.0.1 - - [28/Jan/2026 00:01:43] "GET /static/manifest.json HTTP/1.1" 200 -
+2026-01-28 00:01:43,184 - werkzeug - INFO - 127.0.0.1 - - [28/Jan/2026 00:01:43] "GET /static/icon-192.png HTTP/1.1" 200 -
+2026-01-28 00:16:18,764 - werkzeug - INFO - 127.0.0.1 - - [28/Jan/2026 00:16:18] "GET /edit/6a512a05 HTTP/1.1" 200 -
+2026-01-28 00:16:18,790 - werkzeug - INFO - 127.0.0.1 - - [28/Jan/2026 00:16:18] "GET /static/smooth.css HTTP/1.1" 200 -
+2026-01-28 00:16:18,792 - werkzeug - INFO - 127.0.0.1 - - [28/Jan/2026 00:16:18] "GET /static/preloader.css HTTP/1.1" 200 -
+2026-01-28 00:16:18,794 - werkzeug - INFO - 127.0.0.1 - - [28/Jan/2026 00:16:18] "GET /static/style-index.css HTTP/1.1" 200 -
+2026-01-28 00:16:18,795 - werkzeug - INFO - 127.0.0.1 - - [28/Jan/2026 00:16:18] "GET /static/script.js HTTP/1.1" 200 -
+2026-01-28 00:16:18,798 - werkzeug - INFO - 127.0.0.1 - - [28/Jan/2026 00:16:18] "GET /static/preloader.js HTTP/1.1" 200 -
+2026-01-28 00:16:19,346 - werkzeug - INFO - 127.0.0.1 - - [28/Jan/2026 00:16:19] "GET /static/icon-192.png HTTP/1.1" 200 -
+2026-01-28 00:16:19,348 - werkzeug - INFO - 127.0.0.1 - - [28/Jan/2026 00:16:19] "GET /static/manifest.json HTTP/1.1" 200 -
+2026-01-28 00:16:19,358 - werkzeug - INFO - 127.0.0.1 - - [28/Jan/2026 00:16:19] "GET /static/icon-192.png HTTP/1.1" 200 -

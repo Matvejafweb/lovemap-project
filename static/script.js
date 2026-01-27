@@ -6,11 +6,18 @@ console.log("✅ Leaflet доступен:", typeof L !== 'undefined');
 let markers = [];
 let map;
 let mapId = null;
+
 let markerClusterGroup = null;
+let currentView = 'light'; // 'light', 'satellite'
 
 // === ПЕРЕМЕННЫЕ ДЛЯ ПАНЕЛИ ===
 let isSidebarOpen = false;
 let currentActiveMarker = null;
+
+// === ГЛОБАЛЬНЫЕ СЛОИ КАРТЫ ===
+let lightTiles = null;
+let satelliteTiles = null;
+let labelsLayer = null;
 
 // === КОНСТАНТЫ ===
 const MAX_PHOTO_SIZE = 5 * 1024 * 1024; // 5 MB
@@ -317,25 +324,6 @@ document.addEventListener('keydown', (e) => {
     }
 });
 
-// === Вспомогательная функция: добавить изображение в PDF с ожиданием загрузки ===
-function addImageToPdf(doc, imgSrc, x, y, width, height) {
-    return new Promise((resolve) => {
-        const img = new Image();
-        img.onload = () => {
-            try {
-                doc.addImage(img, 'JPEG', x, y, width, height);
-            } catch (e) {
-                console.warn("Не удалось добавить изображение в PDF", e);
-            }
-            resolve();
-        };
-        img.onerror = () => {
-            console.warn("Фото не загрузилось:", imgSrc);
-            resolve(); // пропускаем, если фото недоступно
-        };
-        img.src = imgSrc;
-    });
-}
 
 // === ЛОКАЛЬНОЕ СОХРАНЕЕНИЕ ===
 
@@ -374,28 +362,26 @@ function loadFromLocalStorage() {
                 showModalConfirm(
                     `Найдены несохранённые метки (${saved.markers.length}). Восстановить?`,
                     () => {
-                        markers = saved.markers;
+                        markers = saved.markers.map(m => ({
+                            ...m,
+                            id: m.id || Date.now() + Math.random().toString(36).substr(2, 9)
+                        }));
                         reloadAllMarkers();
                         showMessage(`Восстановлено ${saved.markers.length} меток`);
                         console.log('✅ Прогресс загружен из localStorage');
                     },
                     { 
-                        confirmText: "Восстановить" 
-                        // cancelText остаётся "Отмена" по умолчанию
+                        confirmText: "Восстановить",
+                        cancelText: "Удалить черновик",
+                        onDeny: clearLocalStorage  // ✅ Если нажал "Отмена" — чистим
                     }
                 );
-            }
-            // После загрузки markers (в DOMContentLoaded)
-            if (Array.isArray(markers)) {
-                markers = markers.map(m => ({
-                    ...m,
-                    id: m.id || Date.now() + Math.random().toString(36).substr(2, 9)
-                }));
             }
         }
     } catch (e) {
         console.warn('⚠️ Не удалось загрузить из localStorage', e);
         showMessage('Не удалось восстановить черновик');
+        clearLocalStorage();
     }
 }
 
@@ -450,6 +436,40 @@ function showMessage(text, type = "info") {
     }, 3000);
 }
 
+// === ФУНКЦИЯ: ПЕРЕКЛЮЧЕНИЕ КАРТЫ (КАРТА / СПУТНИК) ===
+function toggleMapView() {
+    if (!map || !lightTiles || !satelliteTiles || !labelsLayer) {
+        console.warn("Карта или слои ещё не инициализированы");
+        return;
+    }
+
+    // Удаляем все слои карт
+    map.eachLayer(layer => {
+        if (layer === lightTiles || layer === satelliteTiles || layer === labelsLayer) {
+            map.removeLayer(layer);
+        }
+    });
+
+    if (currentView === 'light') {
+        // Переключаемся на спутник + подписи
+        map.addLayer(satelliteTiles);
+        map.addLayer(labelsLayer);
+        currentView = 'satellite';
+        localStorage.setItem('mapView', 'satellite');
+    } else {
+        // Переключаемся на обычную карту
+        map.addLayer(lightTiles);
+        currentView = 'light';
+        localStorage.setItem('mapView', 'light');
+    }
+}
+
+// === Глобальный обработчик клика по карте ===
+function handleMapClick(e) {
+    const { lat, lng } = e.latlng;
+    openAddMarkerModal(lat, lng);
+}
+
 // === Инициализация при загрузке страницы ===
 document.addEventListener('DOMContentLoaded', () => {
     console.log("✅ DOM загружен, инициализация...");
@@ -488,62 +508,58 @@ document.addEventListener('DOMContentLoaded', () => {
         wheelDebounceTime: 35,
         bounceAtZoomLimits: false,
     }).setView([55.75, 37.62], 13);
-    const lightTiles = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+    // Обновляем тайлы с поддержкой высокого зума
+    lightTiles = L.tileLayer('https://{s}.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png', {
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+        maxZoom: 22, // Указываем явно
+        maxNativeZoom: 19 // OSM поддерживает до 19 нативно
     });
-    const satelliteTiles = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
-        attribution: 'Imagery &copy; <a href="https://www.arcgis.com">Esri</a>'
+    
+    satelliteTiles = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+        attribution: 'Imagery &copy; <a href="https://www.arcgis.com">Esri</a>',
+        maxZoom: 22, // Esri поддерживает высокий зум
+        maxNativeZoom: 19
     });
-    const labelsLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', {
-        pane: 'overlayPane', // чтобы был поверх
+    
+    labelsLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', {
+        pane: 'overlayPane',
         opacity: 0.9,
-        attribution: 'Labels &copy; <a href="https://www.arcgis.com">Esri</a>'
+        attribution: 'Labels &copy; <a href="https://www.arcgis.com">Esri</a>',
+        maxZoom: 22,
+        maxNativeZoom: 19
     });
+
+    // После инициализации карты
+    map.on('click', handleMapClick); // добавляем по умолчанию
+
+    // Затем восстанавливаем состояние блокировки
+    try {
+        const savedState = localStorage.getItem('mapLocked');
+        const isLocked = savedState === 'true';
+
+        if (isLocked) {
+            // Только блокируем — обработчик уже будет убран кнопкой
+            setTimeout(() => lockButton.click(), 100);
+        }
+        // Если не заблокировано — уже включено
+    } catch (e) {
+        console.warn('⚠️ Ошибка восстановления состояния блокировки:', e);
+    }
+
         // Добавляем оба, но только один активен
     // === ПЕРЕКЛЮЧЕНИЕ КАРТА / СПУТНИК ===
 
-    const viewToggle = document.getElementById('viewToggle');
-    // При загрузке — восстанавливаем выбор
-
-    // Состояние: активный слой
- 
-    lightTiles.addTo(map);
-
-    let currentView = 'light'; // 'light', 'satellite'
-
-    viewToggle.addEventListener('click', function () {
-        map.eachLayer(layer => {
-            if (layer === lightTiles || layer === satelliteTiles|| layer === labelsLayer) {
-                map.removeLayer(layer);
-            }
-        });
-
-        if (currentView === 'light') {
-            // Переключаемся на спутник + подписи
-            map.addLayer(satelliteTiles);
-            map.addLayer(labelsLayer);
-            viewToggle.textContent = '🗺️ Карта';
-            currentView = 'satellite';
-            localStorage.setItem('mapView', 'satellite');
-        } else {
-            // Переключаемся на обычную карту
-            map.addLayer(lightTiles);
-            viewToggle.textContent = '🌍 Спутник';
-            currentView = 'light';
-            localStorage.setItem('mapView', 'light');
-        }
-    });
-
+    // Восстановить вид карты из localStorage
     const savedView = localStorage.getItem('mapView');
-
     if (savedView === 'satellite') {
         map.addLayer(satelliteTiles);
         map.addLayer(labelsLayer);
-        viewToggle.textContent = '🗺️ Карта';
+        if (document.getElementById('viewToggle')) {
+            document.getElementById('viewToggle').textContent = '🗺️ Карта';
+        }
         currentView = 'satellite';
     } else {
         map.addLayer(lightTiles);
-        viewToggle.textContent = '🌍 Спутник';
         currentView = 'light';
     }
     
@@ -556,12 +572,125 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // Обработчик клика по карте
-    map.on('click', (e) => {
-        const { lat, lng } = e.latlng;
-        openAddMarkerModal(lat, lng);
-    });
 
     console.log("✅ Карта инициализирована");
+
+    function addLockButtonToMap() {
+        const mapContainer = document.getElementById('map');
+        if (!mapContainer) {
+            console.error("❌ Контейнер карты #map не найден");
+            return;
+        }
+
+        // Создаём кнопку
+        const lockButton = document.createElement('button');
+        lockButton.id = 'mapLockButton';
+        lockButton.className = 'mapLockButton';
+        lockButton.innerHTML = '🔓';
+        lockButton.title = 'Заблокировать карту (L)';
+        lockButton.setAttribute('aria-label', 'Переключить блокировку карты');
+
+        // Добавляем кнопку в контейнер карты
+        document.body.appendChild(lockButton);
+
+        // Теперь позиционируем относительно карты
+        const rect = mapContainer.getBoundingClientRect();
+        lockButton.style.position = 'absolute';
+        lockButton.style.top = (rect.top + 195) + 'px';   // 80px от верха окна
+        lockButton.style.left = (rect.left + 10) + 'px'; // 10px от левого края карты
+        lockButton.style.zIndex = '99999';
+
+        let isLocked = false;
+
+        // === Управление блокировкой
+        lockButton.addEventListener('click', function(e) {
+            e.stopPropagation();
+            e.preventDefault();
+            
+            isLocked = !isLocked;
+            
+            if (isLocked) {
+                // 🔒 Блокируем все действия
+                map.dragging.disable();
+                map.touchZoom.disable();
+                map.doubleClickZoom.disable();
+                map.scrollWheelZoom.disable();
+                map.boxZoom.disable();
+                map.keyboard.disable();
+                mapContainer.classList.add('map-locked');
+
+                // Убираем обработчик клика
+                map.off('click', handleMapClick);
+
+                // Меняем внешний вид кнопки
+                lockButton.innerHTML = '🔒';
+                lockButton.style.background = '#ff5c8d';
+                lockButton.style.color = 'white';
+                lockButton.title = 'Разблокировать карту (L)';
+                showMessage('Карта заблокирована. Добавление меток отключено.');
+                
+            } else {
+                // 🟢 Разблокируем
+                map.dragging.enable();
+                map.touchZoom.enable();
+                map.doubleClickZoom.enable();
+                map.scrollWheelZoom.enable();
+                map.boxZoom.enable();
+                map.keyboard.enable();
+                mapContainer.classList.remove('map-locked');
+
+                // Возвращаем обработчик клика
+                map.on('click', handleMapClick);
+
+                // Меняем внешний вид
+                lockButton.innerHTML = '🔓';
+                lockButton.style.background = 'white';
+                lockButton.style.color = 'black';
+                lockButton.title = 'Заблокировать карту (L)';
+                showMessage('Карта разблокирована. Можно добавлять метки.');
+            }
+        });
+
+        // === Горячая клавиша L
+        document.addEventListener('keydown', function(e) {
+            const isInputFocused = ['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName);
+            if (!isInputFocused && (e.key === 'L' || e.key === 'l')) {
+                e.preventDefault();
+                lockButton.click();
+            }
+        });
+
+        // === Восстановление состояния блокировки карты при загрузке ===
+        try {
+            const savedState = localStorage.getItem('mapLocked');
+            const isLocked = savedState === 'true';
+
+            if (isLocked) {
+                // Имитируем клик для блокировки
+                setTimeout(() => lockButton.click(), 100);
+            } else {
+                // Карта должна быть разблокирована → включаем клики
+                map.on('click', handleMapClick);
+                console.log('✅ Обработчик клика добавлен при загрузке (разблокировано)');
+            }
+        } catch (e) {
+            console.warn('⚠️ Ошибка восстановления состояния блокировки:', e);
+            // На всякий случай — разблокируем
+            map.on('click', handleMapClick);
+        }
+
+        // === Эффекты при наведении
+        lockButton.addEventListener('mouseenter', () => {
+            lockButton.style.transform = 'scale(1.1)';
+        });
+        lockButton.addEventListener('mouseleave', () => {
+            lockButton.style.transform = 'scale(1)';
+        });
+    }
+
+
+    // Вызываем функцию после загрузки карты
+    setTimeout(addLockButtonToMap, 500);
 
         // Обновление текста кнопки при выборе фото
     document.getElementById('editPhotoInput').addEventListener('change', function() {
@@ -593,20 +722,49 @@ document.addEventListener('DOMContentLoaded', () => {
     // Таймер для debounce
     let searchTimeout;
 
-    // === ПОДСКАЗКИ (ввод) ===
-    searchInput.addEventListener('input', function () {
+    // === ВВОД: ПОДСКАЗКИ ЧЕРЕЗ NOMINATIM ===
+    document.getElementById('locationSearch').addEventListener('input', function () {
         const query = this.value.trim();
         if (query.length < 2) {
             hideSuggestions();
             return;
         }
 
-        // Откладываем запрос — ждём, пока пользователь остановится
         clearTimeout(searchTimeout);
-        searchTimeout = setTimeout(() => {
-            fetchSuggestions(query);
-        }, 500); // 500 мс задержка
+        searchTimeout = setTimeout(async () => {
+            try {
+                const url = `https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(query)}&limit=5`;
+                
+                const response = await fetch(url, {
+                    method: 'GET',
+                    headers: {
+                        'User-Agent': 'LoveMap/1.0 (contact@lovemap.ru)'
+                    }
+                });
+
+                if (!response.ok) {
+                    throw new Error(`Ошибка: ${response.status}`);
+                }
+
+                const data = await response.json();
+
+                if (data.length === 0) {
+                    document.getElementById('suggestions').innerHTML = '<li class="empty">Ничего не найдено</li>';
+                    document.getElementById('suggestions').style.display = 'block';
+                    return;
+                }
+
+                // Просто передаем сырые данные Nominatim
+                showSuggestions(data);
+                
+            } catch (err) {
+                console.error("Ошибка поиска:", err);
+                document.getElementById('suggestions').innerHTML = '<li class="empty">Ошибка поиска</li>';
+                document.getElementById('suggestions').style.display = 'block';
+            }
+        }, 500);
     });
+
 
     // === ВЫПОЛНЕНИЕ ПОИСКА (Enter) ===
     searchInput.addEventListener('keypress', async function (e) {
@@ -623,74 +781,306 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // === ФУНКЦИЯ: получить подсказки ===
-    async function fetchSuggestions(query) {
-        try {
-            const response = await fetch(`/geocode?q=${encodeURIComponent(query)}`);
-
-            const data = await response.json();
-
-            showSuggestions(data);
-        } catch (err) {
-            console.error("Ошибка подсказок:", err);
-        }
-    }
-
-    // === ФУНКЦИЯ: показать подсказки ===
+    // === ФИНАЛЬНАЯ ФУНКЦИЯ showSuggestions ===
     function showSuggestions(data) {
-        console.log("📊 Подсказки получены:", data); // ← добавь
+        const suggestions = document.getElementById('suggestions');
+        suggestions.innerHTML = '';
 
-        // Проверяем, массив ли это и есть ли данные
         if (!Array.isArray(data) || data.length === 0) {
-            suggestions.innerHTML = '';
-            const li = document.createElement('li');
-            li.textContent = 'Ничего не найдено';
-            li.style.padding = '10px 15px';
-            li.style.color = '#888';
-            suggestions.appendChild(li);
+            suggestions.innerHTML = '<li class="empty">Ничего не найдено</li>';
             suggestions.style.display = 'block';
             return;
         }
 
-        suggestions.innerHTML = '';
         data.forEach(place => {
+            const address = place.address || {};
+            const placeType = place.type || '';
+            const displayName = place.display_name || '';
+            
+            console.log("Место:", {
+                name: displayName,
+                type: placeType,
+                address: address,
+                fullPlace: place
+            });
+            
+            // ПРАВИЛЬНЫЙ ПОРЯДОК ПРОВЕРОК (от конкретного к общему)
+            let placeHint = '📍 Место';
+            
+            // 1. ЗДАНИЯ/ДОМА/КВАРТИРЫ (самое конкретное)
+            if (address.house_number || 
+                placeType === 'house' || 
+                placeType === 'building' ||
+                placeType === 'apartments' ||
+                placeType === 'residential') {
+                placeHint = '🏢 Здание';
+            }
+            // 2. УЛИЦЫ (различные типы)
+            else if (placeType === 'secondary' || 
+                     placeType === 'tertiary' ||
+                     placeType === 'unclassified' ||
+                     placeType === 'street' ||
+                     placeType === 'road' ||
+                     displayName.toLowerCase().includes('улица') ||
+                     displayName.toLowerCase().includes('проспект') ||
+                     displayName.toLowerCase().includes('бульвар') ||
+                     displayName.toLowerCase().includes('переулок') ||
+                     displayName.toLowerCase().includes('проезд')) {
+                placeHint = '🛣️ Улица';
+            }
+            // 3. МИКРОРАЙОНЫ/КВАРТАЛЫ
+            else if (address.suburb || 
+                     address.neighbourhood ||
+                     address.quarter ||
+                     displayName.toLowerCase().includes('микрорайон') ||
+                     displayName.toLowerCase().includes('квартал') ||
+                     displayName.toLowerCase().includes('дачный')) {
+                placeHint = '🏘️ Район';
+            }
+            // 4. ДЕРЕВНИ/ПОСЁЛКИ
+            else if (address.village || 
+                     address.hamlet || 
+                     address.locality ||
+                     placeType === 'village' ||
+                     displayName.toLowerCase().includes('деревня') ||
+                     displayName.toLowerCase().includes('посёлок') ||
+                     displayName.toLowerCase().includes('село') ||
+                     displayName.toLowerCase().includes('с. ')) {
+                placeHint = '🏡 Деревня';
+            }
+            // 5. ГОРОДА
+            else if (address.city || 
+                     address.town || 
+                     placeType === 'city' ||
+                     displayName.toLowerCase().includes('город ') ||
+                     (displayName.toLowerCase().includes('г. ') && displayName.split(',').length <= 3)) {
+                placeHint = '🌆 Город';
+            }
+            // 6. ОБЛАСТИ/РАЙОНЫ
+            else if (address.state || 
+                     address.province || 
+                     address.region ||
+                     address.county ||
+                     displayName.toLowerCase().includes('область') ||
+                     displayName.toLowerCase().includes('район') ||
+                     displayName.toLowerCase().includes('край') ||
+                     displayName.toLowerCase().includes('республика')) {
+                placeHint = '🗺️ Область';
+            }
+            // 7. СТРАНЫ (самое общее)
+            else if (displayName === 'Россия' || 
+                     displayName === 'Russia' ||
+                     (displayName.toLowerCase().includes('страна') && displayName.split(',').length <= 2) ||
+                     (placeType === 'administrative' && !address.city && !address.town && !address.village && 
+                      !address.road && !address.house_number && !address.suburb && !address.neighbourhood)) {
+                placeHint = '🌍 Страна';
+            }
+            
+            console.log("Определили как:", placeHint);
+            
+            // Упрощаем название - берём только первые значимые части
+            const parts = displayName.split(',').map(p => p.trim());
+            
+            // Исключаем технические части
+            const excludeWords = [
+                'Российская Федерация', 'Россия', 'Russia',
+                'федеральный округ', 'федерация',
+                'Приволжский', 'Центральный', 'Сибирский', 'Северо-Западный', 'Южный', 'Уральский', 'Дальневосточный',
+                'городской округ', 'муниципальный район', 'административный район'
+            ];
+            
+            let shortParts = [];
+            for (let part of parts) {
+                // Пропускаем исключаемые слова
+                let shouldExclude = false;
+                for (let word of excludeWords) {
+                    if (part.includes(word)) {
+                        shouldExclude = true;
+                        break;
+                    }
+                }
+                
+                // Пропускаем почтовые индексы
+                if (part.match(/^\d{5,6}$/)) {
+                    shouldExclude = true;
+                }
+                
+                if (!shouldExclude) {
+                    // Убираем ненужные префиксы
+                    let cleanPart = part
+                        .replace(/^улица /i, '')
+                        .replace(/^ул\.? /i, '')
+                        .replace(/^проспект /i, '')
+                        .replace(/^пр-т /i, '')
+                        .replace(/^бульвар /i, '')
+                        .replace(/^б-р /i, '')
+                        .replace(/^переулок /i, '')
+                        .replace(/^пер\.? /i, '')
+                        .replace(/^проезд /i, '')
+                        .replace(/^пр\. /i, '')
+                        .replace(/^дом /i, '')
+                        .replace(/^д\. /i, '');
+                    
+                    shortParts.push(cleanPart);
+                    if (shortParts.length >= 3) break;
+                }
+            }
+            
+            // Если после фильтрации ничего не осталось, берём первую часть
+            if (shortParts.length === 0 && parts.length > 0) {
+                shortParts = [parts[0]];
+            }
+            
+            let primaryName = shortParts[0] || 'Место';
+            let secondaryName = shortParts.slice(1).join(', ') || '';
+
+            // Создаем элемент
             const li = document.createElement('li');
-            li.textContent = place.display_name;
-            li.style.padding = '10px 15px';
-            li.style.cursor = 'pointer';
-            li.style.borderBottom = '1px solid #eee';
-            li.style.color = '#333';
-            li.style.whiteSpace = 'nowrap';
-            li.style.overflow = 'hidden';
-            li.style.textOverflow = 'ellipsis';
+            li.innerHTML = `
+                <div class="suggestion-header">
+                    <span class="suggestion-hint">${placeHint}</span>
+                    <span class="suggestion-primary">${primaryName}</span>
+                </div>
+                ${secondaryName ? `<div class="suggestion-secondary">${secondaryName}</div>` : ''}
+            `;
 
             li.addEventListener('click', () => {
-                searchLocation(place.display_name);
-                searchInput.value = place.display_name;
+                const lat = parseFloat(place.lat);
+                const lon = parseFloat(place.lon);
+                
+                if (!lat || !lon) {
+                    showMessage("📍 Не удалось определить координаты");
+                    return;
+                }
+
+                // Логика зума
+                let targetZoom = 14;
+                
+                if (placeHint === '🌍 Страна') {
+                    targetZoom = 6;
+                } else if (placeHint === '🗺️ Область') {
+                    targetZoom = 9;
+                } else if (placeHint === '🌆 Город') {
+                    targetZoom = 12;
+                } else if (placeHint === '🏡 Деревня') {
+                    targetZoom = 14;
+                } else if (placeHint === '🏘️ Район') {
+                    targetZoom = 15;
+                } else if (placeHint === '🛣️ Улица') {
+                    targetZoom = 17;
+                } else if (placeHint === '🏢 Здание') {
+                    targetZoom = 19;
+                }
+
+                // Ограничиваем зум
+                const maxZoom = map.getMaxZoom();
+                const minZoom = map.getMinZoom();
+                targetZoom = Math.min(targetZoom, maxZoom);
+                targetZoom = Math.max(targetZoom, minZoom);
+                
+                const finalName = secondaryName ? 
+                    `${primaryName}, ${secondaryName}` : primaryName;
+                
+                searchCache.set(finalName, { lat, lon, displayName: finalName, zoom: targetZoom });
+                
+                // Перелет
+                map.flyTo([lat, lon], targetZoom, {
+                    duration: 1.8,
+                    easeLinearity: 0.2
+                });
+                
+                document.getElementById('locationSearch').value = finalName;
                 hideSuggestions();
+                
+                setTimeout(() => {
+                    showMessage(`✅ ${placeHint} ${primaryName}`);
+                }, 500);
             });
 
             suggestions.appendChild(li);
         });
+
         suggestions.style.display = 'block';
     }
+        // === ФУНКЦИЯ ДЛЯ ПРОВЕРКИ И УВЕЛИЧЕНИЯ ЗУМА ===
+    function checkAndIncreaseZoom(lat, lng, targetZoom = 20) {
+        if (!map) return;
+        
+        const currentZoom = map.getZoom();
+        const maxZoom = map.getMaxZoom();
+        
+        console.log(`🔍 Текущий зум: ${currentZoom}, Максимальный: ${maxZoom}, Целевой: ${targetZoom}`);
+        
+        // Если текущий зум меньше целевого и карта поддерживает
+        if (currentZoom < targetZoom && maxZoom >= targetZoom) {
+            // Плавное приближение
+            map.flyTo([lat, lng], targetZoom, {
+                duration: 1.5,
+                easeLinearity: 0.1
+            });
+            
+            // Проверяем доступность тайлов через секунду
+            setTimeout(() => {
+                const bounds = map.getBounds();
+                const center = bounds.getCenter();
+                const zoom = map.getZoom();
+                
+                console.log(`📍 После flyTo: зум=${zoom}, центр=${center.lat},${center.lng}`);
+                
+                // Если зум не достигнут, пробуем еще
+                if (zoom < targetZoom - 1) {
+                    console.log("🔄 Зум не достигнут, пробуем еще...");
+                    map.setZoom(targetZoom);
+                }
+            }, 1000);
+            
+            return true;
+        } else if (maxZoom < targetZoom) {
+            console.warn(`⚠️ Карта поддерживает только до ${maxZoom} зума`);
+            // Используем максимально доступный
+            map.flyTo([lat, lng], maxZoom, { duration: 1.5 });
+            return true;
+        }
+        
+        return false;
+    }
+
+    // === КЛИК ВНЕ → СКРЫТЬ ===
+    document.addEventListener('click', (e) => {
+        const searchInput = document.getElementById('locationSearch');
+        const suggestions = document.getElementById('suggestions');
+        if (!searchInput.contains(e.target) && !suggestions.contains(e.target)) {
+            hideSuggestions();
+        }
+    });
+
+    // === ESCAPE → СКРЫТЬ ===
+    document.getElementById('locationSearch').addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') hideSuggestions();
+    });
+    
 
 
+    // === СКРЫТЬ ПОДСКАЗКИ ===
     function hideSuggestions() {
+        const suggestions = document.getElementById('suggestions');
         suggestions.style.display = 'none';
     }
 
-    // === ФУНКЦИЯ: основной поиск (с кэшированием) ===
+    // === ФУНКЦИЯ: основной поиск с новой логикой зума ===
     async function searchLocation(query) {
         if (!query) {
             showMessage("Введите адрес");
             return;
         }
 
-        // 1. Проверяем кэш
+        // Проверяем кэш
         if (searchCache.has(query)) {
-            const { lat, lon, displayName } = searchCache.get(query);
-            map.flyTo([lat, lon], 14, { duration: 1.5 });
+            const { lat, lon, displayName, zoom: cachedZoom } = searchCache.get(query);
+            map.flyTo([lat, lon], cachedZoom || 14, { 
+                duration: 1.8,
+                easeLinearity: 0.2
+            });
             showMessage("✅ Из кэша: " + displayName);
             return;
         }
@@ -699,10 +1089,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
         try {
             const response = await fetch(
-                `https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(query)}&limit=1`, {
-                    headers: {
-                        'User-Agent': 'LoveMap/1.0 (youremail@example.com)' // ← замени
-                    }
+                `https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(query)}&limit=1&addressdetails=1`, {
+                    headers: { 'User-Agent': 'LoveMap/1.0' }
                 }
             );
             const data = await response.json();
@@ -712,23 +1100,144 @@ document.addEventListener('DOMContentLoaded', () => {
                 return;
             }
 
-            const { lat, lon, display_name } = data[0];
-            const result = { lat, lon, displayName: display_name };
+            const place = data[0];
+            const { lat, lon } = place;
+            const address = place.address || {};
+            const placeType = place.type || '';
 
-            // 2. Сохраняем в кэш
+            // Такая же логика зума как в showSuggestions
+            let targetZoom = 14;
+            
+            if (address.house_number && address.road) {
+                targetZoom = 19;
+            }
+            else if (address.house_number) {
+                targetZoom = 18;
+            }
+            else if (address.road || address.pedestrian || address.footway) {
+                targetZoom = 17;
+            }
+            else if (address.suburb || address.neighbourhood || address.quarter) {
+                targetZoom = 16;
+            }
+            else if (address.village || address.hamlet || address.locality) {
+                targetZoom = 15;
+            }
+            else if (address.city || address.town) {
+                targetZoom = 13;
+            }
+            else if (address.county || address.state || address.province) {
+                targetZoom = 11;
+            }
+            else if (address.country) {
+                targetZoom = 8;
+            }
+            else if (placeType) {
+                switch(placeType) {
+                    case 'house':
+                    case 'building':
+                    case 'apartments':
+                        targetZoom = 19;
+                        break;
+                    case 'street':
+                    case 'road':
+                    case 'pedestrian':
+                    case 'footway':
+                        targetZoom = 17;
+                        break;
+                    case 'village':
+                    case 'hamlet':
+                        targetZoom = 15;
+                        break;
+                    case 'city':
+                    case 'town':
+                        targetZoom = 13;
+                        break;
+                    default:
+                        targetZoom = 14;
+                }
+            }
+
+            // Ограничиваем зум
+            const maxZoom = map.getMaxZoom();
+            const minZoom = map.getMinZoom();
+            targetZoom = Math.min(targetZoom, maxZoom);
+            targetZoom = Math.max(targetZoom, minZoom);
+
+            const result = {
+                lat,
+                lon,
+                displayName: place.display_name,
+                zoom: targetZoom
+            };
+
             searchCache.set(query, result);
-
-            // 3. Летим к месту
-            map.flyTo([lat, lon], 10, { duration: 1.5 });
-
-            showMessage("✅ Найдено!");
+            
+            map.flyTo([lat, lon], targetZoom, { 
+                duration: 1.8,
+                easeLinearity: 0.2
+            });
+            
+            setTimeout(() => {
+                const actualZoom = map.getZoom();
+                showMessage(`✅ Найдено! (зум: ${actualZoom})`);
+            }, 500);
 
         } catch (err) {
             console.error("Ошибка поиска:", err);
             showMessage("🚫 Ошибка сети");
         }
     }
-    loadFromLocalStorage();
+
+    // === ФУНКЦИЯ ДЛЯ ДЕБАГА ЗУМА ===
+    function debugZoom() {
+        if (!map) {
+            console.log("❌ Карта не инициализирована");
+            return;
+        }
+        
+        console.log("=== ДЕБАГ ЗУМА ===");
+        console.log("Текущий зум:", map.getZoom());
+        console.log("Минимальный зум:", map.getMinZoom());
+        console.log("Максимальный зум:", map.getMaxZoom());
+        
+        // Проверяем текущий слой
+        map.eachLayer(layer => {
+            if (layer instanceof L.TileLayer) {
+                console.log("Тайл-слой:", {
+                    url: layer._url,
+                    maxZoom: layer.options.maxZoom,
+                    maxNativeZoom: layer.options.maxNativeZoom
+                });
+            }
+        });
+        
+        // Проверяем текущий вид
+        console.log("Текущий вид:", currentView);
+        console.log("==================");
+    }
+
+    // Можно вызвать из консоли: debugZoom()
+
+    // === ОБРАБОТЧИК ФОКУСА ===
+    document.getElementById('locationSearch').addEventListener('focus', () => {
+        const query = document.getElementById('locationSearch').value.trim();
+        if (query.length >= 3) {
+            // Показываем последние подсказки
+            if (suggestions.innerHTML && suggestions.innerHTML !== '<li class="empty">Ничего не найдено</li>') {
+                suggestions.style.display = 'block';
+            }
+        }
+    });
+
+    // === ЗАКРЫТИЕ ПОДСКАЗОК ПРИ КЛИКЕ ВНЕ ===
+    document.addEventListener('click', (e) => {
+        if (!e.target.closest('.search-container-below-bar') && 
+            !e.target.closest('#suggestions')) {
+            hideSuggestions();
+        }
+    });
+
 
     const wrapper = document.getElementById('photoPreviewWrapper');
     if (wrapper) {
@@ -764,7 +1273,267 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    // === ПРОСТОЙ РАБОЧИЙ FAB ===
+    function initSimpleFAB() {
+        const fabMain = document.getElementById('fabMain');
+        const fabContainer = document.querySelector('.fab-container');
+        
+        if (!fabMain) {
+            console.error('Кнопка FAB не найдена!');
+            return;
+        }
+        
+        console.log('✅ Простой FAB инициализирован');
+        
+        // Переключаем меню
+        fabMain.addEventListener('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            fabContainer.classList.toggle('open');
+        });
+        
+        // Закрытие при клике вне
+        document.addEventListener('click', function(e) {
+            if (!fabContainer.contains(e.target)) {
+                fabContainer.classList.remove('open');
+            }
+        });
+        
+        // Обработчики для каждой кнопки отдельно
+        document.querySelectorAll('.fab-action').forEach(button => {
+            button.addEventListener('click', function(e) {
+                const isLink = this.tagName === 'A';
+                if (!isLink) {
+                    e.preventDefault(); // только для кнопок
+                }
+                e.stopPropagation();
+                
+                const action = this.getAttribute('data-action');
+                console.log('Нажата кнопка FAB:', action);
+                
+                fabContainer.classList.remove('open');
+                
+                // Прямые обработчики для каждой кнопки
+                switch(action) {
+                    case 'toggle-sidebar':
+                        setTimeout(() => {
+                            if (typeof toggleSidebar === 'function') {
+                                toggleSidebar();
+                            } else {
+                                console.error('Функция toggleSidebar недоступна');
+                            }
+                            }, 100);
+                            break;
 
+                    case 'add-marker':
+                        setTimeout(() => {
+                            if (typeof triggerAddMarker === 'function') {
+                                triggerAddMarker();
+                            } else {
+                                alert('Нажмите на карту для добавления метки');
+                            }
+                        }, 100);
+                        break;
+                        
+                    case 'create-map':
+                        setTimeout(() => {
+                            if (typeof saveMap === 'function') {
+                                saveMap();
+                            } else {
+                                alert('Функция сохранения недоступна');
+                            }
+                        }, 100);
+                        break;
+                        
+                    case 'save-changes':
+                        setTimeout(() => {
+                            if (window.editMode && typeof saveMapChanges === 'function') {
+                                saveMapChanges();
+                            } else if (!window.editMode && typeof saveMap === 'function') {
+                                saveMap();
+                            } else {
+                                alert('Функция сохранения недоступна');
+                            }
+                        }, 100);
+                        break;
+
+                        
+                    case 'clear-all':
+                        showModalConfirm(
+                            "Ты точно хочешь удалить ВСЁ? Все метки и название будут потеряны.",
+                            () => {
+                                markers = [];
+                                document.getElementById('mapName').value = '';
+                                reloadAllMarkers();
+                                clearLocalStorage();
+                                showMessage("Всё очищено");
+                            },
+                            { confirmText: "Да, сбросить", cancelText: "Отмена" }
+                        );
+                        break;
+                        
+                    case 'export-image':
+                        setTimeout(() => {
+                            if (typeof exportMapToImage === 'function') {
+                                exportMapToImage();
+                            } else {
+                                alert('Функция экспорта временно недоступна');
+                            }
+                        }, 100);
+                        break;
+
+                    case 'toggle-view':
+                        setTimeout(() => {
+                            // Простое переключение карты
+                            if (map && lightTiles && satelliteTiles && labelsLayer) {
+                                map.eachLayer(layer => {
+                                    if (layer === lightTiles || layer === satelliteTiles || layer === labelsLayer) {
+                                        map.removeLayer(layer);
+                                    }
+                                });
+                                
+                                if (currentView === 'light') {
+                                    map.addLayer(satelliteTiles);
+                                    map.addLayer(labelsLayer);
+                                    currentView = 'satellite';
+                                } else {
+                                    map.addLayer(lightTiles);
+                                    currentView = 'light';
+                                }
+                            }
+                        }, 100);
+                        break;
+                }
+            });
+        });
+    }
+
+    // Автосохранение каждые 30 секунд
+    setInterval(() => {
+        if (markers.length > 0 || document.getElementById('mapName')?.value.trim()) {
+            saveToLocalStorage();
+            console.log('🔁 Автосохранение прогресса...');
+        }
+    }, 30000);
+    initSimpleFAB();
+    loadFromLocalStorage();
+
+        // === ВОССТАНОВЛЕНИЕ ТЕМЫ ИЗ LOCALSTORAGE ===
+    const savedTheme = localStorage.getItem('preferred-theme');
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+    if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+        document.body.classList.add('dark-mode');
+        // Не меняем иконку здесь — пусть делает toggleTheme()
+        toggleTheme(); // просто обновит UI
+    }
+
+    function initSwipeForSidebar() {
+        const sidebar = document.getElementById('sidebar');
+        if (!sidebar) {
+            console.warn('❌ #sidebar не найден при инициализации свайпа');
+            return;
+        }
+
+        let touchStartX = 0;
+        let touchStartY = 0;
+        let isSwiping = false;
+        const swipeThreshold = 20; // Минимальное смещение для распознавания свайпа
+
+        // Позиционирование
+        Object.assign(sidebar.style, {
+            position: 'fixed',
+            top: 0,
+            left: 0,
+            height: '100%',
+            zIndex: 1050,
+            overflow: 'hidden',
+            transition: 'transform 0.2s ease-out'
+        });
+
+        sidebar.addEventListener('touchstart', function(e) {
+            // Разрешаем свайп только если сайдбар открыт
+            if (!sidebar.classList.contains('open')) return;
+
+            const touch = e.touches[0];
+            touchStartX = touch.clientX;
+            touchStartY = touch.clientY;
+            isSwiping = true;
+        }, { passive: true });
+
+        sidebar.addEventListener('touchmove', function(e) {
+            if (!isSwiping) return;
+
+            const touch = e.touches[0];
+            const diffX = touch.clientX - touchStartX;
+            const diffY = Math.abs(touch.clientY - touchStartY);
+
+            // Разрешаем только горизонтальный свайп (вправо ←)
+            if (diffY < 50 && diffX < 0) {
+                e.preventDefault(); // 🔥 Только с passive: false
+                sidebar.style.transform = `translateX(${diffX}px)`; // двигаем влево
+            }
+        }, { passive: false }); // ← Критично: passive: false
+
+        sidebar.addEventListener('touchend', function() {
+            if (!isSwiping) return;
+            isSwiping = false;
+
+            const transform = window.getComputedStyle(sidebar).transform;
+            let currentX = 0;
+            if (transform !== 'none') {
+                currentX = parseFloat(transform.split(',')[4]);
+            }
+
+            // Сбрасываем transition и transform
+            sidebar.style.transition = 'transform 0.2s ease-out';
+            sidebar.style.transform = '';
+
+            // Если свайп был значительным влево — закрываем
+            if (currentX < -swipeThreshold) {
+                toggleSidebar(false);
+            }
+        }, { passive: true });
+    }
+    initSwipeForSidebar();
+
+    // === ПРОВЕРКА: есть ли несохранённые изменения? ===
+    function hasUnsavedChanges() {
+        return markers.length > 0 || 
+            (document.getElementById('mapName')?.value.trim() !== '');
+    }
+    // === ПРЕДУПРЕЖДЕНИЕ ПРИ НАВИГАЦИИ ===
+    function addNavigationGuards() {
+        // Все ссылки, которые ведут за пределы редактора
+        const externalLinks = document.querySelectorAll('a[href]:not([href^="#"])');
+
+        externalLinks.forEach(link => {
+            // Пропускаем ссылки, которые ведут на те же страницы редактора
+            if (link.href.includes('/edit/') || link.href.includes(window.location.pathname)) {
+                return;
+            }
+
+            link.addEventListener('click', function(e) {
+                if (!hasUnsavedChanges()) return; // Нет изменений → можно идти
+
+                e.preventDefault(); // Останавливаем переход
+
+                // Показываем кастомное окно
+                showModalConfirm(
+                    "У вас есть несохранённые изменения. Вы уверены, что хотите уйти?",
+                    () => {
+                        // Подтвердил → идём по ссылке
+                        window.location.href = link.href;
+                    },
+                    {
+                        confirmText: "Уйти",
+                        cancelText: "Остаться",
+                    }
+                );
+            });
+        });
+    }
+    addNavigationGuards(); // Добавьте здесь
 });
 
 // === Перерисовка всех маркеров ===
@@ -1020,29 +1789,31 @@ function showModalConfirm(message, onConfirm, options = {}) {
     const modal = document.getElementById('confirmModal');
     const title = modal.querySelector('h3');
     const confirmBtn = modal.querySelector('#confirmModalConfirmBtn');
+    const cancelBtn = modal.querySelector('#confirmModalCancelBtn');
 
-    // Устанавливаем текст
     title.textContent = message;
 
-    // Настраиваем кнопку подтверждения
     const {
         confirmText = "Да",
-        cancelText = "Отмена"
+        cancelText = "Отмена",
+        onDeny = null
     } = options;
 
     confirmBtn.textContent = confirmText;
+    cancelBtn.textContent = cancelText;
 
-    // Обработчик подтверждения
     confirmBtn.onclick = () => {
-        if (typeof onConfirm === 'function') {
-            onConfirm();
-        }
+        if (typeof onConfirm === 'function') onConfirm();
         modal.classList.remove('active');
-        // Сбрасываем pendingAction, если использовался
         pendingAction = null;
     };
 
-    // Показываем модалку
+    cancelBtn.onclick = () => {
+        modal.classList.remove('active');
+        if (typeof onDeny === 'function') onDeny(); // ✅ Вызов при отмене
+        pendingAction = null;
+    };
+
     modal.classList.add('active');
 }
 
@@ -1141,134 +1912,127 @@ window.openEditMarker = function(lat, lng) {
 // === Сохранение ===
 
 async function saveMap() {
-    const nameInput = document.getElementById('mapName');
-    const name = nameInput.value.trim() || 'Моя любовная карта';
-
-    // Подготавливаем данные
-    const processedMarkers = await Promise.all(markers.map(async (m) => {
-        const photos = normalizeMarkerPhotos(m);
-        
-        if (photos.length === 0) {
-            return { ...m, photos: [], photo: '/static/placeholder.jpg' };
-        }
-        
-        // Обрабатываем все фото
-        const processedPhotos = await Promise.all(photos.map(async (photo) => {
-            if (photo.startsWith('data:image/')) {
-                // Это base64 — нужно загрузить
-                const file = base64ToFile(photo, 'photo.jpg');
-                const formData = new FormData();
-                formData.append('photo', file);
-
-                try {
-                    const response = await fetch('/upload-photo', {
-                        method: 'POST',
-                        body: formData
-                    });
-                    const result = await response.json();
-                    if (result.success) {
-                        return result.url;
-                    }
-                } catch (err) {
-                    console.error('Ошибка загрузки фото:', err);
-                }
-                return '/static/placeholder.jpg';
+    showNameModal(async (name) => {
+        // Подготавливаем данные
+        const processedMarkers = await Promise.all(markers.map(async (m) => {
+            const photos = normalizeMarkerPhotos(m);
+            
+            if (photos.length === 0) {
+                return { ...m, photos: [], photo: '/static/placeholder.jpg' };
             }
-            return photo; // уже URL
-        }));
-        
-        return { 
-            ...m, 
-            photos: processedPhotos,
-            photo: processedPhotos[0] || '/static/placeholder.jpg' // обратная совместимость
-        };
-    }));
+            
+            const processedPhotos = await Promise.all(photos.map(async (photo) => {
+                if (photo.startsWith('data:image/')) {
+                    const file = base64ToFile(photo, 'photo.jpg');
+                    const formData = new FormData();
+                    formData.append('photo', file);
 
-    // Отправляем
-    fetch('/create', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, markers: processedMarkers })
-    })
-    .then(res => res.json())
-    .then(data => {
-        clearLocalStorage();
-        showMessage('Карта создана!');
-        navigator.clipboard.writeText(window.location.origin + '/edit/' + data.id);
-    })
-    .catch(err => {
-        console.error('Ошибка:', err);
-        showMessage('Не удалось создать карту');
+                    try {
+                        const response = await fetch('/upload-photo', {
+                            method: 'POST',
+                            body: formData
+                        });
+                        const result = await response.json();
+                        if (result.success) {
+                            return result.url;
+                        }
+                    } catch (err) {
+                        console.error('Ошибка загрузки фото:', err);
+                    }
+                    return '/static/placeholder.jpg';
+                }
+                return photo;
+            }));
+            
+            return { 
+                ...m, 
+                photos: processedPhotos,
+                photo: processedPhotos[0] || '/static/placeholder.jpg'
+            };
+        }));
+
+        fetch('/create', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ name, markers: processedMarkers })
+        })
+        .then(res => res.json())
+        .then(data => {
+            clearLocalStorage();
+            mapId = data.id
+            showMessage('Карта создана, ссылка скопирована! 🎉 ');
+            navigator.clipboard.writeText(window.location.origin + '/map/' + data.id);
+        })
+        .catch(err => {
+            console.error('Ошибка:', err);
+            
+        });
     });
 }
 
 // Обновление существующей карты
 // Обновление существующей карты
 async function saveMapChanges() {
-    const nameInput = document.getElementById('mapName');
-    const name = nameInput.value.trim() || 'Моя любовная карта';
-
-    if (!mapId) {
-        showMessage('Ошибка: ID карты не найден');
-        return;
-    }
-
-    // Подготавливаем данные
-    const processedMarkers = await Promise.all(markers.map(async (m) => {
-        const photos = normalizeMarkerPhotos(m);
-        
-        if (photos.length === 0) {
-            return { ...m, photos: [], photo: '/static/placeholder.jpg' };
+    showNameModal(async (name) => {
+        if (!mapId) {
+            showMessage('Ошибка: ID карты не найден');
+            return;
         }
-        
-        // Обрабатываем все фото
-        const processedPhotos = await Promise.all(photos.map(async (photo) => {
-            if (photo.startsWith('data:image/')) {
-                const file = base64ToFile(photo, 'photo.jpg');
-                const formData = new FormData();
-                formData.append('photo', file);
 
-                try {
-                    const response = await fetch('/upload-photo', {
-                        method: 'POST',
-                        body: formData
-                    });
-                    const result = await response.json();
-                    if (result.success) {
-                        return result.url;
-                    }
-                } catch (err) {
-                    console.error('Ошибка загрузки фото:', err);
-                }
-                return '/static/placeholder.jpg';
+        const processedMarkers = await Promise.all(markers.map(async (m) => {
+            const photos = normalizeMarkerPhotos(m);
+            
+            if (photos.length === 0) {
+                return { ...m, photos: [], photo: '/static/placeholder.jpg' };
             }
-            return photo; // уже URL
-        }));
-        
-        return { 
-            ...m, 
-            photos: processedPhotos,
-            photo: processedPhotos[0] || '/static/placeholder.jpg' // обратная совместимость
-        };
-    }));
+            
+            const processedPhotos = await Promise.all(photos.map(async (photo) => {
+                if (photo.startsWith('data:image/')) {
+                    const file = base64ToFile(photo, 'photo.jpg');
+                    const formData = new FormData();
+                    formData.append('photo', file);
 
-    // ✅ Отправляем на /update/:id
-    fetch(`/update/${mapId}`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, markers: processedMarkers })
-    })
-    .then(res => res.json())
-    .then(data => {
-        clearLocalStorage(); // ✅ Убираем черновик
-        showMessage('Изменения сохранены!');
-        setTimeout(() => {
-            window.location.href = `/map/${data.id}`;
-        }, 1500);
-    })
-    .catch(err => {
-        console.error('Ошибка:', err);
-        showMessage('Не удалось сохранить изменения');
+                    try {
+                        const response = await fetch('/upload-photo', {
+                            method: 'POST',
+                            body: formData
+                        });
+                        const result = await response.json();
+                        if (result.success) {
+                            return result.url;
+                        }
+                    } catch (err) {
+                        console.error('Ошибка загрузки фото:', err);
+                    }
+                    return '/static/placeholder.jpg';
+                }
+                return photo;
+            }));
+            
+            return { 
+                ...m, 
+                photos: processedPhotos,
+                photo: processedPhotos[0] || '/static/placeholder.jpg'
+            };
+        }));
+
+        fetch(`/update/${mapId}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ name, markers: processedMarkers })
+        })
+        .then(res => res.json())
+        .then(data => {
+            clearLocalStorage();
+            showMessage('Изменения сохранены! 💾');
+            setTimeout(() => {
+                window.location.href = `/map/${data.id}`;
+            }, 1500);
+        })
+        .catch(err => {
+            console.error('Ошибка:', err);
+            showMessage('Не удалось сохранить');
+        });
     });
 }
 
@@ -1441,7 +2205,6 @@ function openAddMarkerModal(lat, lng) {
     fileInput.type = 'file';
     fileInput.accept = 'image/*';
     fileInput.multiple = true; // ✅ Разрешаем выбор нескольких фото
-    fileInput.capture = 'environment';
     fileInput.style.display = 'none';
     document.body.appendChild(fileInput);
     
@@ -1642,3 +2405,15 @@ if ('serviceWorker' in navigator) {
             .catch(err => console.log('❌ Ошибка:', err));
     });
 }
+
+async function exportMapToImage() {
+    if (!mapId) {
+        showMessage('Сначала сохраните карту', 'error');
+        return;
+    }
+    window.open(`/export/${mapId}`, '_blank');
+}
+function sleep(ms) {
+    return new Promise(resolve => setTimeout(resolve, ms));
+}
+console.log("✅ leafletImage доступен:", typeof leafletImage !== 'undefined');

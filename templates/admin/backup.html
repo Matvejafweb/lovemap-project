@@ -1,0 +1,368 @@
+{% extends "admin/base.html" %}
+
+{% block title %}Резервное копирование - Админка LoveMap{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1><i class="bi bi-database"></i> Резервное копирование</h1>
+    
+    <div class="btn-group">
+        <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#createBackupModal">
+            <i class="bi bi-plus-circle"></i> Создать бэкап
+        </button>
+        
+        <button type="button" class="btn btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#configModal">
+            <i class="bi bi-gear"></i> Настройки
+        </button>
+    </div>
+</div>
+
+<!-- Статистика -->
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="card admin-card">
+            <div class="card-body text-center">
+                <h5 class="text-muted">Всего бэкапов</h5>
+                <h2 class="text-primary">{{ backup_stats.total_backups }}</h2>
+                <small>{{ backup_stats.total_size|filesizeformat }}</small>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3">
+        <div class="card admin-card">
+            <div class="card-body text-center">
+                <h5 class="text-muted">Ручные</h5>
+                <h2 class="text-success">{{ backup_stats.manual_count }}</h2>
+                <small>Созданы вручную</small>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3">
+        <div class="card admin-card">
+            <div class="card-body text-center">
+                <h5 class="text-muted">Автоматические</h5>
+                <h2 class="text-warning">{{ backup_stats.auto_count }}</h2>
+                <small>По расписанию</small>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3">
+        <div class="card admin-card">
+            <div class="card-body text-center">
+                <h5 class="text-muted">Статистика БД</h5>
+                <h2 class="text-danger">{{ db_stats.users + db_stats.maps }}</h2>
+                <small>{{ db_stats.users }} пользователей, {{ db_stats.maps }} карт</small>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Последние бэкапы -->
+<div class="card admin-card">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <h5 class="mb-0"><i class="bi bi-clock-history"></i> Последние бэкапы</h5>
+        <small>Всего хранится: {{ backup_config.max_backups }} бэкапов каждого типа</small>
+    </div>
+    
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th width="180">Дата создания</th>
+                        <th>Имя файла</th>
+                        <th>Тип</th>
+                        <th>Размер</th>
+                        <th>Описание</th>
+                        <th>Статистика</th>
+                        <th width="200">Действия</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for backup in backups %}
+                    <tr>
+                        <td>
+                            <small>{{ backup.created.strftime('%d.%m.%Y %H:%M') }}</small>
+                        </td>
+                        <td>
+                            <code>{{ backup.name }}</code>
+                            {% if backup.compressed %}
+                                <span class="badge bg-info">Сжатый</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if backup.dir == 'manual' %}
+                                <span class="badge bg-primary">Ручной</span>
+                            {% else %}
+                                <span class="badge bg-secondary">Авто</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <small>{{ backup.size|filesizeformat }}</small>
+                        </td>
+                        <td>
+                            <small>{{ backup.description or 'Без описания' }}</small>
+                        </td>
+                        <td>
+                            {% if backup.stats %}
+                                <small>
+                                    👤 {{ backup.stats.users }}<br>
+                                    🗺 {{ backup.stats.maps }}
+                                </small>
+                            {% else %}
+                                <span class="text-muted">Нет данных</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <div class="btn-group btn-group-sm" role="group">
+                                <a href="{{ url_for('admin_download_backup', filename=backup.path.replace(backup_config.backup_dir + '/', '')) }}" 
+                                   class="btn btn-outline-primary btn-sm">
+                                    <i class="bi bi-download"></i>
+                                </a>
+                                
+                                <button type="button" 
+                                        class="btn btn-outline-warning btn-sm"
+                                        data-bs-toggle="modal" 
+                                        data-bs-target="#restoreModal"
+                                        data-backup-path="{{ backup.path }}"
+                                        data-backup-name="{{ backup.name }}">
+                                    <i class="bi bi-arrow-counterclockwise"></i>
+                                </button>
+                                
+                                <button type="button" 
+                                        class="btn btn-outline-danger btn-sm"
+                                        data-bs-toggle="modal" 
+                                        data-bs-target="#deleteModal"
+                                        data-backup-path="{{ backup.path }}"
+                                        data-backup-name="{{ backup.name }}">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="7" class="text-center text-muted py-4">
+                            <i class="bi bi-database display-4"></i>
+                            <p class="mt-3">Бэкапы отсутствуют</p>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Модальное окно: Создание бэкапа -->
+<div class="modal fade" id="createBackupModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title"><i class="bi bi-database-add"></i> Создать резервную копию</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form method="POST" action="{{ url_for('admin_create_backup') }}">
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label">Описание бэкапа</label>
+                        <input type="text" class="form-control" name="description" 
+                               placeholder="Например: Бэкап перед обновлением">
+                    </div>
+                    
+                    <div class="alert alert-info">
+                        <i class="bi bi-info-circle"></i>
+                        Будет создана полная копия базы данных.
+                        {% if backup_config.compression %}
+                            <br>Файл будет сжат (GZIP).
+                        {% endif %}
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Отмена</button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-check-circle"></i> Создать бэкап
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Модальное окно: Восстановление -->
+<div class="modal fade" id="restoreModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title"><i class="bi bi-exclamation-triangle text-warning"></i> Восстановление БД</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form method="POST" action="{{ url_for('admin_restore_backup') }}">
+                <div class="modal-body">
+                    <div class="alert alert-warning">
+                        <i class="bi bi-exclamation-triangle-fill"></i>
+                        <strong>Внимание! Это опасная операция!</strong><br>
+                        Текущая база данных будет заменена на выбранную резервную копию.
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Выбранный бэкап:</label>
+                        <input type="text" class="form-control" id="restoreBackupName" readonly>
+                        <input type="hidden" name="backup_path" id="restoreBackupPath">
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Для подтверждения введите слово "восстановить":</label>
+                        <input type="text" class="form-control" name="confirm" 
+                               placeholder="восстановить" required>
+                    </div>
+                    
+                    <div class="alert alert-info">
+                        <i class="bi bi-info-circle"></i>
+                        Перед восстановлением будет автоматически создан аварийный бэкап текущей БД.
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Отмена</button>
+                    <button type="submit" class="btn btn-warning">
+                        <i class="bi bi-arrow-counterclockwise"></i> Восстановить
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Модальное окно: Удаление -->
+<div class="modal fade" id="deleteModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title"><i class="bi bi-trash text-danger"></i> Удаление бэкапа</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form method="POST" action="{{ url_for('admin_delete_backup') }}">
+                <div class="modal-body">
+                    <div class="alert alert-danger">
+                        <i class="bi bi-exclamation-triangle-fill"></i>
+                        Вы уверены, что хотите удалить этот бэкап?
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Бэкап для удаления:</label>
+                        <input type="text" class="form-control" id="deleteBackupName" readonly>
+                        <input type="hidden" name="backup_path" id="deleteBackupPath">
+                    </div>
+                    
+                    <p>Это действие нельзя отменить. Бэкап будет удален безвозвратно.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Отмена</button>
+                    <button type="submit" class="btn btn-danger">
+                        <i class="bi bi-trash"></i> Удалить
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Модальное окно: Настройки -->
+<div class="modal fade" id="configModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title"><i class="bi bi-gear"></i> Настройки бэкапов</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form method="POST" action="{{ url_for('admin_update_backup_config') }}">
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label">Максимальное количество бэкапов каждого типа:</label>
+                        <input type="number" class="form-control" name="max_backups" 
+                               value="{{ backup_config.max_backups }}" min="1" max="100">
+                        <small class="text-muted">Старые бэкапы будут автоматически удаляться</small>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="compression" 
+                                   id="compression" {% if backup_config.compression %}checked{% endif %}>
+                            <label class="form-check-label" for="compression">
+                                Сжимать бэкапы (GZIP)
+                            </label>
+                            <small class="text-muted d-block">Уменьшает размер файлов в 2-3 раза</small>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="include_logs" 
+                                   id="include_logs" {% if backup_config.include_logs %}checked{% endif %}>
+                            <label class="form-check-label" for="include_logs">
+                                Включать логи в бэкап
+                            </label>
+                            <small class="text-muted d-block">Файл logs/app.log будет сохранен отдельно</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Отмена</button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-check-circle"></i> Сохранить настройки
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Обработка модальных окон восстановления
+    const restoreModal = document.getElementById('restoreModal');
+    if (restoreModal) {
+        restoreModal.addEventListener('show.bs.modal', function(event) {
+            const button = event.relatedTarget;
+            const backupPath = button.getAttribute('data-backup-path');
+            const backupName = button.getAttribute('data-backup-name');
+            
+            restoreModal.querySelector('#restoreBackupPath').value = backupPath;
+            restoreModal.querySelector('#restoreBackupName').value = backupName;
+        });
+    }
+    
+    // Обработка модальных окон удаления
+    const deleteModal = document.getElementById('deleteModal');
+    if (deleteModal) {
+        deleteModal.addEventListener('show.bs.modal', function(event) {
+            const button = event.relatedTarget;
+            const backupPath = button.getAttribute('data-backup-path');
+            const backupName = button.getAttribute('data-backup-name');
+            
+            deleteModal.querySelector('#deleteBackupPath').value = backupPath;
+            deleteModal.querySelector('#deleteBackupName').value = backupName;
+        });
+    }
+    
+    // Автообновление статистики каждые 30 секунд
+    function updateStats() {
+        fetch('/admin/api/backup-stats')
+            .then(response => response.json())
+            .then(data => {
+                // Можно обновить статистику на странице
+                console.log('Статистика обновлена:', data);
+            })
+            .catch(error => console.error('Ошибка обновления:', error));
+    }
+    
+    // setInterval(updateStats, 30000);
+});
+</script>
+{% endblock %}

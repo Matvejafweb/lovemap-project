@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ошибка {{ code }} - LoveMap</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            padding: 20px;
+        }
+        .error-container {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 600px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+        .error-code {
+            font-size: 120px;
+            font-weight: 800;
+            line-height: 1;
+            margin-bottom: 20px;
+            color: #fff;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        .error-message {
+            font-size: 24px;
+            margin-bottom: 30px;
+            color: rgba(255, 255, 255, 0.9);
+        }
+        .error-description {
+            font-size: 16px;
+            margin-bottom: 40px;
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.6;
+        }
+        .home-button {
+            display: inline-block;
+            background: white;
+            color: #667eea;
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+        .home-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        .logo {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 30px;
+            color: white;
+        }
+        @media (max-width: 480px) {
+            .error-container { padding: 30px 20px; }
+            .error-code { font-size: 80px; }
+            .error-message { font-size: 20px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="error-container">
+        <div class="logo">💖 LoveMap</div>
+        <div class="error-code">{{ code }}</div>
+        <div class="error-message">{{ message }}</div>
+        <div class="error-description">
+            {% if code == 400 %}
+                Возможно, вы отправили некорректные данные. Проверьте форму и попробуйте снова.
+            {% elif code == 403 %}
+                У вас недостаточно прав для доступа к этой странице.
+            {% elif code == 404 %}
+                Страница, которую вы ищете, не существует или была перемещена.
+            {% elif code == 429 %}
+                Вы сделали слишком много запросов. Пожалуйста, подождите немного.
+            {% elif code == 500 %}
+                Произошла внутренняя ошибка сервера. Мы уже работаем над её устранением.
+            {% endif %}
+        </div>
+        <a href="/" class="home-button">На главную</a>
+    </div>
+</body>
+</html>

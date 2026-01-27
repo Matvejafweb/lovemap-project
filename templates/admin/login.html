@@ -1,0 +1,39 @@
+{% extends "admin/base.html" %}
+
+{% block title %}Вход в админку - LoveMap{% endblock %}
+
+{% block content %}
+<div class="container" style="max-width: 400px; margin: 100px auto;">
+    <div class="text-center mb-4">
+        <h1><i class="bi bi-heart-fill text-danger"></i> LoveMap</h1>
+        <h2>Административная панель</h2>
+        <p class="text-muted">Войдите для управления системой</p>
+    </div>
+    
+    <div class="card admin-card">
+        <div class="card-body p-4">
+            <form method="POST">
+                <div class="mb-3">
+                    <label for="username" class="form-label">Имя пользователя</label>
+                    <input type="text" class="form-control" id="username" name="username" required>
+                </div>
+                
+                <div class="mb-3">
+                    <label for="password" class="form-label">Пароль</label>
+                    <input type="password" class="form-control" id="password" name="password" required>
+                </div>
+                
+                <button type="submit" class="btn btn-primary w-100">
+                    <i class="bi bi-box-arrow-in-right"></i> Войти
+                </button>
+            </form>
+        </div>
+    </div>
+    
+    <div class="text-center mt-3">
+        <a href="{{ url_for('index') }}" class="text-decoration-none">
+            <i class="bi bi-arrow-left"></i> Вернуться на сайт
+        </a>
+    </div>
+</div>
+{% endblock %}

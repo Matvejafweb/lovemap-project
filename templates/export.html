@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <title>Экспорт: {{ name }}</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/1.5.3/jspdf.min.js"></script>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: white;
+            color: #333;
+            width: 1200px;
+            height: 1600px;
+            margin: 0 auto;
+            position: relative;
+            overflow: visible; /* ✅ Важно! */
+        }
+
+        .container {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header {
+            text-align: center;
+            padding-bottom: 30px;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #ff5c8d;
+        }
+
+        .header h1 {
+            font-size: 48px;
+            color: #333;
+            font-weight: 700;
+            margin-bottom: 10px;
+            letter-spacing: -0.5px;
+        }
+
+        .header .subtitle {
+            font-size: 22px;
+            color: #666;
+            font-weight: 500;
+        }
+
+        .stats {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 12px;
+            border-left: 4px solid #ff5c8d;
+        }
+
+        .stats-number {
+            font-size: 36px;
+            color: #ff5c8d;
+            font-weight: 700;
+            display: block;
+        }
+
+        .stats-label {
+            font-size: 18px;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        .map-container {
+            height: 700px;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        #map {
+            width: 100%;
+            height: 100%;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 2px solid #e0e0e0;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            color: #999;
+            font-size: 16px;
+        }
+
+        .footer-heart {
+            color: #ff5c8d;
+            margin: 0 5px;
+        }
+
+        .download-overlay {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            font-size: 24px;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #ff5c8d;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            animation: spin 1s linear infinite;
+            margin-bottom: 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* QR секция */
+        .qr-section {
+            padding-top: 40px;
+            border-top: 2px solid #f0f0f0;
+            text-align: center;
+            color: black;
+        }
+
+        .qr-container {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            background: #fff;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            border: 1px solid #eee;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .qr-code-wrapper {
+            padding: 10px;
+            background: white;
+            border-radius: 8px;
+            border: 2px solid #ff5c8d;
+        }
+
+        .qr-text {
+            text-align: left;
+            max-width: 350px;
+        }
+
+        .qr-text h3 {
+            color: #333;
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .qr-text p {
+            color: #666;
+            font-size: 16px;
+            line-height: 1.5;
+            margin-bottom: 8px;
+        }
+
+        .qr-note {
+            font-size: 14px;
+            color: #888;
+            font-style: italic;
+        }
+
+        .qr-text h3, .qr-text p {
+            font-family: 'Montserrat', Arial, sans-serif !important;
+            color: #333 !important;
+        }
+
+        #capture {
+            width: 1120px;
+            height: 1500px;
+            margin: 40px auto;
+            background: white;
+            position: relative;
+            box-shadow: 0 0 0 1px #eee;
+        }
+    </style>
+</head>
+<body data-markers='{{ markers|tojson|safe }}'>
+    <div class="download-overlay" id="overlay">
+        <div class="spinner"></div>
+        <div>Создаём PDF для печати…</div>
+    </div>
+
+    <div id="capture">
+        <div class="container">
+            <div class="header">
+                <h1>Наши места</h1>
+                <div class="subtitle">Карта воспоминаний</div>
+            </div>
+
+            <div class="stats">
+                <span class="stats-number">{{ markers|length }}</span>
+                <span class="stats-label">мест на карте</span>
+            </div>
+
+            <div class="map-container">
+                <div id="map"></div>
+            </div>
+
+        <!-- QR-код -->
+        <div class="qr-section">
+            <div class="qr-container">
+                <div class="qr-code-wrapper">
+                    <img src="/static/qr/{{ map_id }}.png" alt="QR-код" width="120" height="120">
+                </div>
+                <div class="qr-text">
+                    <h3>Сканируй, чтобы открыть карту</h3>
+                    <p>Показать друзьям или сохранить на память</p>
+                    <p class="qr-note">Ссылка действует вечно</p>
+                </div>
+            </div>
+        </div>
+
+            <div class="footer">
+                Создано с <span class="footer-heart">♥</span> на lovemap.fun
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function sleep(ms) {
+            return new Promise(resolve => setTimeout(resolve, ms));
+        }
+
+        (async () => {
+            const overlay = document.getElementById('overlay');
+            const markersData = JSON.parse(document.body.getAttribute('data-markers'));
+
+            // Инициализация карты
+            const map = L.map('map', {
+                zoomControl: false,
+                attributionControl: false,
+                dragging: false,
+                scrollWheelZoom: false,
+                doubleClickZoom: false,
+                boxZoom: false,
+                keyboard: false,
+                fadeAnimation: false,
+                zoomAnimation: false
+            }).setView([55.75, 37.62], 8);
+
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '© OpenStreetMap',
+                maxZoom: 19,
+                crossOrigin: 'anonymous'
+            }).addTo(map);
+
+            // Добавляем метки
+            markersData.forEach(m => {
+                L.marker([m.lat, m.lng], {
+                    icon: L.divIcon({
+                        className: 'marker',
+                        html: `
+                            <div style="
+                                width: 32px;
+                                height: 32px;
+                                background: #ff5c8d;
+                                border-radius: 50%;
+                                display: flex;
+                                align-items: center;
+                                justify-content: center;
+                                border: 2px solid white;
+                                box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+                            ">
+                                <span style="color: white; font-size: 16px;">♥</span>
+                            </div>
+                        `,
+                        iconSize: [32, 32],
+                        iconAnchor: [16, 32]
+                    })
+                }).addTo(map);
+            });
+
+            // Автомасштабирование
+            if (markersData.length > 0) {
+                const group = L.featureGroup(markersData.map(m => L.marker([m.lat, m.lng])));
+                map.fitBounds(group.getBounds(), { padding: [60, 60], maxZoom: 12 });
+            }
+
+            // Критически важно
+            await new Promise(r => requestAnimationFrame(r));
+            await new Promise(r => requestAnimationFrame(r));
+            map.invalidateSize(true);
+
+            // Ждём загрузки тайлов
+            console.log('⏳ Ожидание загрузки тайлов...');
+            await sleep(3000);
+
+            // Фиксы для html2canvas
+            document.body.style.overflow = 'visible';
+            document.body.style.position = 'static';
+            const capture = document.getElementById('capture');
+            capture.style.overflow = 'visible';
+
+            overlay.innerHTML = '<div class="spinner"></div><div>Создаём PDF…</div>';
+            await sleep(100);
+
+            try {
+                const canvas = await html2canvas(capture, {
+                    useCORS: true,
+                    allowTaint: false,
+                    backgroundColor: '#ffffff',
+                    width: 1120,
+                    height: 1500,
+                    scale: 2,
+                    logging: true,
+                    scrollX: 0,
+                    scrollY: 0,
+                    windowWidth: 1120,
+                    windowHeight: 1500
+                });
+
+                const imgData = canvas.toDataURL('image/png');
+                const pdf = new jsPDF({
+                    orientation: 'portrait',
+                    unit: 'mm',
+                    format: 'a4'
+                });
+
+                const pdfWidth = 210;
+                const pdfHeight = 297;
+
+                const targetWidth = 190;
+                const targetHeight = (canvas.height * targetWidth) / canvas.width;
+
+                // ✅ Визуальная коррекция: компенсируем оптическую иллюзию
+                const x = (pdfWidth - targetWidth) / 2 - 1; // ← на 1 мм левее
+                const y = (pdfHeight - targetHeight) / 2;
+
+                pdf.addImage(imgData, 'PNG', x, y, targetWidth, targetHeight);
+                pdf.save(`наши-места-${new Date().toISOString().slice(0,10)}.pdf`);
+
+                overlay.innerHTML = '<div style="color:green; font-size:24px">✅ PDF сохранён!</div>';
+                setTimeout(() => window.close(), 1500);
+            } catch (err) {
+                console.error('❌ Ошибка:', err);
+                overlay.innerHTML = `<div style="color:red">❌ Ошибка: ${err.message}</div>`;
+            }
+        })().catch(console.error);
+    </script>
+</body>
+</html>

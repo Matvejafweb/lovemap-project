@@ -1,0 +1,29 @@
+2026-01-27 20:14:55,464 - __main__ - INFO - База данных инициализирована
+2026-01-27 20:14:56,737 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.1.71:5000
+2026-01-27 20:14:56,737 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2026-01-27 20:15:00,205 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 20:15:00] "GET /admin HTTP/1.1" 200 -
+2026-01-27 20:15:02,032 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 20:15:02] "GET /admin/maps HTTP/1.1" 200 -
+2026-01-27 20:15:08,513 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 20:15:08] "GET /map/4680d381 HTTP/1.1" 200 -
+2026-01-27 20:15:08,612 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 20:15:08] "GET /static/manifest.json HTTP/1.1" 200 -
+2026-01-27 20:15:08,615 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 20:15:08] "[36mGET /static/style-view.css HTTP/1.1[0m" 304 -
+2026-01-27 20:15:08,617 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 20:15:08] "[36mGET /static/preloader.css HTTP/1.1[0m" 304 -
+2026-01-27 20:15:08,618 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 20:15:08] "[36mGET /static/smooth.css HTTP/1.1[0m" 304 -
+2026-01-27 20:15:08,625 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 20:15:08] "[36mGET /static/preloader.js HTTP/1.1[0m" 304 -
+2026-01-27 20:15:08,625 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 20:15:08] "[36mGET /static/view.js HTTP/1.1[0m" 304 -
+2026-01-27 20:15:09,132 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 20:15:09] "[36mGET /static/manifest.json HTTP/1.1[0m" 304 -
+2026-01-27 20:15:09,135 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 20:15:09] "[36mGET /static/icon-192.png HTTP/1.1[0m" 304 -
+2026-01-27 20:15:27,002 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 20:15:27] "GET /admin/maps?search=Без+названия HTTP/1.1" 200 -
+2026-01-27 20:15:27,819 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 20:15:27] "GET /admin/maps?search=Без+названия HTTP/1.1" 200 -
+2026-01-27 20:15:28,060 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 20:15:28] "GET /admin/maps?search=Без+названия HTTP/1.1" 200 -
+2026-01-27 20:15:28,319 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 20:15:28] "GET /admin/maps?search=Без+названия HTTP/1.1" 200 -
+2026-01-27 20:15:32,165 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 20:15:32] "GET /admin/maps?search=Без HTTP/1.1" 200 -
+2026-01-27 20:15:32,644 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 20:15:32] "GET /admin/maps?search=Без HTTP/1.1" 200 -
+2026-01-27 20:15:35,452 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 20:15:35] "GET /admin/logs HTTP/1.1" 200 -
+2026-01-27 20:15:37,539 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 20:15:37] "GET /admin/logs HTTP/1.1" 200 -
+2026-01-27 20:15:37,965 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 20:15:37] "GET /admin/logs HTTP/1.1" 200 -
+2026-01-27 20:15:38,162 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 20:15:38] "GET /admin/logs HTTP/1.1" 200 -
+2026-01-27 20:15:38,384 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 20:15:38] "GET /admin/logs HTTP/1.1" 200 -
+2026-01-27 20:15:42,959 - werkzeug - INFO - 127.0.0.1 - - [27/Jan/2026 20:15:42] "GET /admin HTTP/1.1" 200 -

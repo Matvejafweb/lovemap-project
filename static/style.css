@@ -1,0 +1,3383 @@
+/* === CSS CUSTOM PROPERTIES (Дизайн-токены) === */
+:root {
+  /* Цветовая палитра */
+  --primary: #e91e63;
+  --primary-dark: #c2185b;
+  --primary-light: #f8bbd9;
+  --secondary: #ffb6c1;
+  --accent: #ff9800;
+  --danger: #f44336;
+  --success: #4caf50;
+  --warning: #ffa502;
+  
+  /* Фоны */
+  --bg-primary: #ffffff;
+  --bg-secondary: #f8f9fa;
+  --bg-gradient: linear-gradient(135deg, #fff0f5 0%, #f0f8ff 100%);
+  --bg-gradient-dark: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  
+  /* Текст */
+  --text-primary: #2c3e50;
+  --text-secondary: #666;
+  --text-light: #888;
+  --text-on-primary: #ffffff;
+  
+  /* Границы */
+  --border-radius-sm: 8px;
+  --border-radius-md: 12px;
+  --border-radius-lg: 16px;
+  --border-radius-xl: 24px;
+  --border-color: rgba(255, 182, 193, 0.4);
+  --border-color-dark: rgba(255, 182, 193, 0.2);
+  
+  /* Тени */
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.12);
+  --shadow-lg: 0 8px 30px rgba(0, 0, 0, 0.15);
+  --shadow-primary: 0 4px 20px rgba(233, 30, 99, 0.15);
+  
+  /* Анимации */
+  --transition-fast: 0.2s ease;
+  --transition-normal: 0.3s ease;
+  --transition-slow: 0.5s ease;
+  
+  /* Размеры */
+  --header-height: 0px;
+  --button-height: 44px;
+  --input-height: 44px;
+}
+
+/* === СБРОС И БАЗОВЫЕ СТИЛИ === */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent; /* Убираем подсветку при тапе на мобильных */
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg-gradient);
+  background-attachment: fixed;
+  color: var(--text-primary);
+  line-height: 1.6;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background var(--transition-normal);
+  overflow-x: hidden; /* Предотвращаем горизонтальный скролл */
+}
+
+/* === ТИПОГРАФИЯ === */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 0.5em;
+  color: var(--text-primary);
+  word-break: break-word; /* Перенос длинных слов */
+}
+
+h1 {
+  font-size: clamp(28px, 5vw, 36px);
+}
+
+h2 {
+  font-size: clamp(22px, 4vw, 28px);
+}
+
+h3 {
+  font-size: clamp(18px, 3vw, 22px);
+  font-weight: 600;
+}
+
+p {
+  margin-bottom: 1rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+a {
+  color: var(--primary);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+a:hover {
+  color: var(--primary-dark);
+}
+
+strong, b {
+  font-weight: 600;
+}
+
+/* === КАРТА === */
+#map {
+  height: calc(100vh - var(--header-height));
+  width: 100%;
+  background: var(--bg-secondary);
+  position: relative;
+  z-index: 1; /* не мешает */
+}
+
+.leaflet-control-container{
+  display: none;
+}
+
+/* Оптимизация для тач-устройств */
+.leaflet-container {
+  touch-action: manipulation; /* Улучшает работу с тачем */
+}
+
+.leaflet-marker-icon,
+.leaflet-marker-icon *,
+.cluster-small,
+.cluster-medium,
+.cluster-large {
+    touch-action: manipulation !important;
+    cursor: pointer;
+}
+
+/* === КНОПКИ === */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 20px;
+  height: var(--button-height);
+  min-width: 130px;
+  min-height: 44px; /* Минимальная высота для тач-интерфейса */
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(15px, 3vw, 16px);
+  font-weight: 600;
+  border: none;
+  border-radius: var(--border-radius-md);
+  cursor: pointer;
+  text-decoration: none;
+  transition: all var(--transition-normal);
+  position: relative;
+  overflow: hidden;
+  letter-spacing: 0.3px;
+  -webkit-user-select: none;
+  user-select: none;
+  touch-action: manipulation;
+}
+
+.button::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
+  transform: translate(-50%, -50%) scale(0);
+  transition: transform var(--transition-normal);
+}
+
+.button:active::after {
+  transform: translate(-50%, -50%) scale(20);
+  opacity: 0;
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+.button:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* Варианты кнопок */
+.button.primary {
+  background: linear-gradient(135deg, var(--primary), #ff7ea5);
+  color: var(--text-on-primary);
+  box-shadow: var(--shadow-primary);
+}
+
+.button.primary:hover:not(:disabled),
+.button.primary:active:not(:disabled) {
+  background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+  transform: translateY(-2px);
+  box-shadow: 0 6px 25px rgba(233, 30, 99, 0.25);
+}
+
+.button.secondary {
+  background: var(--success);
+  color: var(--text-on-primary);
+}
+
+.button.secondary:hover:not(:disabled),
+.button.secondary:active:not(:disabled) {
+  background: #43a047;
+  transform: translateY(-2px);
+}
+
+.button.danger {
+  background: var(--danger);
+  color: var(--text-on-primary);
+}
+
+.button.danger:hover:not(:disabled),
+.button.danger:active:not(:disabled) {
+  background: #d32f2f;
+  transform: translateY(-2px);
+}
+
+.button.warn {
+  background: var(--warning);
+  color: var(--text-on-primary);
+}
+
+.button.warn:hover:not(:disabled),
+.button.warn:active:not(:disabled) {
+  background: #e69500;
+  transform: translateY(-2px);
+}
+
+/* Кнопки-иконки */
+.button.icon {
+  min-width: auto;
+  width: var(--button-height);
+  padding: 0;
+  border-radius: 50%;
+}
+
+/* === ФОРМЫ И ИНПУТЫ === */
+input[type="text"],
+input[type="password"],
+input[type="email"],
+textarea,
+select {
+  width: 100%;
+  max-width: 400px;
+  height: var(--input-height);
+  min-height: 44px; /* Минимальная высота для тач-интерфейса */
+  padding: 0 16px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 16px;
+  color: var(--text-primary);
+  background: var(--bg-primary);
+  border: 2px solid var(--border-color);
+  border-radius: var(--border-radius-md);
+  outline: none;
+  transition: all var(--transition-normal);
+  -webkit-appearance: none; /* Убираем стандартные стили на iOS */
+  appearance: none;
+}
+
+/* Для мобильных Safari */
+input[type="text"],
+input[type="password"],
+input[type="email"] {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+textarea {
+  height: auto;
+  min-height: 120px;
+  padding: 12px 16px;
+  resize: vertical;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(233, 30, 99, 0.1);
+  transform: translateY(-1px);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--text-light);
+  opacity: 0.7;
+}
+
+/* Для iOS */
+input,
+textarea,
+select {
+  font-size: 16px; /* Предотвращает зум на iOS */
+}
+
+/* === МАРКЕРЫ (ДЛЯ INDEX.HTML) === */
+.love-marker {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: clamp(24px, 5vw, 30px);
+  width: 40px;
+  height: 40px;
+  pointer-events: auto;
+  transition: all var(--transition-normal);
+  animation: markerAppear 0.5s ease-out;
+  -webkit-touch-callout: none;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+}
+
+.love-marker:hover,
+.love-marker:active {
+  transform: scale(1.4);
+  filter: drop-shadow(0 0 10px rgba(233, 30, 99, 0.8));
+}
+
+.love-marker::after {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border: 3px solid rgba(233, 30, 99, 0.3);
+  border-radius: 50%;
+  animation: pulse-ring 1.8s infinite;
+  pointer-events: none;
+}
+
+@keyframes markerAppear {
+  from {
+    opacity: 0;
+    transform: scale(0.5) translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 0.3;
+  }
+  100% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+
+/* === ПОПАПЫ МАРКЕРОВ (ДЛЯ INDEX.HTML) === */
+.love-popup {
+  text-align: center;
+  padding: 16px;
+  border-radius: var(--border-radius-lg);
+  background: var(--bg-primary);
+  box-shadow: var(--shadow-lg);
+  font-family: 'Montserrat', sans-serif;
+  max-width: 320px;
+  animation: popupAppear 0.3s ease;
+  -webkit-touch-callout: none;
+  width: 100%;
+}
+
+.love-popup .popup-img {
+  width: 100%;
+  max-width: 280px;
+  height: auto;
+  max-height: 200px;
+  border-radius: var(--border-radius-md);
+  border: 3px solid var(--secondary);
+  box-shadow: var(--shadow-sm);
+  object-fit: contain;
+  transition: transform var(--transition-normal);
+  background: var(--bg-secondary);
+  margin: 0 auto 12px;
+  display: block;
+}
+
+.love-popup .popup-img:hover {
+  transform: scale(1.03);
+}
+
+.love-popup p {
+  margin: 12px 0;
+  font-size: clamp(14px, 3vw, 15px);
+  font-weight: 500;
+  color: var(--text-primary);
+  word-break: break-word;
+  line-height: 1.4;
+}
+
+.popup-buttons {
+  margin-top: 14px;
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap; /* Перенос кнопок на маленьких экранах */
+}
+
+.popup-btn {
+  width: 40px;
+  height: 40px;
+  min-width: 40px; /* Фиксированная ширина для тач */
+  min-height: 40px; /* Фиксированная высота для тач */
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 16px;
+  transition: all var(--transition-fast);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.popup-btn.edit {
+  background: rgba(255, 167, 38, 0.1);
+  color: #ff9800;
+}
+
+.popup-btn.delete {
+  background: rgba(244, 67, 54, 0.1);
+  color: var(--danger);
+}
+
+.popup-btn:hover,
+.popup-btn:active {
+  transform: scale(1.1);
+  box-shadow: var(--shadow-sm);
+}
+
+@keyframes popupAppear {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* === ГАЛЕРЕЯ ФОТО (ДЛЯ INDEX.HTML) === */
+.photo-gallery {
+  position: relative;
+  margin-bottom: 10px;
+  width: 100%;
+}
+
+.gallery-container {
+  position: relative;
+  width: 100%;
+  height: 200px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #f0f0f0;
+  touch-action: pan-y pinch-zoom; /* Разрешаем вертикальный скролл и зум */
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.gallery-main-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.gallery-prev,
+.gallery-next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255, 255, 255, 0.95) !important;
+  border: none !important;
+  border-radius: 50%;
+  cursor: pointer;
+  color: #ff5c8d !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  transition: all 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  font-weight: bold;
+  font-size: 18px;
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  min-height: 36px;
+}
+
+.gallery-prev {
+  left: 8px;
+}
+
+.gallery-next {
+  right: 8px;
+}
+
+.gallery-prev:hover,
+.gallery-next:hover {
+  background: white !important;
+  transform: translateY(-50%) scale(1.1);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.gallery-prev:active,
+.gallery-next:active {
+  transform: translateY(-50%) scale(0.95);
+  background: rgba(255, 92, 141, 0.1) !important;
+}
+
+.gallery-indicator {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0, 0, 0, 0.6);
+  color: white;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  z-index: 10;
+  pointer-events: none;
+}
+
+.gallery-thumbnails {
+  display: flex;
+  gap: 4px;
+  margin-top: 8px;
+  overflow-x: auto;
+  padding: 4px 0;
+  -webkit-overflow-scrolling: touch; /* Плавный скролл на iOS */
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+}
+
+.gallery-thumbnails::-webkit-scrollbar {
+  height: 4px;
+}
+
+.gallery-thumbnails::-webkit-scrollbar-thumb {
+  background: rgba(255, 92, 141, 0.3);
+  border-radius: 2px;
+}
+
+.gallery-thumb {
+  flex-shrink: 0;
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  scroll-snap-align: start;
+  touch-action: manipulation;
+  border: 2px solid transparent;
+}
+
+.gallery-thumb:hover {
+  transform: scale(1.05);
+  opacity: 1 !important;
+}
+
+.gallery-thumb:active {
+  transform: scale(0.95);
+}
+
+/* === МОДАЛЬНЫЕ ОКНА === */
+.modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  z-index: 9999;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: modalFadeIn 0.3s ease;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.modal.active {
+  display: flex !important;
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal-content {
+  background: var(--bg-primary);
+  padding: 28px;
+  border-radius: var(--border-radius-lg);
+  width: 100%;
+  max-width: 440px;
+  text-align: center;
+  box-shadow: var(--shadow-lg);
+  animation: modalSlideIn 0.3s ease;
+  border: 1px solid var(--border-color);
+  max-height: 85vh;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  position: relative;
+  transform: translateY(0);
+  transition: transform 0.3s ease;
+}
+
+.modal-content h3 {
+  margin: 0 0 18px 0;
+  color: var(--primary);
+  font-size: clamp(18px, 4vw, 22px);
+  font-weight: 700;
+}
+
+.modal-content p {
+  margin: 0 0 24px 0;
+  color: var(--text-secondary);
+  font-size: clamp(14px, 3vw, 15px);
+  line-height: 1.5;
+}
+
+.modal-buttons {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin-top: 20px;
+  flex-wrap: wrap; /* Перенос кнопок на маленьких экранах */
+}
+
+/* === АНИМАЦИИ === */
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-30px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes modalSlideInMobile {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* === СКРОЛЛБАР === */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+  border-radius: var(--border-radius-sm);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--secondary);
+  border-radius: var(--border-radius-sm);
+  transition: background var(--transition-fast);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary-light);
+}
+
+/* Улучшаем скроллбар для Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--secondary) var(--bg-secondary);
+}
+
+/* Ленивая загрузка изображений */
+.popup-img-container {
+  position: relative;
+  background: linear-gradient(145deg, #f8f9fa, #e9ecef);
+  border-radius: var(--border-radius-md);
+  overflow: hidden;
+}
+
+.popup-img-container::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(45deg, transparent, rgba(255,255,255,0.3), transparent);
+  animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+/* Анимация добавления метки */
+@keyframes markerDrop {
+  0% {
+    opacity: 0;
+    transform: translateY(-20px) scale(0.8);
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(5px) scale(1.05);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.love-marker.adding {
+  animation: markerDrop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* === ВЫДВИЖНАЯ ПАНЕЛЬ === */
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 320px;
+  height: 100%;
+  background: white;
+  box-shadow: 2px 0 15px rgba(0, 0, 0, 0.1);
+  z-index: 1400;
+  transition: transform 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid #eee;
+  -webkit-overflow-scrolling: touch;
+}
+
+.sidebar.closed {
+  transform: translateX(-100%);
+}
+
+.sidebar.open {
+  transform: translateX(0);
+}
+
+.sidebar-header {
+  padding: 16px;
+  background: #fff;
+  border-bottom: 1px solid #eee;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  flex-shrink: 0;
+}
+
+.sidebar-header h3 {
+  margin: 0;
+  font-size: clamp(14px, 3vw, 16px);
+  font-weight: 600;
+  color: #333;
+  flex: 1;
+}
+
+.btn-icon {
+  background: var(--primary);
+  color: white;
+  border: none;
+  font-size: 18px;
+  cursor: pointer;
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  min-height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(233, 30, 99, 0.3);
+  transition: all 0.2s ease;
+  font-weight: bold;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn-icon:hover,
+.btn-icon:active {
+  background: var(--primary-dark);
+  transform: scale(1.05);
+  box-shadow: 0 6px 16px rgba(233, 30, 99, 0.4);
+}
+
+.sidebar-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* === ПОИСК ПОД ПЛАШКОЙ === */
+.search-container-below-bar {
+  width: 100%;
+  padding: 0 20px;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  margin: 12px 0 8px;
+  z-index: 1050;
+  position: relative;
+}
+
+.search-container-below-bar .search-wrapper {
+  width: 100%;
+  max-width: 500px;
+  background: var(--bg-primary);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 2px solid rgba(255, 182, 193, 0.3);
+  border-radius: var(--border-radius-lg);
+  padding: 8px 16px;
+  box-shadow: 
+    0 4px 12px rgba(0, 0, 0, 0.05),
+    0 2px 4px rgba(233, 30, 99, 0.05),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.8);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transition: all var(--transition-normal);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Эффект при фокусе */
+.search-container-below-bar .search-wrapper:focus-within {
+  transform: translateY(-1px);
+  box-shadow: 
+    0 8px 24px rgba(233, 30, 99, 0.1),
+    0 4px 8px rgba(233, 30, 99, 0.05),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.9);
+  border-color: rgba(233, 30, 99, 0.4);
+}
+
+/* Градиентная полоска сверху */
+.search-container-below-bar .search-wrapper::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--primary), #ff7ea5, #ffb6c1);
+  opacity: 0.3;
+  transition: opacity var(--transition-normal);
+}
+
+.search-container-below-bar .search-wrapper:focus-within::before {
+  opacity: 0.8;
+}
+
+/* Само поле ввода */
+.search-container-below-bar input#locationSearch {
+  flex: 1;
+  height: 44px;
+  padding: 0 16px;
+  border: none;
+  border-radius: var(--border-radius-md);
+  font-size: 15px;
+  font-weight: 500;
+  outline: none;
+  background: transparent;
+  font-family: 'Montserrat', sans-serif;
+  color: var(--text-primary);
+  transition: all var(--transition-fast);
+  letter-spacing: -0.1px;
+}
+
+/* Плейсхолдер */
+.search-container-below-bar input#locationSearch::placeholder {
+  color: var(--text-light);
+  opacity: 0.6;
+  font-weight: 400;
+  letter-spacing: -0.1px;
+}
+
+/* Фокус на инпуте */
+.search-container-below-bar input#locationSearch:focus {
+  color: var(--text-primary);
+}
+
+/* Иконка лупы внутри инпута (через background) */
+.search-container-below-bar input#locationSearch {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23e91e63' width='18' height='18'%3E%3Cpath d='M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: left 16px center;
+  background-size: 18px;
+  padding-left: 44px;
+}
+
+/* Убираем иконку при наличии текста */
+.search-container-below-bar input#locationSearch:not(:placeholder-shown) {
+  background-image: none;
+  padding-left: 16px;
+}
+
+/* Кнопка добавления */
+.search-container-below-bar .button.primary.small {
+  margin: 0;
+  height: 44px;
+  padding: 0 20px;
+  font-size: 14px;
+  font-weight: 600;
+  min-width: 110px;
+  border-radius: var(--border-radius-md);
+  background: linear-gradient(135deg, var(--primary), #ff7ea5);
+  color: white;
+  border: none;
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  box-shadow: 
+    0 3px 8px rgba(233, 30, 99, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  position: relative;
+  overflow: hidden;
+  letter-spacing: 0.2px;
+}
+
+/* Эффект наведения на кнопку */
+.search-container-below-bar .button.primary.small:hover {
+  transform: translateY(-2px);
+  box-shadow: 
+    0 6px 16px rgba(233, 30, 99, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+}
+
+/* Активное состояние кнопки */
+.search-container-below-bar .button.primary.small:active {
+  transform: translateY(0);
+  box-shadow: 
+    0 2px 4px rgba(233, 30, 99, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+/* Эффект "волны" при клике на кнопку */
+.search-container-below-bar .button.primary.small::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 5px;
+  height: 5px;
+  background: rgba(255, 255, 255, 0.5);
+  opacity: 0;
+  border-radius: 100%;
+  transform: scale(1, 1) translate(-50%, -50%);
+  transform-origin: 50% 50%;
+}
+
+.search-container-below-bar .button.primary.small:focus:not(:active)::after {
+  animation: ripple 1s ease-out;
+}
+
+@keyframes ripple {
+  0% {
+    transform: scale(0, 0);
+    opacity: 0.5;
+  }
+  20% {
+    transform: scale(25, 25);
+    opacity: 0.3;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(40, 40);
+  }
+}
+
+/* Подсказки — красивый выпадающий список */
+#suggestions {
+  display: none;
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 40px);
+  max-width: 500px;
+  background: var(--bg-primary);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(233, 30, 99, 0.15);
+  border-radius: var(--border-radius-md);
+  max-height: 320px;
+  overflow-y: auto;
+  list-style: none;
+  margin: 0;
+  padding: 8px 0;
+  z-index: 1300;
+  box-shadow: 
+    0 12px 32px rgba(0, 0, 0, 0.12),
+    0 4px 16px rgba(233, 30, 99, 0.08);
+  animation: suggestionsAppear 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  border-top: 3px solid var(--primary);
+}
+
+@keyframes suggestionsAppear {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0) scale(1);
+  }
+}
+
+#suggestions li {
+  padding: 14px 20px;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  font-size: 14px;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border-left: 3px solid transparent;
+  position: relative;
+  border-bottom: 1px solid rgba(233, 30, 99, 0.05);
+}
+
+#suggestions li:last-child {
+  border-bottom: none;
+}
+
+#suggestions li:hover {
+  background: linear-gradient(90deg, rgba(233, 30, 99, 0.05), rgba(233, 30, 99, 0.02));
+  border-left-color: var(--primary);
+  padding-left: 24px;
+}
+
+#suggestions li:active {
+  background: rgba(233, 30, 99, 0.08);
+  transition: background 0.1s;
+}
+
+#suggestions li .icon {
+  color: var(--primary);
+  font-size: 16px;
+  width: 24px;
+  text-align: center;
+  opacity: 0.7;
+  flex-shrink: 0;
+}
+
+#suggestions li .city {
+  font-weight: 500;
+  flex: 1;
+  color: var(--text-primary);
+  letter-spacing: -0.1px;
+}
+
+#suggestions li .country {
+  font-size: 12px;
+  color: var(--text-light);
+  background: rgba(233, 30, 99, 0.08);
+  padding: 3px 10px;
+  border-radius: 10px;
+  font-weight: 500;
+  flex-shrink: 0;
+  border: 1px solid rgba(233, 30, 99, 0.1);
+}
+
+#suggestions li.empty {
+  color: var(--text-light);
+  font-style: italic;
+  cursor: default;
+  justify-content: center;
+  padding: 20px;
+  border-left-color: transparent;
+}
+
+#suggestions li.empty:hover {
+  background: transparent;
+  border-left-color: transparent;
+  padding-left: 20px;
+}
+
+/* Иконка "ничего не найдено" */
+#suggestions li.empty::before {
+  content: '🔍';
+  margin-right: 10px;
+  opacity: 0.5;
+}
+
+/* Кастомный скроллбар для подсказок */
+#suggestions::-webkit-scrollbar {
+  width: 6px;
+}
+
+#suggestions::-webkit-scrollbar-track {
+  background: rgba(255, 182, 193, 0.08);
+  border-radius: 3px;
+  margin: 4px 0;
+}
+
+#suggestions::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, rgba(233, 30, 99, 0.3), rgba(255, 182, 193, 0.5));
+  border-radius: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+#suggestions::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, rgba(233, 30, 99, 0.5), rgba(233, 30, 99, 0.3));
+}
+
+/* Индикатор количества результатов */
+#suggestions::after {
+  content: attr(data-count);
+  position: absolute;
+  top: -12px;
+  right: 16px;
+  background: var(--primary);
+  color: white;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 10px;
+  box-shadow: 0 2px 4px rgba(233, 30, 99, 0.3);
+}
+
+/* Адаптивность для поиска */
+@media (max-width: 768px) {
+  .search-container-below-bar {
+    padding: 0 16px;
+    margin: 10px 0 6px;
+  }
+  
+  .search-container-below-bar .search-wrapper {
+    padding: 6px 14px;
+    max-width: 100%;
+    border-radius: var(--border-radius-md);
+  }
+  
+  .search-container-below-bar input#locationSearch {
+    height: 40px;
+    font-size: 15px;
+    padding: 0 14px;
+    background-position: left 14px center;
+    background-size: 16px;
+  }
+  
+  .search-container-below-bar input#locationSearch:not(:placeholder-shown) {
+    padding-left: 14px;
+  }
+  
+  .search-container-below-bar .button.primary.small {
+    height: 40px;
+    padding: 0 16px;
+    font-size: 13px;
+    min-width: 95px;
+    gap: 4px;
+  }
+  
+  #suggestions {
+    width: calc(100% - 32px);
+    max-width: 100%;
+    border-radius: var(--border-radius-md);
+  }
+  
+  #suggestions li {
+    padding: 12px 16px;
+    font-size: 13px;
+    gap: 10px;
+  }
+  
+  #suggestions li .icon {
+    font-size: 15px;
+    width: 20px;
+  }
+  
+  #suggestions li .country {
+    font-size: 11px;
+    padding: 2px 8px;
+  }
+}
+
+@media (max-width: 480px) {
+  .search-container-below-bar {
+    padding: 0 12px;
+  }
+  
+  .search-container-below-bar .search-wrapper {
+    flex-direction: row; /* Оставляем в ряд на мобильных, если нужно */
+    gap: 8px;
+    padding: 8px 12px;
+  }
+  
+  .search-container-below-bar input#locationSearch {
+    width: 100%;
+    text-align: left;
+    font-size: 14px;
+    height: 38px;
+  }
+  
+  .search-container-below-bar .button.primary.small {
+    width: auto; /* Не растягиваем на всю ширину */
+    min-width: 85px;
+    font-size: 12px;
+    padding: 0 12px;
+    height: 38px;
+  }
+  
+  /* Мобильный вариант с иконкой вместо текста */
+  .search-container-below-bar.mobile .button.primary.small .btn-text {
+    display: none;
+  }
+  
+  .search-container-below-bar.mobile .button.primary.small {
+    min-width: 44px;
+    padding: 0;
+    justify-content: center;
+  }
+  
+  .search-container-below-bar.mobile .button.primary.small .btn-icon {
+    margin: 0;
+    font-size: 18px;
+  }
+  
+  #suggestions {
+    width: calc(100% - 24px);
+    top: calc(100% + 8px);
+    max-height: 280px;
+  }
+  
+  #suggestions li {
+    padding: 10px 14px;
+  }
+  
+  #suggestions li:hover {
+    padding-left: 18px;
+  }
+}
+
+
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0;
+}
+
+.filters label {
+  font-size: clamp(11px, 2.5vw, 12px);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  min-height: 44px; /* Минимальная высота для тача (Material Design) */
+  padding: 4px 0;   /* Делаем кликабельную область больше */
+  user-select: none;
+}
+
+.filters input[type="checkbox"] {
+  transform: scale(1.5); /* Увеличиваем чекбокс на всех устройствах */
+  flex-shrink: 0;
+  margin: 0;
+}
+
+.btn-small {
+  background: #f8bbd0;
+  color: #c2185b;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: clamp(11px, 2.5vw, 12px);
+  cursor: pointer;
+  min-height: 36px;
+  transition: all 0.2s ease;
+}
+
+.btn-small:hover,
+.btn-small:active {
+  background: #e91e63;
+  color: white;
+}
+
+.sort-controls {
+  margin: 10px 0;
+}
+
+.markers-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.marker-item {
+  padding: 12px;
+  border: 1px solid #f0f0f0;
+  border-radius: 10px;
+  background: #fafafa;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-size: clamp(13px, 2.5vw, 14px);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.marker-item:hover,
+.marker-item:active {
+  background: #fff0f5;
+  border-color: #ffb6c1;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.marker-item.active {
+  background: rgba(255, 92, 141, 0.1);
+  border-color: #ff5c8d;
+  font-weight: 500;
+}
+
+.marker-item h4 {
+  margin: 0 0 4px 0;
+  font-size: clamp(14px, 3vw, 15px);
+  color: #333;
+}
+
+.marker-item p {
+  margin: 0 0 6px 0;
+  color: #666;
+  font-size: clamp(12px, 2.5vw, 13px);
+  line-height: 1.4;
+}
+
+.marker-item .meta {
+  font-size: clamp(10px, 2vw, 11px);
+  color: #888;
+  display: flex;
+  gap: 10px;
+  margin-bottom: 6px;
+  flex-wrap: wrap;
+}
+
+.marker-item .actions {
+  display: flex;
+  gap: 6px;
+  font-size: clamp(11px, 2.5vw, 12px);
+  flex-wrap: wrap;
+}
+
+.marker-item .actions button {
+  padding: 6px 8px;
+  border: none;
+  border-radius: 4px;
+  font-size: clamp(10px, 2vw, 11px);
+  cursor: pointer;
+  min-height: 32px;
+  transition: all 0.2s ease;
+}
+
+.marker-item .actions .view { background: #e3f2fd; color: #1976d2; }
+.marker-item .actions .fly { background: #f3e5f5; color: #7b1fa2; }
+.marker-item .actions .edit { background: #fff3e0; color: #fb8c00; }
+.marker-item .actions .delete { background: #ffebee; color: #c62828; }
+
+.sidebar-stats {
+  font-size: clamp(11px, 2.5vw, 12px);
+  color: #666;
+  text-align: center;
+  padding: 12px;
+  border-top: 1px solid #eee;
+  flex-shrink: 0;
+}
+
+.quick-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  padding: 12px;
+  border-top: 1px solid #eee;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+}
+
+/* === ПРЕДПРОСМОТР ФОТО (ГАЛЕРЕЯ) === */
+#photoPreviewContainer {
+  animation: fadeIn 0.3s ease;
+  width: 100%;
+  max-width: 100%;
+}
+
+#photoPreviewWrapper {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+
+#photoPreviewWrapper::-webkit-scrollbar {
+  height: 4px;
+}
+
+#photoPreviewWrapper::-webkit-scrollbar-thumb {
+  background: rgba(255, 92, 141, 0.3);
+  border-radius: 2px;
+}
+
+#photoPreviewWrapper > div {
+  display: flex;
+  gap: 8px;
+  padding: 8px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+}
+
+#photoPreviewWrapper > div > div {
+  position: relative;
+  flex-shrink: 0;
+  width: 120px;
+  height: 120px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 2px solid #ffb6c1;
+  scroll-snap-align: start;
+  background: #f0f0f0;
+}
+
+#photoPreviewWrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+#photoPreview {
+  transition: transform 0.3s ease;
+  max-width: 100%;
+  height: auto;
+}
+
+#photoPreview:hover {
+  transform: scale(1.05);
+}
+
+/* === КЛАСТЕРЫ МАРКЕРОВ === */
+.custom-cluster {
+  background: transparent !important;
+  border: none !important;
+}
+
+.cluster-small, .cluster-medium, .cluster-large {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+  color: white;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  transition: transform 0.3s ease;
+  cursor: pointer;
+}
+
+.cluster-small {
+  width: 40px;
+  height: 40px;
+  font-size: 14px;
+  background: linear-gradient(135deg, #ff7ea5, #ff5c8d);
+}
+
+.cluster-medium {
+  width: 50px;
+  height: 50px;
+  font-size: 16px;
+  background: linear-gradient(135deg, #ff5c8d, #e91e63);
+}
+
+.cluster-large {
+  width: 60px;
+  height: 60px;
+  font-size: 18px;
+  background: linear-gradient(135deg, #e91e63, #c2185b);
+}
+
+.heart-bg {
+  position: absolute;
+  font-size: 20px;
+  opacity: 0.3;
+  z-index: -1;
+}
+
+.cluster-small:hover, .cluster-medium:hover, .cluster-large:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 20px rgba(255, 92, 141, 0.4);
+}
+
+/* Кнопка "Показать все" */
+.show-all-button button {
+  background: linear-gradient(135deg, #ff5c8d, #e91e63);
+  color: white;
+  border: none;
+  border-radius: 20px;
+  padding: 10px 16px;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.show-all-button button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(255, 92, 141, 0.4);
+}
+
+/* === МЕДИА-ЗАПРОСЫ ДЛЯ АДАПТИВНОСТИ === */
+
+/* Большие планшеты и маленькие ноутбуки */
+@media (max-width: 1024px) {
+  :root {
+    --header-height: 130px;
+  }
+  
+  .sidebar {
+    width: 300px;
+  }
+  
+  .modal-content {
+    max-width: 500px;
+  }
+}
+
+/* Планшеты (портретная ориентация) */
+@media (max-width: 768px) {
+  :root {
+    --header-height: 140px;
+    --button-height: 42px;
+    --input-height: 42px;
+  }
+  
+  .modal-content {
+    padding: 24px;
+    max-width: 90%;
+    margin: 0 auto;
+    animation: modalSlideInMobile 0.3s ease;
+  }
+  
+  .love-popup {
+    max-width: 280px;
+    padding: 14px;
+  }
+  
+  .sidebar {
+    width: 280px;
+  }
+  
+  /* Уменьшаем попап на мобильных */
+  .leaflet-popup-content-wrapper {
+    width: auto !important;
+  }
+
+  .leaflet-popup-content {
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .love-popup {
+    min-width: 85vw !important;
+    max-width: 95vw !important;
+    padding: 16px 12px !important;
+  }
+
+  .love-popup img {
+    max-height: 180px !important;
+    width: auto !important;
+    height: auto !important;
+  }
+
+  .love-popup h4 {
+    font-size: 16px !important;
+  }
+
+  .love-popup p {
+    font-size: 14px !important;
+  }
+  
+  /* Галерея на мобильных */
+  .gallery-container {
+    height: 250px !important;
+    border-radius: 10px;
+  }
+
+  .gallery-main-img {
+    object-fit: contain !important;
+    background: #f5f5f5;
+  }
+
+  .gallery-prev,
+  .gallery-next {
+    width: 44px !important;
+    height: 44px !important;
+    font-size: 20px !important;
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .gallery-prev {
+    left: 4px;
+  }
+
+  .gallery-next {
+    right: 4px;
+  }
+
+  .gallery-indicator {
+    bottom: 6px;
+    padding: 6px 14px;
+    font-size: 13px;
+  }
+
+  .gallery-thumbnails {
+    gap: 6px;
+    margin-top: 10px;
+    padding: 6px 0;
+  }
+
+  .gallery-thumb {
+    width: 60px !important;
+    height: 60px !important;
+    border-radius: 8px;
+    min-width: 60px;
+    min-height: 60px;
+  }
+  
+  /* Превью галереи в модальном окне */
+  #photoPreviewWrapper > div > div {
+    width: clamp(80px, 22vw, 100px) !important;
+    height: clamp(80px, 22vw, 100px) !important;
+  }
+  
+  #photoPreviewWrapper > div > div button {
+    width: clamp(24px, 6vw, 28px) !important;
+    height: clamp(24px, 6vw, 28px) !important;
+    min-width: 24px !important;
+    min-height: 24px !important;
+    font-size: clamp(14px, 3.5vw, 16px) !important;
+  }
+  
+  /* Чекбоксы на мобильных */
+  .filters input[type="checkbox"] {
+    transform: scale(0.8);
+  }
+}
+
+/* Мобильные устройства (ландшафтная ориентация) */
+@media (max-width: 768px) and (orientation: landscape) {
+  :root {
+    --header-height: 100px;
+  }
+  
+  #map {
+    height: calc(125vh - var(--header-height));
+  }
+  
+  /* Уменьшаем галерею в ландшафтном режиме */
+  .gallery-container {
+    height: 180px !important;
+  }
+}
+
+/* Мобильные устройства (портретная ориентация) */
+@media (max-width: 480px) {
+  :root {
+    --header-height: 160px;
+    --button-height: 40px;
+    --input-height: 40px;
+  }
+  
+  .button {
+    min-width: 110px;
+    padding: 0 16px;
+    font-size: 15px;
+  }
+  
+  .modal {
+    padding: 15px;
+    align-items: flex-start;
+    padding-top: 60px;
+  }
+  
+  .modal-content {
+    padding: 20px 16px;
+    max-height: 75vh;
+    border-radius: var(--border-radius-md);
+    width: calc(100% - 10px);
+    margin: 0 auto;
+  }
+  
+  .modal-buttons {
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  .modal-buttons .button {
+    width: 100%;
+  }
+  
+  .love-popup {
+    max-width: 90vw !important;
+    padding: 12px !important;
+  }
+  
+  .love-popup .popup-img {
+    max-width: 100%;
+    max-height: 200px;
+  }
+  
+  .popup-btn {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    min-height: 40px;
+  }
+  
+  .sidebar {
+    width: 85vw;
+    max-width: 300px;
+  }
+  
+  .sidebar-header {
+    padding: 12px;
+  }
+  
+  .sidebar-content {
+    padding: 12px;
+  }
+  
+  /* Галерея на маленьких экранах */
+  .gallery-container {
+    height: 220px !important;
+    border-radius: 8px;
+  }
+
+  .gallery-prev,
+  .gallery-next {
+    width: 40px !important;
+    height: 40px !important;
+    font-size: 18px !important;
+    min-width: 40px !important;
+    min-height: 40px !important;
+  }
+
+  .gallery-prev {
+    left: 2px;
+  }
+
+  .gallery-next {
+    right: 2px;
+  }
+
+  .gallery-indicator {
+    bottom: 4px;
+    padding: 4px 10px;
+    font-size: 11px;
+  }
+
+  .gallery-thumb {
+    width: 55px !important;
+    height: 55px !important;
+    border-radius: 6px;
+    min-width: 55px !important;
+    min-height: 55px !important;
+  }
+
+  .gallery-thumbnails {
+    gap: 4px;
+    padding: 4px 0;
+  }
+  
+  /* Превью галереи в модальном окне */
+  #photoPreviewWrapper > div {
+    gap: 6px !important;
+    padding: 6px !important;
+  }
+  
+  #photoPreviewWrapper > div > div {
+    width: clamp(80px, 22vw, 100px) !important;
+    height: clamp(80px, 22vw, 100px) !important;
+  }
+  
+  #photoPreviewWrapper > div > div button {
+    width: clamp(24px, 6vw, 28px) !important;
+    height: clamp(24px, 6vw, 28px) !important;
+    min-width: 24px !important;
+    min-height: 24px !important;
+    font-size: clamp(14px, 3.5vw, 16px) !important;
+  }
+  
+  /* Улучшаем тач-интерфейс */
+  button,
+  .button,
+  .popup-btn,
+  input[type="checkbox"],
+  input[type="radio"] {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  
+  /* Увеличиваем размер чекбоксов и радио для тач */
+  input[type="checkbox"],
+  input[type="radio"] {
+    transform: scale(1.2);
+    margin-right: 8px;
+  }
+  
+  .filters input[type="checkbox"] {
+    transform: scale(0.5);
+  }
+}
+
+/* Очень маленькие экраны */
+@media (max-width: 320px) {
+  :root {
+    --header-height: 180px;
+  }
+  
+  #map {
+    height: calc(125vh - var(--header-height));
+  }
+  
+  .button {
+    min-width: 100px;
+    font-size: 14px;
+    padding: 0 12px;
+  }
+  
+  .love-popup {
+    max-width: 240px;
+  }
+  
+  .popup-buttons {
+    gap: 6px;
+  }
+  
+  .sidebar {
+    width: 90vw;
+  }
+}
+
+/* Высокие экраны (больше 800px по высоте) */
+@media (min-height: 800px) {
+  #map {
+    height: calc(125vh - var(--header-height) - 40px);
+  }
+  
+  .gallery-container {
+    height: 250px;
+  }
+}
+
+/* Очень высокие экраны (ландшафтные мониторы) */
+@media (min-height: 1200px) {
+  :root {
+    --header-height: 150px;
+  }
+  
+  .gallery-container {
+    height: 300px;
+  }
+}
+
+/* Печать */
+@media print {
+  .controls,
+  .sidebar,
+  .btn-icon,
+  .popup-buttons {
+    display: none !important;
+  }
+  
+  #map {
+    height: 100vh;
+    border: 2px solid #000;
+    position: absolute;
+    top: 0;
+    left: 0;
+  }
+  
+  body {
+    background: white !important;
+  }
+}
+
+.view-switcher button {
+  background: white !important;
+  color: #333 !important;
+  border: 1px solid #ddd !important;
+  transition: all 0.3s ease !important;
+}
+
+.view-switcher button:hover {
+  background: #f0f0f0 !important;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2) !important;
+}
+
+/* Предотвращение зума при фокусе на мобильных */
+@media (max-width: 768px) {
+  input[type="text"]:focus,
+  input[type="password"]:focus,
+  input[type="email"]:focus,
+  textarea:focus {
+    font-size: 16px; /* Фиксированный размер шрифта предотвращает зум */
+  }
+}
+
+/* Портретные смартфоны с вырезом (notch) */
+@supports (padding: max(0px)) {
+  .header,
+  .modal {
+    padding-left: max(16px, env(safe-area-inset-left));
+    padding-right: max(16px, env(safe-area-inset-right));
+  }
+  
+  body {
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  
+  .modal {
+    padding-top: max(20px, env(safe-area-inset-top));
+    padding-bottom: max(20px, env(safe-area-inset-bottom));
+  }
+}
+
+/* Для устройств с hover (настольные) */
+@media (hover: hover) and (pointer: fine) {
+  .button:hover:not(:disabled) {
+    transform: translateY(-2px);
+  }
+  
+  .love-marker:hover {
+    transform: scale(1.4);
+  }
+  
+  .cluster-small:hover, 
+  .cluster-medium:hover, 
+  .cluster-large:hover {
+    transform: scale(1.1);
+  }
+}
+
+/* Для устройств без hover (мобильные) */
+@media (hover: none) and (pointer: coarse) {
+  .button:active:not(:disabled) {
+    transform: translateY(-1px);
+  }
+  
+  .love-marker:active {
+    transform: scale(1.4);
+  }
+  
+  .cluster-small:active, 
+  .cluster-medium:active, 
+  .cluster-large:active {
+    transform: scale(1.1);
+  }
+  
+  /* Увеличиваем область клика для тач-устройств */
+  .love-marker,
+  .cluster-small,
+  .cluster-medium,
+  .cluster-large {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
+/* Глобальная кнопка сайдбара */
+#globalSidebarToggle {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  z-index: 1100;
+  background: var(--primary);
+  color: white;
+  border-radius: 50%;
+  width: 48px;
+  height: 48px;
+  box-shadow: 0 4px 15px rgba(233, 30, 99, 0.3);
+  font-weight: bold;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* === ВАЖНО: УДАЛИТЬ СТИЛИ ДЛЯ VIEW_MAP.HTML === */
+/* Удалите эти классы из общего style.css */
+.love-popup-view,
+.love-popup-view.mobile,
+.love-popup-view .popup-title,
+.love-popup-view .popup-location,
+.popup-heart-corner,
+.photo-gallery-view,
+.single-photo-view,
+.gallery-container-view,
+.gallery-main-img-view,
+.single-main-img-view,
+.gallery-prev-view,
+.gallery-next-view,
+.gallery-indicator-view,
+.gallery-thumbnails-view,
+.gallery-thumb-view,
+.map-header,
+.map-title,
+.btn-view-toggle,
+.header-container,
+.toggle-header-btn {
+  /* Эти стили нужны только для view_map.html */
+  display: none !important;
+}
+
+.map-locked {
+    pointer-events: none;
+}
+
+#mapLockButton{
+  z-index: 10000 !important;
+  pointer-events: all !important;
+}
+
+/* === MAP INFO BAR (верхняя плашка) === */
+.map-info-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  padding: 14px 16px 12px;
+  text-align: center;
+  border-bottom: 1px solid var(--border-color);
+  z-index: 1000;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+  animation: fadeInUp 0.4s ease;
+}
+
+.map-info-bar h1 {
+  color: var(--primary);
+  font-size: clamp(18px, 4vw, 22px);
+  font-weight: 800;
+  margin: 0;
+  letter-spacing: 0.5px;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.map-info-bar p {
+  font-size: clamp(12px, 2.5vw, 13px);
+  color: var(--text-secondary);
+  margin: 4px 0 8px;
+}
+
+/* === FAB меню === */
+.fab-container {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 60px;
+  height: 60px;
+  z-index: 1000;
+}
+
+.fab-main {
+  width: 60px;
+  height: 60px;
+  border: none;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #e91e63, #ff5c8d);
+  color: white;
+  font-size: 24px;
+  cursor: pointer;
+  box-shadow: 0 6px 12px rgba(233, 30, 99, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  outline: none;
+  touch-action: manipulation;
+  position: relative;
+}
+
+.fab-main:hover {
+  transform: scale(1.1);
+  box-shadow: 0 8px 16px rgba(233, 30, 99, 0.6);
+}
+
+.fab-main:active {
+  transform: scale(0.95);
+}
+
+/* Всплывающие действия */
+.fab-actions {
+  position: absolute;
+  bottom: 70px;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: all 0.3s ease;
+}
+
+.fab-container.open .fab-actions {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: all;
+}
+
+/* Каждая кнопка действия */
+.fab-action {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  background: white;
+  border: none;
+  border-radius: 10px;
+  box-shadow: var(--shadow-md);
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  min-width: 140px;
+  transition: all 0.2s ease;
+  align-self: flex-end;
+  color: var(--text-primary);
+  position: relative;
+}
+
+.fab-action a {
+  color: inherit;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.fab-action span {
+  font-size: 18px;
+}
+
+.fab-label {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.fab-action:hover {
+  background: var(--bg-secondary);
+  transform: translateX(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+/* Анимация кнопок с задержкой */
+.fab-container.open .fab-action {
+  animation: fabSlideIn 0.3s ease forwards;
+}
+
+.fab-container.open .fab-action:nth-child(1) { animation-delay: 0.05s; }
+.fab-container.open .fab-action:nth-child(2) { animation-delay: 0.10s; }
+.fab-container.open .fab-action:nth-child(3) { animation-delay: 0.15s; }
+.fab-container.open .fab-action:nth-child(4) { animation-delay: 0.20s; }
+.fab-container.open .fab-action:nth-child(5) { animation-delay: 0.25s; }
+.fab-container.open .fab-action:nth-child(6) { animation-delay: 0.30s; }
+
+/* Анимации */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fabSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Адаптивность */
+@media (max-width: 480px) {
+  .fab-container {
+    bottom: 20px;
+    right: 20px;
+  }
+
+  .fab-main {
+    width: 64px;
+    height: 64px;
+    font-size: 26px;
+  }
+
+  .fab-action {
+    min-width: 130px;
+    padding: 10px 12px;
+    font-size: 14px;
+  }
+
+  .fab-label {
+    font-size: 13px;
+  }
+}
+
+/* На очень маленьких экранах */
+@media (max-width: 320px) {
+  .fab-container {
+    bottom: 16px;
+    right: 16px;
+  }
+
+  .map-info-bar input {
+    max-width: 260px;
+    font-size: 13px;
+  }
+}
+
+
+/* === СТИЛИ ДЛЯ PROFILE.HTML (controls) === */
+/* Только на странице профиля — не мешает index.html */
+.controls {
+  text-align: center;
+  padding: 30px 20px 20px;
+  background: var(--bg-primary);
+  border-bottom: 1px solid var(--border-color);
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  margin-bottom: 20px;
+}
+
+.controls h1 {
+  margin: 0 0 8px;
+  color: var(--primary);
+  font-size: clamp(24px, 5vw, 32px);
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  background: linear-gradient(135deg, var(--primary), #ff7ea5);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.controls p {
+  margin: 0 0 16px;
+  color: var(--text-secondary);
+  font-size: clamp(14px, 3vw, 16px);
+}
+
+.controls .button {
+  margin: 0 8px;
+  font-size: 15px;
+  font-weight: 600;
+  padding: 12px 20px;
+  min-width: 140px;
+  box-shadow: 0 4px 12px rgba(233, 30, 99, 0.2);
+  transition: all 0.3s ease;
+}
+
+.controls .button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(233, 30, 99, 0.3);
+}
+
+.controls .button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+/* Адаптивность */
+@media (max-width: 480px) {
+  .controls {
+    padding: 20px 16px;
+  }
+
+  .controls h1 {
+    font-size: 24px;
+  }
+
+  .controls .button {
+    display: block;
+    width: 100%;
+    max-width: 240px;
+    margin: 8px auto;
+  }
+}
+
+.avatar-marker {
+    display: block;
+    width: 40px;
+    height: 40px;
+}
+
+.avatar-wrapper {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background: url('/static/heart-mask.svg') no-repeat center; /* Прозрачное сердце */
+    background-size: contain;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Если нет SVG — можно использовать тень сердца */
+.avatar-wrapper::before {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #ff5c8d, #ff8ab8);
+    mask: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>') no-repeat center;
+    mask-size: cover;
+    -webkit-mask: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>') no-repeat center;
+    -webkit-mask-size: cover;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.avatar-img {
+    width: 70%;
+    height: 70%;
+    border-radius: 50%;
+    object-fit: cover;
+    position: relative;
+    z-index: 2;
+    border: 2px solid white;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* Эффект при наведении */
+.avatar-marker:hover .avatar-img,
+.leaflet-marker-focused .avatar-img {
+    transform: scale(1.15);
+    transition: transform 0.2s ease;
+}
+
+/* Стили для экспорта — скрыты при обычном просмотре */
+@media screen {
+    .export-mode {
+        display: none;
+    }
+}
+
+@media print {
+    .no-print, .leaflet-control, .fab-container, #sidebar, .map-info-bar {
+        display: none !important;
+    }
+    #map {
+        height: 100vh !important;
+        width: 100vw !important;
+    }
+}
+
+/* Стили для подсказок поиска с иконками */
+.suggestion-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 4px;
+}
+
+.suggestion-hint {
+    background: rgba(255, 92, 141, 0.1);
+    color: #ff5c8d;
+    padding: 2px 6px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+    border: 1px solid rgba(255, 92, 141, 0.3);
+}
+
+.suggestion-primary {
+    font-weight: 600;
+    color: #333;
+    flex-grow: 1;
+}
+
+.suggestion-secondary {
+    font-size: 13px;
+    color: #666;
+    margin-top: 2px;
+}
+
+#suggestions li {
+    padding: 12px 15px;
+    cursor: pointer;
+    transition: all 0.2s;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+#suggestions li:hover {
+    background: #f9f9f9;
+}
+
+#suggestions li:last-child {
+    border-bottom: none;
+}
+
+/* Для мобильных устройств - адаптивные стили */
+@media (max-width: 768px) {
+    .suggestion-hint {
+        font-size: 10px;
+        padding: 1px 5px;
+    }
+    
+    .suggestion-primary {
+        font-size: 14px;
+    }
+    
+    .suggestion-secondary {
+        font-size: 12px;
+    }
+}
+
+/* ========================================================================= */
+/* === STYLE-VIEW.CSS - Стили для страницы просмотра карты === */
+/* ========================================================================= */
+
+/* === КАРТА ДЛЯ VIEW_MAP.HTML === */
+body.view-map-page #map {
+  height: 100vh;
+  width: 100%;
+  background: var(--bg-secondary);
+  position: relative;
+  -webkit-touch-callout: none;
+}
+
+body.view-map-page .leaflet-control-container {
+  display: none;
+}
+
+body.view-map-page .leaflet-container {
+  touch-action: manipulation;
+  font-family: 'Montserrat', sans-serif;
+}
+
+/* === МАРКЕРЫ ДЛЯ VIEW_MAP.HTML === */
+body.view-map-page .love-marker {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 30px;
+  width: 40px;
+  height: 40px;
+  pointer-events: auto;
+  transition: all var(--transition-normal);
+  animation: markerAppear 0.5s ease-out;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+}
+
+body.view-map-page .love-marker:hover,
+body.view-map-page .love-marker:active {
+  transform: scale(1.4);
+  filter: drop-shadow(0 0 10px rgba(233, 30, 99, 0.8));
+}
+
+/* === КЛАСТЕРЫ МАРКЕРОВ ДЛЯ VIEW_MAP.HTML === */
+body.view-map-page .custom-cluster {
+  background: transparent !important;
+  border: none !important;
+}
+
+body.view-map-page .cluster-small, 
+body.view-map-page .cluster-medium, 
+body.view-map-page .cluster-large {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+  color: white;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  transition: transform 0.3s ease;
+  cursor: pointer;
+}
+
+body.view-map-page .cluster-small {
+  width: 40px;
+  height: 40px;
+  font-size: 14px;
+  background: linear-gradient(135deg, #ff7ea5, #ff5c8d);
+}
+
+body.view-map-page .cluster-medium {
+  width: 50px;
+  height: 50px;
+  font-size: 16px;
+  background: linear-gradient(135deg, #ff5c8d, #e91e63);
+}
+
+body.view-map-page .cluster-large {
+  width: 60px;
+  height: 60px;
+  font-size: 18px;
+  background: linear-gradient(135deg, #e91e63, #c2185b);
+}
+
+body.view-map-page .heart-bg {
+  position: absolute;
+  font-size: 20px;
+  opacity: 0.3;
+  z-index: -1;
+}
+
+body.view-map-page .cluster-small:hover,
+body.view-map-page .cluster-medium:hover,
+body.view-map-page .cluster-large:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 20px rgba(255, 92, 141, 0.4);
+}
+
+/* === КОМПАКТНЫЙ ПОПАП ДЛЯ ПРОСМОТРА === */
+body.view-map-page .love-popup-view {
+  font-family: 'Montserrat', sans-serif;
+  padding: 16px 14px;
+  text-align: center;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+  position: relative;
+  font-size: 14px;
+  line-height: 1.4;
+  max-height: 75vh;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  max-width: 380px;
+  width: auto;
+  margin: 0 auto;
+  border: 1px solid rgba(255, 182, 193, 0.3);
+  animation: popupOpenWide 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+body.view-map-page .love-popup-view .popup-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #2c3e50;
+  margin: 0 0 10px 0;
+  word-wrap: break-word;
+  line-height: 1.3;
+  max-height: 2.6em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+body.view-map-page .love-popup-view .popup-location {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: 12px 0;
+  padding: 8px 12px;
+  background: #f9f9f9;
+  border-radius: 8px;
+  font-size: 12px;
+  color: #555;
+  border: 1px solid #e8e8e8;
+}
+
+body.view-map-page .love-popup-view .popup-location span:first-child {
+  font-size: 16px;
+  color: #ff5c8d;
+}
+
+body.view-map-page .popup-heart-corner {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 26px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 92, 141, 0.1);
+  border-radius: 50%;
+  font-size: 14px;
+  color: #ff5c8d;
+  border: 1px solid rgba(255, 92, 141, 0.15);
+  box-shadow: 0 1px 4px rgba(255, 92, 141, 0.1);
+}
+
+/* === ГАЛЕРЕЯ В ПОПАПЕ === */
+body.view-map-page .photo-gallery-view,
+body.view-map-page .single-photo-view {
+  margin-bottom: 12px;
+}
+
+body.view-map-page .gallery-container-view {
+  position: relative;
+  height: 200px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #fdfdfd;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #eee;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+body.view-map-page .gallery-container-view img,
+body.view-map-page .single-main-img-view {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  background: #f8f9fa;
+  padding: 4px;
+}
+
+body.view-map-page .gallery-main-img-view {
+  border-radius: 8px;
+}
+
+body.view-map-page .gallery-prev-view,
+body.view-map-page .gallery-next-view {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255, 255, 255, 0.95);
+  color: #ff5c8d;
+  border: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  font-size: 16px;
+  cursor: pointer;
+  z-index: 1;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+}
+
+body.view-map-page .gallery-prev-view { left: 8px; }
+body.view-map-page .gallery-next-view { right: 8px; }
+
+body.view-map-page .gallery-prev-view:hover,
+body.view-map-page .gallery-next-view:hover {
+  background: white;
+  transform: translateY(-50%) scale(1.1);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+}
+
+body.view-map-page .gallery-indicator-view {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  background: rgba(0, 0, 0, 0.6);
+  color: white;
+  padding: 3px 6px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 500;
+  backdrop-filter: blur(5px);
+}
+
+body.view-map-page .gallery-thumbnails-view {
+  display: flex;
+  gap: 5px;
+  margin-top: 8px;
+  overflow-x: auto;
+  padding: 5px 0;
+  max-width: 100%;
+  scrollbar-width: thin;
+  justify-content: center;
+}
+
+body.view-map-page .gallery-thumbnails-view::-webkit-scrollbar {
+  height: 4px;
+}
+
+body.view-map-page .gallery-thumbnails-view::-webkit-scrollbar-thumb {
+  background: rgba(255, 92, 141, 0.4);
+  border-radius: 2px;
+}
+
+body.view-map-page .gallery-thumb-view {
+  width: 44px;
+  height: 44px;
+  object-fit: cover;
+  border-radius: 5px;
+  border: 2px solid transparent;
+  opacity: 0.7;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  background: #f5f5f5;
+}
+
+body.view-map-page .gallery-thumb-view[data-photo-index="0"] {
+  border-color: #ff5c8d;
+  opacity: 1;
+}
+
+body.view-map-page .gallery-thumb-view:hover {
+  border-color: #ff5c8d;
+  opacity: 1;
+  transform: scale(1.02);
+}
+
+/* === ЗАГОЛОВОК КАРТЫ === */
+body.view-map-page .map-header {
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(255, 255, 255, 0.98);
+  padding: 10px 20px;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 182, 193, 0.25);
+  max-width: 85vw;
+  white-space: nowrap;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  will-change: opacity, transform;
+}
+
+body.view-map-page .map-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: #2c3e50;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 250px;
+}
+
+body.view-map-page .btn-view-toggle {
+  background: white;
+  color: #333;
+  border: 1px solid #ddd;
+  padding: 8px 14px;
+  font: bold 13px 'Montserrat', sans-serif;
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+body.view-map-page .btn-view-toggle:hover {
+  background: #f8f9fa;
+  border-color: #ccc;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+}
+
+/* === ВЫДВИЖНАЯ ПАНЕЛЬ ДЛЯ VIEW_MAP.HTML === */
+body.view-map-page .sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 300px;
+  height: 100%;
+  background: white;
+  box-shadow: 2px 0 12px rgba(0, 0, 0, 0.1);
+  z-index: 1400;
+  transition: transform 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid #eee;
+  -webkit-overflow-scrolling: touch;
+}
+
+body.view-map-page .sidebar.closed {
+  transform: translateX(-100%);
+}
+
+body.view-map-page .sidebar.open {
+  transform: translateX(0);
+}
+
+body.view-map-page .sidebar-header {
+  padding: 14px;
+  background: #fff;
+  border-bottom: 1px solid #eee;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  flex-shrink: 0;
+}
+
+body.view-map-page .sidebar-header h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #333;
+  flex: 1;
+}
+
+body.view-map-page .btn-icon {
+  background: var(--primary);
+  color: white;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  min-height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 10px rgba(233, 30, 99, 0.25);
+  transition: all 0.2s ease;
+  font-weight: bold;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body.view-map-page .btn-icon:hover,
+body.view-map-page .btn-icon:active {
+  background: var(--primary-dark);
+  transform: scale(1.05);
+  box-shadow: 0 6px 14px rgba(233, 30, 99, 0.35);
+}
+
+body.view-map-page .sidebar-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  -webkit-overflow-scrolling: touch;
+}
+
+body.view-map-page .search-box {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 14px;
+  min-height: 40px;
+}
+
+body.view-map-page .filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0;
+}
+
+body.view-map-page .filters label {
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  min-height: 36px;
+  padding: 3px 0;
+  user-select: none;
+}
+
+body.view-map-page .filters input[type="checkbox"] {
+  transform: scale(1.2);
+  flex-shrink: 0;
+  margin: 0;
+}
+
+body.view-map-page .btn-small {
+  background: #f8bbd0;
+  color: #c2185b;
+  border: none;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  cursor: pointer;
+  min-height: 32px;
+  transition: all 0.2s ease;
+}
+
+body.view-map-page .btn-small:hover,
+body.view-map-page .btn-small:active {
+  background: #e91e63;
+  color: white;
+}
+
+body.view-map-page .sort-controls {
+  margin: 8px 0;
+}
+
+body.view-map-page .markers-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+body.view-map-page .marker-item {
+  padding: 10px;
+  border: 1px solid #f0f0f0;
+  border-radius: 8px;
+  background: #fafafa;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-size: 13px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body.view-map-page .marker-item:hover,
+body.view-map-page .marker-item:active {
+  background: #fff0f5;
+  border-color: #ffb6c1;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+
+body.view-map-page .marker-item.active {
+  background: rgba(255, 92, 141, 0.08);
+  border-color: #ff5c8d;
+  font-weight: 500;
+}
+
+body.view-map-page .marker-item h4 {
+  margin: 0 0 3px 0;
+  font-size: 14px;
+  color: #333;
+}
+
+body.view-map-page .marker-item p {
+  margin: 0 0 4px 0;
+  color: #666;
+  font-size: 12px;
+  line-height: 1.3;
+}
+
+body.view-map-page .marker-item .meta {
+  font-size: 10px;
+  color: #888;
+  display: flex;
+  gap: 8px;
+  margin-bottom: 4px;
+  flex-wrap: wrap;
+}
+
+body.view-map-page .marker-item .actions {
+  display: flex;
+  gap: 5px;
+  font-size: 11px;
+  flex-wrap: wrap;
+}
+
+body.view-map-page .marker-item .actions button {
+  padding: 4px 6px;
+  border: none;
+  border-radius: 4px;
+  font-size: 10px;
+  cursor: pointer;
+  min-height: 28px;
+  transition: all 0.2s ease;
+}
+
+body.view-map-page .marker-item .actions .fly {
+  background: #f3e5f5;
+  color: #7b1fa2;
+}
+
+body.view-map-page .sidebar-stats {
+  font-size: 12px;
+  color: #666;
+  text-align: center;
+  padding: 10px;
+  border-top: 1px solid #eee;
+  flex-shrink: 0;
+}
+
+body.view-map-page .quick-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  padding: 10px;
+  border-top: 1px solid #eee;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+}
+
+/* === КНОПКА "ПОКАЗАТЬ ВСЕ" ДЛЯ VIEW_MAP.HTML === */
+body.view-map-page .show-all-button button {
+  background: linear-gradient(135deg, #ff5c8d, #e91e63);
+  color: white;
+  border: none;
+  border-radius: 16px;
+  padding: 8px 14px;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+body.view-map-page .show-all-button button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(255, 92, 141, 0.35);
+}
+
+/* === УЛУЧШЕННЫЙ ПОПАП LEAFLET ДЛЯ VIEW_MAP.HTML === */
+body.view-map-page .leaflet-popup-content-wrapper {
+  border-radius: 16px !important;
+  border: 2px solid rgba(255, 182, 193, 0.25) !important;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15) !important;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease !important;
+  max-width: 380px !important;
+}
+
+body.view-map-page .leaflet-popup-content {
+  width: 250px !important;
+  max-width: 380px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  height: 400px;
+}
+
+body.view-map-page .leaflet-popup-content-wrapper:hover {
+  transform: translateY(-3px) scale(1.01) !important;
+  box-shadow: 0 12px 36px rgba(233, 30, 99, 0.12) !important;
+}
+
+body.view-map-page .love-popup-enhanced .leaflet-popup-content-wrapper {
+  border-radius: 16px !important;
+  border: 2px solid rgba(255, 182, 193, 0.3) !important;
+  transition: transform 0.3s ease !important;
+}
+
+body.view-map-page .love-popup-enhanced .leaflet-popup-content-wrapper:hover {
+  transform: translateY(-2px) !important;
+}
+
+/* === ДОПОЛНИТЕЛЬНЫЕ АНИМАЦИИ ДЛЯ VIEW_MAP.HTML === */
+@keyframes popupOpenWide {
+  from {
+    opacity: 0;
+    transform: translateY(15px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+body.view-map-page .leaflet-popup-content-wrapper {
+  animation: popupOpenWide 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
+}
+
+/* === ГЛОБАЛЬНАЯ КНОПКА САЙДБАРА ДЛЯ VIEW_MAP.HTML === */
+body.view-map-page #globalSidebarToggle {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  z-index: 1100;
+  background: var(--primary);
+  color: white;
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  box-shadow: 0 4px 12px rgba(233, 30, 99, 0.25);
+  font-weight: bold;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* === КНОПКА "НА ГЛАВНУЮ" === */
+body.view-map-page .btn-home {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 1100;
+  width: 44px;
+  height: 44px;
+  background: white;
+  color: #e91e63;
+  border: 2px solid #ffb6c1;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  text-decoration: none;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+  transition: all 0.3s ease;
+  backdrop-filter: blur(8px);
+}
+
+body.view-map-page .btn-home:hover {
+  background: #fff0f5;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(233, 30, 99, 0.2);
+  color: #c2185b;
+}
+
+body.view-map-page .btn-home:active {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(233, 30, 99, 0.15);
+}
+
+/* === МЕДИА-ЗАПРОСЫ ДЛЯ МОБИЛЬНЫХ VIEW_MAP.HTML === */
+@media (max-width: 768px) {
+  body.view-map-page .love-popup-view {
+    max-width: 90vw;
+    padding: 14px 12px;
+    font-size: 13px;
+    max-height: 70vh;
+  }
+  
+  body.view-map-page .love-popup-view .popup-title {
+    font-size: 15px;
+    margin-bottom: 8px;
+  }
+  
+  body.view-map-page .gallery-container-view {
+    height: 180px;
+  }
+  
+  body.view-map-page .gallery-prev-view,
+  body.view-map-page .gallery-next-view {
+    width: 30px;
+    height: 30px;
+    font-size: 14px;
+  }
+  
+  body.view-map-page .gallery-thumb-view {
+    width: 40px;
+    height: 40px;
+  }
+  
+  body.view-map-page .popup-heart-corner {
+    width: 24px;
+    height: 24px;
+    font-size: 12px;
+    top: 8px;
+    right: 8px;
+  }
+  
+  body.view-map-page .map-header {
+    padding: 8px 16px;
+    gap: 8px;
+    max-width: 70vw;
+  }
+  
+  body.view-map-page .map-title {
+    font-size: 16px;
+    max-width: 180px;
+  }
+  
+  body.view-map-page .btn-view-toggle {
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+  
+  body.view-map-page .sidebar {
+    width: 85vw;
+    max-width: 280px;
+  }
+}
+
+@media (max-width: 480px) {
+  body.view-map-page .love-popup-view {
+    max-width: 92vw;
+    padding: 12px 10px;
+    font-size: 12.5px;
+    border-radius: 14px;
+  }
+  
+  body.view-map-page .love-popup-view .popup-title {
+    font-size: 14px;
+  }
+  
+  body.view-map-page .gallery-container-view {
+    height: 160px;
+  }
+  
+  body.view-map-page .popup-heart-corner {
+    width: 22px;
+    height: 22px;
+    font-size: 11px;
+  }
+  
+  body.view-map-page .sidebar {
+    width: 88vw;
+  }
+  
+  body.view-map-page .btn-home {
+    width: 40px;
+    height: 40px;
+    font-size: 20px;
+    top: 14px;
+    right: 14px;
+  }
+  
+  body.view-map-page #globalSidebarToggle {
+    width: 40px;
+    height: 40px;
+    top: 14px;
+    left: 14px;
+  }
+}
+
+/* Для горизонтальной ориентации на мобильных */
+@media (max-height: 500px) and (orientation: landscape) {
+  body.view-map-page .love-popup-view {
+    max-height: 85vh;
+    max-width: 80vw;
+  }
+  
+  body.view-map-page .gallery-container-view {
+    height: 140px;
+  }
+}
+
+/* Портретные смартфоны с вырезом (notch) */
+@supports (padding: max(0px)) {
+  body.view-map-page {
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  
+  body.view-map-page .map-header {
+    top: max(16px, env(safe-area-inset-top));
+  }
+}
+
+/* ========================================================================= */
+/* === ОТКЛЮЧЕНИЕ СТИЛЕЙ ДЛЯ INDEX.HTML ВО VIEW_MAP.HTML === */
+/* ========================================================================= */
+body.view-map-page .map-info-bar,
+body.view-map-page .search-container-below-bar,
+body.view-map-page .controls,
+body.view-map-page .fab-container,
+body.view-map-page .photo-gallery:not(.photo-gallery-view),
+body.view-map-page .gallery-container:not(.gallery-container-view),
+body.view-map-page .love-popup:not(.love-popup-view) {
+  display: none !important;
+}
+
+/* ========================================================================= */
+/* === ОТКЛЮЧЕНИЕ СТИЛЕЙ ДЛЯ VIEW_MAP.HTML В INDEX.HTML === */
+/* ========================================================================= */
+body:not(.view-map-page) .love-popup-view,
+body:not(.view-map-page) .photo-gallery-view,
+body:not(.view-map-page) .gallery-container-view,
+body:not(.view-map-page) .map-header,
+body:not(.view-map-page) .btn-view-toggle,
+body:not(.view-map-page) .btn-home {
+  display: none !important;
+}

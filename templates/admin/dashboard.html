@@ -1,0 +1,151 @@
+{% extends "admin/base.html" %}
+
+{% block title %}Дашборд - Админка LoveMap{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1><i class="bi bi-speedometer2"></i> Панель управления</h1>
+    <div>
+        <button class="btn btn-outline-secondary" onclick="refreshStats()">
+            <i class="bi bi-arrow-clockwise"></i> Обновить
+        </button>
+    </div>
+</div>
+
+<!-- Статистика -->
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="stat-card primary">
+            <i class="bi bi-people display-6"></i>
+            <div class="stat-number">{{ stats.total_users or 0 }}</div>
+            <div class="stat-label">Пользователей</div>
+        </div>
+    </div>
+    
+    <div class="col-md-3">
+        <div class="stat-card success">
+            <i class="bi bi-map display-6"></i>
+            <div class="stat-number">{{ stats.total_maps or 0 }}</div>
+            <div class="stat-label">Карт создано</div>
+        </div>
+    </div>
+    
+    <div class="col-md-3">
+        <div class="stat-card warning">
+            <i class="bi bi-person-plus display-6"></i>
+            <div class="stat-number">{{ stats.new_users_7d or 0 }}</div>
+            <div class="stat-label">Новых за неделю</div>
+        </div>
+    </div>
+    
+    <div class="col-md-3">
+        <div class="stat-card danger">
+            <i class="bi bi-activity display-6"></i>
+            <div class="stat-number">{{ stats.active_users_24h or 0 }}</div>
+            <div class="stat-label">Активных (24ч)</div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <!-- Последние действия -->
+    <div class="col-md-8">
+        <div class="card admin-card">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="bi bi-clock-history"></i> Последние действия</h5>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Тип</th>
+                                <th>Пользователь</th>
+                                <th>Описание</th>
+                                <th>Время</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for action in recent_actions %}
+                            <tr>
+                                <td>
+                                    {% if action.type == 'user_registered' %}
+                                        <span class="badge bg-success">Регистрация</span>
+                                    {% else %}
+                                        <span class="badge bg-primary">Карта</span>
+                                    {% endif %}
+                                </td>
+                                <td>{{ action.username }}</td>
+                                <td>{{ action.description }}</td>
+                                <td>{{ action.timestamp[:16] }}</td>
+                            </tr>
+                            {% else %}
+                            <tr>
+                                <td colspan="4" class="text-center text-muted">Нет действий</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Проблемы и инструменты -->
+    <div class="col-md-4">
+        <div class="card admin-card">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="bi bi-exclamation-triangle"></i> Проблемы</h5>
+            </div>
+            <div class="card-body">
+                {% for problem in problem_data %}
+                <div class="d-flex justify-content-between align-items-center mb-2 p-2 border-bottom">
+                    <div>
+                        <strong>{{ problem.description }}</strong>
+                    </div>
+                    <span class="badge bg-danger">{{ problem.count }}</span>
+                </div>
+                {% else %}
+                <p class="text-muted text-center">Проблем не обнаружено</p>
+                {% endfor %}
+            </div>
+        </div>
+        
+        <div class="card admin-card mt-3">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="bi bi-tools"></i> Инструменты</h5>
+            </div>
+            <div class="card-body">
+                <form method="POST" action="{{ url_for('admin_system_cleanup') }}" class="mb-2">
+                    <input type="hidden" name="action" value="cache">
+                    <button type="submit" class="btn btn-outline-secondary w-100">
+                        <i class="bi bi-trash"></i> Очистить кэш геокодирования
+                    </button>
+                </form>
+                
+                <form method="POST" action="{{ url_for('admin_system_cleanup') }}" class="mb-2">
+                    <input type="hidden" name="action" value="old_logs">
+                    <button type="submit" class="btn btn-outline-secondary w-100">
+                        <i class="bi bi-archive"></i> Архивировать логи
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+function refreshStats() {
+    fetch('/admin/api/stats')
+        .then(response => response.json())
+        .then(data => {
+            console.log('Статистика обновлена:', data);
+            location.reload();
+        })
+        .catch(error => console.error('Ошибка:', error));
+}
+</script>
+{% endblock %}
